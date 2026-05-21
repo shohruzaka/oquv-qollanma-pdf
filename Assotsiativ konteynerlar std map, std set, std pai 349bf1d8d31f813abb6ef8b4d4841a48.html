@@ -1,0 +1,1481 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Assotsiativ konteynerlar: std::map, std::set, std::pair. Qidiruv va saralash algoritmlari.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="349bf1d8-d31f-813a-bb6e-f8b4d4841a48" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/hexagon-dashed_green.svg"/></div><h1 class="page-title" dir="auto">Assotsiativ konteynerlar: std::map, std::set, std::pair. Qidiruv va saralash algoritmlari.</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="6706ec17-fcb0-4d86-a071-fd8328a1509c" class="">C++ standart kutubxonasida <strong>assotsiativ konteynerlar</strong> — bu ma&#x27;lumotlarni <strong>kalit (key)</strong> asosida tartiblab saqlaydigan va juda tez qidirish imkonini beradigan ma&#x27;lumotlar tuzilmalaridir. Ketma-ket konteynerlardan (<code>vector</code>, <code>list</code>) farqli o&#x27;laroq, assotsiativ konteynerlarda elementlar qo&#x27;shilish tartibida emas, balki <strong>kalit bo&#x27;yicha avtomatik tartiblangan</strong> holda saqlanadi. Ushbu qo&#x27;llanmada biz <code>std::pair</code>, <code>std::set</code>, <code>std::map</code> konteynerlarini hamda <code>std::sort</code>, <code>std::find</code> kabi qidiruv va saralash algoritmlarini batafsil ko&#x27;rib chiqamiz.</p></div><div style="display:contents" dir="auto"><hr id="12cd89fb-34b8-4027-aef7-c8dbdbb91fa1"/></div><div style="display:contents" dir="auto"><h1 id="29b477c1-f9e9-400f-aa93-4a4bd29fc546" class="">1-bob. Assotsiativ konteynerlarga kirish</h1></div><div style="display:contents" dir="auto"><h2 id="652e6dad-599a-4f8e-9a5d-41267c0011c3" class="">1.1. Ketma-ket va assotsiativ konteynerlar farqi</h2></div><div style="display:contents" dir="auto"><p id="a22df4d8-75aa-4a47-9f7d-5cbf60de7a67" class="">Avvalgi qo&#x27;llanmada biz ketma-ket konteynerlar (<code>vector</code>, <code>list</code>, <code>deque</code>) bilan tanishdik. Ularda elementlar <strong>dasturchi qo&#x27;shgan tartibda</strong> saqlanadi. Agar siz avval 30, keyin 10, keyin 20 qo&#x27;shsangiz, ular xuddi shu tartibda turadi: <code>{30, 10, 20}</code>.</p></div><div style="display:contents" dir="auto"><p id="d3c80b2f-a358-4a96-b71c-d2b497312458" class="">Assotsiativ konteynerlarda esa holatlar butunlay boshqacha. Elementlar <strong>kalit qiymati bo&#x27;yicha avtomatik tartiblanadi</strong>. Xuddi shu sonlarni <code>set</code> ga qo&#x27;shsangiz, ular <code>{10, 20, 30}</code> tartibda saqlanadi — qo&#x27;shish ketma-ketligidan qat&#x27;i nazar.</p></div><div style="display:contents" dir="auto"><p id="82475a91-5918-4879-811b-49ea09b6354a" class="">Buni hayotiy misolga o&#x27;xshatish mumkin: ketma-ket konteyner — bu siz kitoblarni javonga qo&#x27;ygan tartibda saqlaydigan javon. Assotsiativ konteyner esa — kutubxona katalogi: kitoblar muallif ismi yoki mavzu bo&#x27;yicha avtomatik tartiblanadi va kerakli kitobni topish juda tez.</p></div><div style="display:contents" dir="auto"><h2 id="8a08e892-e36f-4dc0-95b2-d509e360cca6" class="">1.2. Assotsiativ konteynerlar tasnifi</h2></div><div style="display:contents" dir="auto"><p id="d8c6e350-f728-4c8d-a175-df307b2e5386" class="">C++ da assotsiativ konteynerlar ikki guruhga bo&#x27;linadi:</p></div><div style="display:contents" dir="auto"><p id="25f1587b-4e07-4446-9819-5bcca7a6f55f" class=""><strong>Tartiblangan (Ordered) konteynerlar</strong> — ichki tuzilishi <strong>Red-Black Tree</strong> (o&#x27;z-o&#x27;zini muvozanatlashtiruvchi ikkilik daraxt):</p></div><div style="display:contents" dir="auto"><ul id="f6f60d5c-d1c5-4511-be2d-1f02b5e94ae1" class="bulleted-list"><li style="list-style-type:disc"><code>std::set</code> — takrorlanmas elementlar to&#x27;plami</li></ul></div><div style="display:contents" dir="auto"><ul id="20ea2123-ca3c-43ba-9bca-df8dbb81bc91" class="bulleted-list"><li style="list-style-type:disc"><code>std::map</code> — kalit-qiymat juftliklari lug&#x27;ati</li></ul></div><div style="display:contents" dir="auto"><ul id="cd201f91-99a1-44bd-bfc5-76197552ab3c" class="bulleted-list"><li style="list-style-type:disc"><code>std::multiset</code> — takroriy elementlarga ruxsat beruvchi to&#x27;plam</li></ul></div><div style="display:contents" dir="auto"><ul id="d4a7ea09-7463-4844-91b7-c903fcbef4c7" class="bulleted-list"><li style="list-style-type:disc"><code>std::multimap</code> — bir kalit — ko&#x27;p qiymat</li></ul></div><div style="display:contents" dir="auto"><p id="73ab60e2-fd35-4299-bdcd-a9bb64500010" class=""><strong>Tartiblanmagan (Unordered) konteynerlar</strong> — ichki tuzilishi <strong>Hash Table</strong> (xesh-jadval):</p></div><div style="display:contents" dir="auto"><ul id="c0261034-ad2f-40b4-a875-5524b48af270" class="bulleted-list"><li style="list-style-type:disc"><code>std::unordered_set</code>, <code>std::unordered_map</code></li></ul></div><div style="display:contents" dir="auto"><ul id="01782b67-b77f-4ed5-9837-69f0b564c28d" class="bulleted-list"><li style="list-style-type:disc"><code>std::unordered_multiset</code>, <code>std::unordered_multimap</code></li></ul></div><div style="display:contents" dir="auto"><h2 id="f9d40564-67bb-4b20-a03f-df63f6a2e452" class="">1.3. Ichki tuzilishi: Red-Black Tree</h2></div><div style="display:contents" dir="auto"><p id="e76bb9f9-3c07-4bea-b153-6ca66068e001" class="">Tartiblangan assotsiativ konteynerlar (<code>set</code>, <code>map</code>) ichki tuzilishi sifatida <strong>Red-Black Tree</strong> (Qizil-Qora daraxt) ma&#x27;lumotlar tuzilmasidan foydalanadi. Bu — o&#x27;z-o&#x27;zini muvozanatlashtiruvchi ikkilik qidiruv daraxtidir.</p></div><div style="display:contents" dir="auto"><p id="1bf4c3de-9080-4a48-a6a5-6bb75b6b791a" class="">Bu daraxtning eng muhim xususiyati shundaki, u doim <strong>muvozanatlangan</strong> holatda qoladi — ya&#x27;ni eng uzun shox eng qisqa shoxdan ikki baravardan ko&#x27;p farq qilmaydi. Shu sababli barcha asosiy operatsiyalar (qo&#x27;shish, o&#x27;chirish, qidirish) <strong>O(log n)</strong> vaqt murakkabligiga ega bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><p id="c588df8c-9dce-40e6-bfdf-b3225c2db941" class="">Boshlovchi dasturchi sifatida Red-Black Tree ning ichki ishlashini tushunish shart emas. Muhimi — uning <strong>natijasini</strong> bilish: barcha operatsiyalar O(log n) va elementlar har doim tartiblangan holda saqlanadi.</p></div><div style="display:contents" dir="auto"><h2 id="559aaa1f-4511-4f3f-a0e7-1fc33e341f7d" class="">1.4. Qachon qaysi konteyner ishlatiladi?</h2></div><div style="display:contents" dir="auto"><p id="0f8bea16-5ea2-4a65-ab7e-59fdd4d5ca0f" class="">Umumiy ko&#x27;rsatma:</p></div><div style="display:contents" dir="auto"><ul id="9dddeac9-71b6-45de-98c6-2354c0a8a691" class="bulleted-list"><li style="list-style-type:disc"><strong>Takrorlanmas elementlar to&#x27;plami kerak bo&#x27;lsa</strong> → <code>set</code></li></ul></div><div style="display:contents" dir="auto"><ul id="46b2d707-6e10-4816-98c7-572bd5d8da86" class="bulleted-list"><li style="list-style-type:disc"><strong>Kalit bo&#x27;yicha qiymat saqlash kerak bo&#x27;lsa</strong> → <code>map</code></li></ul></div><div style="display:contents" dir="auto"><ul id="14755908-65ed-4204-ac02-4dfb9b32469e" class="bulleted-list"><li style="list-style-type:disc"><strong>Tartib muhim emas, faqat tezlik kerak bo&#x27;lsa</strong> → <code>unordered_set</code> yoki <code>unordered_map</code></li></ul></div><div style="display:contents" dir="auto"><ul id="4df446bd-7cdc-49ee-be61-7e1b9b76b2be" class="bulleted-list"><li style="list-style-type:disc"><strong>Bir kalitga bir nechta qiymat bog&#x27;lash kerak bo&#x27;lsa</strong> → <code>multimap</code></li></ul></div><div style="display:contents" dir="auto"><hr id="bf62b31f-bf69-4d8f-a9ce-b3b9be5584aa"/></div><div style="display:contents" dir="auto"><h1 id="258617c7-0047-4639-a708-a6f0fbab1091" class="">2-bob. <code>std::pair</code> — Juftlik tuzilmasi</h1></div><div style="display:contents" dir="auto"><h2 id="c7548267-e75d-40a3-9c08-f30a82895380" class="">2.1. <code>pair</code> nima?</h2></div><div style="display:contents" dir="auto"><p id="bc9054ff-4757-4e83-865e-a6c748cc192e" class=""><code>std::pair</code> — bu ikki xil turdagi qiymatni bitta ob&#x27;yektda saqlash uchun mo&#x27;ljallangan oddiy shablon tuzilmadir. U <code>&lt;utility&gt;</code> header faylida joylashgan (lekin <code>&lt;map&gt;</code> yoki <code>&lt;algorithm&gt;</code> qo&#x27;shilsa ham avtomatik keladi).</p></div><div style="display:contents" dir="auto"><p id="3eec7650-8021-436c-a9cf-c54b51f75859" class=""><code>pair</code> o&#x27;z-o&#x27;zicha konteyner emas, lekin u assotsiativ konteynerlarning <strong>asosiy qurilish bloki</strong> hisoblanadi — <code>map</code> ning har bir elementi aslida <code>pair&lt;const Key, Value&gt;</code> dir.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="8fa9134a-4189-4e64-8e76-7f0166be66e9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;utility&gt;
+using namespace std;
+
+pair&lt;string, int&gt; talaba;         // (string, int) juftligi
+pair&lt;int, double&gt; koordinata;     // (int, double) juftligi</code></pre></div><div style="display:contents" dir="auto"><h2 id="8b98dedc-6391-4970-b780-0ad7a145e99a" class="">2.2. <code>pair</code> yaratish usullari</h2></div><div style="display:contents" dir="auto"><pre id="a98c2583-a21f-4c5c-9661-a693d4a0fe59" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// 1. To&#x27;g&#x27;ridan-to&#x27;g&#x27;ri
+pair&lt;string, int&gt; p1(&quot;Ali&quot;, 20);
+
+// 2. make_pair() funksiyasi bilan
+auto p2 = make_pair(&quot;Vali&quot;, 22);
+
+// 3. Ro&#x27;yxat bilan initsializatsiya (C++11)
+pair&lt;string, int&gt; p3 = {&quot;Sami&quot;, 19};
+
+// 4. CTAD — Class Template Argument Deduction (C++17)
+pair p4(&quot;Nodira&quot;, 21);  // Turlar avtomatik aniqlanadi</code></pre></div><div style="display:contents" dir="auto"><p id="080d5177-5fff-42f9-8db9-3dc8cfc847a9" class="">Amaliyotda <code>make_pair()</code> yoki ro&#x27;yxat bilan initsializatsiya eng ko&#x27;p ishlatiladi.</p></div><div style="display:contents" dir="auto"><h2 id="4c0f2867-c872-44e8-8ec0-e08c176ed9ea" class="">2.3. <code>first</code> va <code>second</code> a&#x27;zolariga murojaat</h2></div><div style="display:contents" dir="auto"><p id="3b45a57e-d62b-44d1-a103-c4fb1217a793" class=""><code>pair</code> ning ikki a&#x27;zosi bor: <code>first</code> (birinchi qiymat) va <code>second</code> (ikkinchi qiymat):</p></div><div style="display:contents" dir="auto"><pre id="f44aeddf-b64e-4636-b5bc-2f4d76fc8d47" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">pair&lt;string, int&gt; talaba(&quot;Ali&quot;, 20);
+
+cout &lt;&lt; talaba.first &lt;&lt; endl;    // Ali
+cout &lt;&lt; talaba.second &lt;&lt; endl;   // 20
+
+// Qiymatlarni o&#x27;zgartirish mumkin
+talaba.second = 21;
+cout &lt;&lt; talaba.first &lt;&lt; &quot; yoshi: &quot; &lt;&lt; talaba.second &lt;&lt; endl;  // Ali yoshi: 21</code></pre></div><div style="display:contents" dir="auto"><h2 id="9dd62ec3-4774-4484-842a-1ed12523027d" class="">2.4. <code>pair</code> ni taqqoslash</h2></div><div style="display:contents" dir="auto"><p id="549e5eb6-c127-46b0-ac82-88a0214019b6" class=""><code>pair</code> ob&#x27;yektlari <strong>leksikografik tartibda</strong> taqqoslanadi — avval <code>first</code> solishtriladi, agar teng bo&#x27;lsa, <code>second</code> solishtriladi:</p></div><div style="display:contents" dir="auto"><pre id="eefb558d-34d3-4326-b2c3-2025ef89bf40" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">pair&lt;int, int&gt; a(1, 5);
+pair&lt;int, int&gt; b(1, 3);
+pair&lt;int, int&gt; c(2, 1);
+
+// a vs b: first teng (1 == 1), second bo&#x27;yicha: 5 &gt; 3, demak a &gt; b
+// a vs c: first bo&#x27;yicha: 1 &lt; 2, demak a &lt; c
+
+cout &lt;&lt; (a &gt; b) &lt;&lt; endl;   // 1 (true)
+cout &lt;&lt; (a &lt; c) &lt;&lt; endl;   // 1 (true)</code></pre></div><div style="display:contents" dir="auto"><p id="9adb1d05-d334-4d20-a037-e3a05b0a9538" class="">Bu xususiyat <code>pair</code> larni <code>set</code> yoki <code>vector</code> ichida saralashda juda foydali.</p></div><div style="display:contents" dir="auto"><h2 id="65c8b40f-4973-4e93-92b9-c99b2f8d95ad" class="">2.5. <code>pair</code> va <code>map</code> bog&#x27;liqligi</h2></div><div style="display:contents" dir="auto"><p id="4638d3db-dd7a-48b0-bd30-9320be2adf56" class=""><code>map</code> konteynerining har bir elementi aslida <code>pair&lt;const Key, Value&gt;</code> sifatida saqlanadi. Shuning uchun <code>map</code> dan elementni olib, <code>first</code> (kalit) va <code>second</code> (qiymat) orqali murojaat qilinadi. Bu haqda 4-bobda batafsil to&#x27;xtalamiz.</p></div><div style="display:contents" dir="auto"><h2 id="6e5c0355-f710-4778-b520-86845209b402" class="">2.6. Strukturali bog&#x27;lash (Structured Bindings, C++17)</h2></div><div style="display:contents" dir="auto"><p id="a17d7ae4-8783-4429-ad20-49b659c22e40" class="">C++17 dan boshlab <code>pair</code> qiymatlarini alohida o&#x27;zgaruvchilarga qulay tarzda &quot;yoyib&quot; olish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="8d590ea0-0346-44bb-9267-4b3c6f43805e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">pair&lt;string, int&gt; talaba(&quot;Ali&quot;, 20);
+
+// C++17: Structured Bindings
+auto [ism, yosh] = talaba;
+cout &lt;&lt; ism &lt;&lt; &quot; — &quot; &lt;&lt; yosh &lt;&lt; endl;  // Ali — 20</code></pre></div><div style="display:contents" dir="auto"><p id="c7b5383c-a464-4ed6-bc09-ced27f82f13f" class="">Bu sintaksis ayniqsa <code>map</code> bo&#x27;ylab iteratsiya qilishda juda qulay bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><h2 id="af5434cc-66f0-4015-b908-1eadfff359f7" class="">2.7. Amaliy misol</h2></div><div style="display:contents" dir="auto"><pre id="d5c065f6-9dcb-4718-93a9-3fd2b2113782" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    vector&lt;pair&lt;string, int&gt;&gt; talabalar = {
+        {&quot;Ali&quot;, 85},
+        {&quot;Vali&quot;, 92},
+        {&quot;Sami&quot;, 78},
+        {&quot;Nodira&quot;, 96}
+    };
+
+    // Baho bo&#x27;yicha saralash (second bo&#x27;yicha)
+    sort(talabalar.begin(), talabalar.end(),
+         [](const pair&lt;string,int&gt; &amp;a, const pair&lt;string,int&gt; &amp;b) {
+             return a.second &gt; b.second;  // Kamayish tartibida
+         });
+
+    cout &lt;&lt; &quot;Reyting:&quot; &lt;&lt; endl;
+    int tartib = 1;
+    for (const auto &amp;[ism, baho] : talabalar) {
+        cout &lt;&lt; tartib++ &lt;&lt; &quot;. &quot; &lt;&lt; ism &lt;&lt; &quot; — &quot; &lt;&lt; baho &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="43a8004a-b527-433b-a7db-585162183a4e" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="79895ace-2984-4676-82da-d973599197ab" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Reyting:
+1. Nodira — 96
+2. Vali — 92
+3. Ali — 85
+4. Sami — 78</code></pre></div><div style="display:contents" dir="auto"><hr id="c3d6ef7a-1f3a-479e-9700-229cd1673c9d"/></div><div style="display:contents" dir="auto"><h1 id="b7cce9f3-ace5-4cd8-91a0-1f7ea9c6d4cd" class="">3-bob. <code>std::set</code> — Takrorlanmas elementlar to&#x27;plami</h1></div><div style="display:contents" dir="auto"><h2 id="c445c27f-cab1-4be5-b041-9caf21a8fad8" class="">3.1. <code>set</code> nima?</h2></div><div style="display:contents" dir="auto"><p id="b85bf0a0-83aa-48ed-a034-30c234ecc471" class=""><code>std::set</code> — bu elementlarni <strong>tartiblangan va takrorlanmas</strong> holda saqlaydigan assotsiativ konteynerdir. Uning ikki asosiy xususiyati bor:</p></div><div style="display:contents" dir="auto"><ol type="1" id="f864ab53-61ea-4698-8f2c-1fbd7f22f8a3" class="numbered-list" start="1"><li><strong>Avtomatik tartiblash:</strong> Elementlar qo&#x27;shilgan zahoti o&#x27;z joyiga joylashadi (standart holatda o&#x27;sish tartibida).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9da5dca4-f8e3-4041-83ce-2d9341d5ddad" class="numbered-list" start="2"><li><strong>Takrorlanmaslik:</strong> Bir xil element ikki marta qo&#x27;shilmaydi. Agar mavjud element qayta qo&#x27;shilsa, u shunchaki e&#x27;tiborga olinmaydi.</li></ol></div><div style="display:contents" dir="auto"><p id="61a39836-752c-4d05-84ff-a553c680f909" class="">Ishlatish uchun <code>&lt;set&gt;</code> header faylini qo&#x27;shish kerak:</p></div><div style="display:contents" dir="auto"><pre id="ade3a271-0cea-4e1a-ba1d-77c4a2c95cd4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;set&gt;
+using namespace std;
+
+set&lt;int&gt; sonlar;                         // Bo&#x27;sh set
+set&lt;string&gt; mevalar = {&quot;olma&quot;, &quot;banan&quot;, &quot;olma&quot;, &quot;anor&quot;};  
+// Natija: {&quot;anor&quot;, &quot;banan&quot;, &quot;olma&quot;} — tartiblangan, takrorlarsiz</code></pre></div><div style="display:contents" dir="auto"><h2 id="9ce57e33-9a05-4cea-a995-fc7a3549e75f" class="">3.2. Ichki tuzilishi: Red-Black Tree</h2></div><div style="display:contents" dir="auto"><p id="6c2a1361-fb39-4fc8-b63c-26c404756fb8" class=""><code>set</code> ichki tuzilishi Red-Black Tree bo&#x27;lgani uchun, elementlar har doim tartiblangan holda saqlanadi. Yangi element qo&#x27;shilganda, daraxt o&#x27;zini qayta muvozanatlaydi. Bu barcha asosiy operatsiyalarning O(log n) bo&#x27;lishini kafolatlaydi.</p></div><div style="display:contents" dir="auto"><h2 id="04a681f7-e7e7-4a75-aec3-cbe98f5254ab" class="">3.3. Elementlarni qo&#x27;shish</h2></div><div style="display:contents" dir="auto"><pre id="99f2f362-e05e-4dc8-aaef-fddf47a5cbe1" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">set&lt;int&gt; s;
+
+// insert() — element qo&#x27;shish
+s.insert(30);  // {30}
+s.insert(10);  // {10, 30} — avtomatik tartiblangan!
+s.insert(20);  // {10, 20, 30}
+s.insert(10);  // {10, 20, 30} — takroriy element e&#x27;tiborga olinmadi
+
+// insert() natijasi — pair&lt;iterator, bool&gt;
+auto natija = s.insert(25);
+if (natija.second) {
+    cout &lt;&lt; *natija.first &lt;&lt; &quot; qo&#x27;shildi&quot; &lt;&lt; endl;  // 25 qo&#x27;shildi
+} else {
+    cout &lt;&lt; &quot;Element allaqachon mavjud&quot; &lt;&lt; endl;
+}
+
+// emplace() — joyida yaratish (C++11)
+s.emplace(15);  // {10, 15, 20, 25, 30}</code></pre></div><div style="display:contents" dir="auto"><p id="78af1269-3d42-4b1e-b85d-5a4ac2c62d07" class=""><code>insert()</code> metodi <code>pair&lt;iterator, bool&gt;</code> qaytaradi: <code>bool</code> qiymati element muvaffaqiyatli qo&#x27;shilganmi yoki takroriy ekanligini bildiradi. Bu juda foydali xususiyat.</p></div><div style="display:contents" dir="auto"><h2 id="4d9f4807-8851-442c-a460-1b13bb2e0250" class="">3.4. Elementlarni o&#x27;chirish</h2></div><div style="display:contents" dir="auto"><pre id="9e7909b5-fb00-4b80-910a-c46a3c3affdb" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">set&lt;int&gt; s = {10, 20, 30, 40, 50};
+
+// Qiymat bo&#x27;yicha o&#x27;chirish
+s.erase(30);  // {10, 20, 40, 50} — 30 o&#x27;chirildi
+
+// Iterator bo&#x27;yicha o&#x27;chirish
+auto it = s.find(20);
+if (it != s.end()) {
+    s.erase(it);  // {10, 40, 50}
+}
+
+// Diapazon bo&#x27;yicha o&#x27;chirish
+s.erase(s.begin(), s.find(50));  // {50}</code></pre></div><div style="display:contents" dir="auto"><h2 id="968bf9cb-9476-416a-bb95-08bb43c10cad" class="">3.5. Elementni qidirish</h2></div><div style="display:contents" dir="auto"><p id="9da4ae36-31e3-4e43-988a-eef2497bf706" class=""><code>set</code> da qidirish — uning eng kuchli tomoni. Barcha qidiruv operatsiyalari <strong>O(log n)</strong> vaqtda bajariladi:</p></div><div style="display:contents" dir="auto"><pre id="4b8b26ea-3733-4e27-81ea-d0dcaceb6d01" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">set&lt;int&gt; s = {10, 20, 30, 40, 50};
+
+// find() — element topilsa iterator, topilmasa end() qaytaradi
+auto it = s.find(30);
+if (it != s.end()) {
+    cout &lt;&lt; &quot;Topildi: &quot; &lt;&lt; *it &lt;&lt; endl;  // Topildi: 30
+}
+
+// count() — element mavjudligini tekshirish (0 yoki 1)
+if (s.count(25) == 0) {
+    cout &lt;&lt; &quot;25 topilmadi&quot; &lt;&lt; endl;  // 25 topilmadi
+}
+
+// contains() — C++20 da qo&#x27;shilgan, eng qulay usul
+// if (s.contains(30)) { cout &lt;&lt; &quot;Bor!&quot;; }</code></pre></div><div style="display:contents" dir="auto"><h2 id="927aa50e-5f9e-4562-85c3-5f7a91c2feef" class="">3.6. Chegaraviy qidirish</h2></div><div style="display:contents" dir="auto"><p id="2606e633-fd05-429a-9ced-54446a7040ee" class=""><code>set</code> da ma&#x27;lum bir qiymatdan katta yoki kichik elementlarni topish uchun maxsus metodlar mavjud:</p></div><div style="display:contents" dir="auto"><pre id="b34c5e93-2469-4e17-a2eb-6e0c817ddaab" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">set&lt;int&gt; s = {10, 20, 30, 40, 50};
+
+// lower_bound() — berilgan qiymatdan katta yoki TENG bo&#x27;lgan birinchi element
+auto lb = s.lower_bound(25);  // 30 ga ishora qiladi
+cout &lt;&lt; *lb &lt;&lt; endl;          // 30
+
+// upper_bound() — berilgan qiymatdan QATIY KATTA bo&#x27;lgan birinchi element
+auto ub = s.upper_bound(30);  // 40 ga ishora qiladi
+cout &lt;&lt; *ub &lt;&lt; endl;          // 40
+
+// Diapazon: [20, 40) orasidagi elementlar
+for (auto it = s.lower_bound(20); it != s.upper_bound(40); ++it) {
+    cout &lt;&lt; *it &lt;&lt; &quot; &quot;;  // 20 30 40
+}</code></pre></div><div style="display:contents" dir="auto"><p id="a2e5238d-e1ad-452a-b0b8-57ce57b03a1f" class="">Bu metodlar ayniqsa <strong>diapazon bo&#x27;yicha qidirish</strong> kerak bo&#x27;lganda juda foydali.</p></div><div style="display:contents" dir="auto"><h2 id="9a4d7fcf-5c51-4fbb-8466-de0e2f8d1376" class="">3.7. Elementlarga murojaat</h2></div><div style="display:contents" dir="auto"><p id="7ffc40fb-31be-493e-ad64-7a4909c9e0a2" class=""><code>set</code> da elementlarga <strong>faqat iterator</strong> orqali murojaat qilish mumkin. <code>operator[]</code> yoki <code>at()</code> yo&#x27;q. Bundan tashqari, <code>set</code> elementlarini <strong>o&#x27;zgartirish mumkin emas</strong> — chunki elementning qiymati uning kaliti ham hisoblanadi. Qiymat o&#x27;zgartirilsa, tartib buziladi.</p></div><div style="display:contents" dir="auto"><pre id="0fa7f533-4d58-4fae-9d0a-295ed8d34ec0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">set&lt;int&gt; s = {10, 20, 30};
+
+// To&#x27;g&#x27;ri: iterator bilan o&#x27;qish
+for (auto it = s.begin(); it != s.end(); ++it) {
+    cout &lt;&lt; *it &lt;&lt; &quot; &quot;;  // 10 20 30
+}
+
+// NOTO&#x27;G&#x27;RI: elementni o&#x27;zgartirish
+// *it = 100;  // Kompilyatsiya xatosi!</code></pre></div><div style="display:contents" dir="auto"><p id="2de2b67d-30c4-4eca-892c-795b4da8dabd" class="">Elementni &quot;o&#x27;zgartirish&quot; uchun eski qiymatni o&#x27;chirib, yangisini qo&#x27;shish kerak.</p></div><div style="display:contents" dir="auto"><h2 id="d9b5c2c2-5b19-44e0-b5bf-215a6e918b1f" class="">3.8. <code>std::multiset</code></h2></div><div style="display:contents" dir="auto"><p id="af7c9f53-d8f8-48ef-88b5-45859c0f184d" class=""><code>multiset</code> — bu <code>set</code> ning takroriy elementlarga ruxsat beradigan versiyasi:</p></div><div style="display:contents" dir="auto"><pre id="ec3fa69b-54f3-488b-96f2-944be7c21cd7" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;set&gt;
+
+multiset&lt;int&gt; ms = {30, 10, 20, 10, 30, 10};
+// Natija: {10, 10, 10, 20, 30, 30} — tartiblangan, takrorlar saqlangan
+
+cout &lt;&lt; ms.count(10) &lt;&lt; endl;  // 3 (10 uch marta bor)</code></pre></div><div style="display:contents" dir="auto"><h2 id="fe054b76-ea83-4df5-8f31-6c25d2534557" class="">3.9. Ishlash tezligi (Big-O)</h2></div><div style="display:contents" dir="ltr"><table id="e27d68ca-513f-4d3e-b690-3720a4467b6d" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="a38a50b5-f91b-4d20-afe5-8a2a61af8c72"><td id="G&lt;FY" class=""><strong>Operatsiya</strong></td><td id="D?Ci" class=""><strong>Murakkablik</strong></td><td id="`\&lt;:" class=""><strong>Izoh</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="852fd527-9632-4dc0-acc1-1205fec18b1f"><td id="G&lt;FY" class="">Qo&#x27;shish (<code>insert</code>)</td><td id="D?Ci" class=""><strong>O(log n)</strong></td><td id="`\&lt;:" class="">Daraxtga joylash + muvozanatlash</td></tr></div><div style="display:contents" dir="ltr"><tr id="6b81dc7e-d4b2-4ef9-8b5b-fb1788de0927"><td id="G&lt;FY" class="">O&#x27;chirish (<code>erase</code>)</td><td id="D?Ci" class=""><strong>O(log n)</strong></td><td id="`\&lt;:" class="">Topish + o&#x27;chirish + muvozanatlash</td></tr></div><div style="display:contents" dir="ltr"><tr id="f4f6f002-7cb3-4177-94bc-ab3a54d1a3f9"><td id="G&lt;FY" class="">Qidirish (<code>find</code>)</td><td id="D?Ci" class=""><strong>O(log n)</strong></td><td id="`\&lt;:" class="">Ikkilik qidiruv daraxti bo&#x27;ylab</td></tr></div><div style="display:contents" dir="ltr"><tr id="39b908b0-b005-464b-8be9-583d1673564b"><td id="G&lt;FY" class=""><code>lower_bound</code> / <code>upper_bound</code></td><td id="D?Ci" class=""><strong>O(log n)</strong></td><td id="`\&lt;:" class="">Chegaraviy qidirish</td></tr></div><div style="display:contents" dir="ltr"><tr id="37833f42-fc4a-4745-8eaf-c026caa0cda8"><td id="G&lt;FY" class="">Iteratsiya</td><td id="D?Ci" class=""><strong>O(n)</strong></td><td id="`\&lt;:" class="">Barcha elementlarni ko&#x27;rib chiqish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="b7e2b24c-fb43-4bfe-81ea-1a2139a95907" class="">3.10. Maxsus taqqoslash funksiyasi (Custom Comparator)</h2></div><div style="display:contents" dir="auto"><p id="e2d01605-e8b6-4b9a-b662-7e736edb6a5f" class="">Standart holatda <code>set</code> elementlarni <strong>o&#x27;sish tartibida</strong> saqlaydi. Buni o&#x27;zgartirish uchun maxsus taqqoslash funksiyasi berish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="91b2a945-1186-491c-8f10-6e3364e532a0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Kamayish tartibida
+set&lt;int, greater&lt;int&gt;&gt; kamayuvchi = {30, 10, 50, 20};
+// Natija: {50, 30, 20, 10}
+
+// Lambda bilan (struct kerak)
+struct IsmBoʻyicha {
+    bool operator()(const string &amp;a, const string &amp;b) const {
+        return a.length() &lt; b.length();  // Uzunlik bo&#x27;yicha
+    }
+};
+
+set&lt;string, IsmBoʻyicha&gt; ismlar = {&quot;Ali&quot;, &quot;Sardorbek&quot;, &quot;Vali&quot;, &quot;No&quot;};
+// Natija: {&quot;No&quot;, &quot;Ali&quot;, &quot;Vali&quot;, &quot;Sardorbek&quot;}</code></pre></div><div style="display:contents" dir="auto"><h2 id="e628a7b8-682b-4a97-a4d9-1d2cc6a138ac" class="">3.11. Amaliy kod misoli</h2></div><div style="display:contents" dir="auto"><pre id="f0259824-a098-4632-8811-ce1d400ca7fe" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;set&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    set&lt;string&gt; kurslar;
+
+    // Kurslarni qo&#x27;shish
+    kurslar.insert(&quot;Matematika&quot;);
+    kurslar.insert(&quot;Fizika&quot;);
+    kurslar.insert(&quot;Dasturlash&quot;);
+    kurslar.insert(&quot;Matematika&quot;);  // Takroriy — e&#x27;tiborga olinmaydi
+    kurslar.insert(&quot;Kimyo&quot;);
+
+    // Chiqarish — avtomatik tartiblangan!
+    cout &lt;&lt; &quot;Noyob kurslar (&quot; &lt;&lt; kurslar.size() &lt;&lt; &quot; ta):&quot; &lt;&lt; endl;
+    for (const string &amp;kurs : kurslar) {
+        cout &lt;&lt; &quot;  - &quot; &lt;&lt; kurs &lt;&lt; endl;
+    }
+
+    // Qidirish
+    string qidirilgan = &quot;Fizika&quot;;
+    if (kurslar.count(qidirilgan)) {
+        cout &lt;&lt; &quot;\n&quot; &lt;&lt; qidirilgan &lt;&lt; &quot; mavjud!&quot; &lt;&lt; endl;
+    }
+
+    // O&#x27;chirish
+    kurslar.erase(&quot;Kimyo&quot;);
+    cout &lt;&lt; &quot;\nKimyo o&#x27;chirilgandan keyin: &quot; &lt;&lt; kurslar.size() &lt;&lt; &quot; ta kurs&quot; &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="bebd7388-eb45-4609-acaa-959ca0d3aaae" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="7d7e21e6-3726-4ca2-b480-7a0f66206a4d" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Noyob kurslar (4 ta):
+  - Dasturlash
+  - Fizika
+  - Kimyo
+  - Matematika
+
+Fizika mavjud!
+
+Kimyo o&#x27;chirilgandan keyin: 3 ta kurs</code></pre></div><div style="display:contents" dir="auto"><hr id="a841a602-a837-4bc1-91ed-0d5636eb7995"/></div><div style="display:contents" dir="auto"><h1 id="942e61e5-c592-4f57-92ed-a793ce08728e" class="">4-bob. <code>std::map</code> — Kalit-qiymat juftliklari lug&#x27;ati</h1></div><div style="display:contents" dir="auto"><h2 id="4ae631f6-5ce4-4bee-8181-6ac50605fdcb" class="">4.1. <code>map</code> nima?</h2></div><div style="display:contents" dir="auto"><p id="74a53078-9bda-4142-9a56-c7921938e191" class=""><code>std::map</code> — bu ma&#x27;lumotlarni <strong>kalit-qiymat juftliklari</strong> sifatida saqlaydigan assotsiativ konteynerdir. U real hayotdagi lug&#x27;atga o&#x27;xshaydi: har bir so&#x27;z (kalit) o&#x27;ziga tegishli ta&#x27;rif (qiymat) bilan bog&#x27;langan.</p></div><div style="display:contents" dir="auto"><p id="02370df8-9892-4236-9689-75faaaa26405" class=""><code>map</code> ning asosiy xususiyatlari:</p></div><div style="display:contents" dir="auto"><ol type="1" id="a6ac22d7-5e9e-4244-ad5f-05206b74b6e8" class="numbered-list" start="1"><li><strong>Kalit bo&#x27;yicha tartiblangan:</strong> Elementlar kalit bo&#x27;yicha avtomatik o&#x27;sish tartibida saqlanadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="620cd755-355c-4854-a621-823582442da1" class="numbered-list" start="2"><li><strong>Kalit takrorlanmas:</strong> Har bir kalit faqat bir marta bo&#x27;lishi mumkin.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="265d0ada-0919-4514-95d3-49825180c8d6" class="numbered-list" start="3"><li><strong>Tez qidirish:</strong> Kalit bo&#x27;yicha O(log n) da qidirish.</li></ol></div><div style="display:contents" dir="auto"><pre id="cbd23cc9-598c-44c9-b10d-e0736347bc35" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;map&gt;
+using namespace std;
+
+map&lt;string, int&gt; yoshlar;  // kalit: string, qiymat: int
+map&lt;int, string&gt; kodlar = {{404, &quot;Topilmadi&quot;}, {200, &quot;OK&quot;}, {500, &quot;Server xatosi&quot;}};</code></pre></div><div style="display:contents" dir="auto"><h2 id="50225aa4-7b78-448e-9131-42f89affb858" class="">4.2. Ichki tuzilishi</h2></div><div style="display:contents" dir="auto"><p id="0d75afd8-5eb5-4fff-83b0-687b8b4a189d" class=""><code>map</code> ham <code>set</code> kabi <strong>Red-Black Tree</strong> asosida qurilgan. Lekin <code>set</code> da faqat qiymat (u ham kalit) saqlanadi, <code>map</code> da esa har bir tugun <strong>kalit-qiymat juftligini</strong> (<code>pair&lt;const Key, Value&gt;</code>) saqlaydi. Daraxt <strong>kalit</strong> bo&#x27;yicha tartiblangan.</p></div><div style="display:contents" dir="auto"><h2 id="ab17ed59-d706-46c0-a896-74ec37dee538" class="">4.3. Element qo&#x27;shish</h2></div><div style="display:contents" dir="auto"><p id="4454953f-b8c8-4026-a31b-e6f1fd0c15a0" class=""><code>map</code> ga element qo&#x27;shishning bir nechta usuli bor:</p></div><div style="display:contents" dir="auto"><pre id="88e2d9d3-b623-424f-aa63-e3799aceee99" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">map&lt;string, int&gt; yoshlar;
+
+// 1. insert() — pair yordamida
+yoshlar.insert(pair&lt;string,int&gt;(&quot;Ali&quot;, 20));
+yoshlar.insert(make_pair(&quot;Vali&quot;, 22));
+yoshlar.insert({&quot;Sami&quot;, 19});  // C++11 initializer list
+
+// 2. operator[] — eng qulay usul
+yoshlar[&quot;Nodira&quot;] = 21;
+yoshlar[&quot;Sardor&quot;] = 23;
+
+// 3. emplace() — joyida yaratish (C++11)
+yoshlar.emplace(&quot;Aziza&quot;, 20);
+
+// 4. insert_or_assign() — mavjud bo&#x27;lsa yangilaydi (C++17)
+yoshlar.insert_or_assign(&quot;Ali&quot;, 25);  // Ali ning yoshi 25 ga o&#x27;zgardi</code></pre></div><div style="display:contents" dir="auto"><h2 id="07bbd180-0d64-41fd-8efa-1ad759d959ca" class="">4.4. <code>operator[]</code> va <code>at()</code> farqi</h2></div><div style="display:contents" dir="auto"><p id="a2ae412a-7bb3-4f0e-a5d6-092d4c4db1bd" class="">Bu ikki murojaat usuli o&#x27;rtasida juda muhim farq bor:</p></div><div style="display:contents" dir="auto"><pre id="8f0c5bf9-2716-47ae-b54f-0c66d00527c6" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">map&lt;string, int&gt; yoshlar = {{&quot;Ali&quot;, 20}, {&quot;Vali&quot;, 22}};
+
+// operator[] — kalit mavjud bo&#x27;lmasa YANGI ELEMENT YARATADI!
+cout &lt;&lt; yoshlar[&quot;Ali&quot;] &lt;&lt; endl;     // 20 — mavjud element
+cout &lt;&lt; yoshlar[&quot;Sami&quot;] &lt;&lt; endl;    // 0 — DIQQAT: &quot;Sami&quot; yangi element yaratildi!
+cout &lt;&lt; yoshlar.size() &lt;&lt; endl;     // 3 (2 emas!)
+
+// at() — kalit mavjud bo&#x27;lmasa OUT_OF_RANGE xatosi otadi
+try {
+    cout &lt;&lt; yoshlar.at(&quot;Vali&quot;) &lt;&lt; endl;    // 22 — to&#x27;g&#x27;ri
+    cout &lt;&lt; yoshlar.at(&quot;Nodira&quot;) &lt;&lt; endl;  // XATO! out_of_range
+}
+catch (const out_of_range &amp;e) {
+    cout &lt;&lt; &quot;Topilmadi!&quot; &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-orange_background callout" style="white-space:pre-wrap;display:flex" id="e8ce9d6a-49c1-4f14-aa54-45b8503dad0f"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="a86099ff-c4f9-40dc-9c7c-58a8b2eb61f7" class="">Muhim: <code>operator[]</code> kalit mavjud bo&#x27;lmasa <strong>yangi element yaratadi</strong> va unga default qiymat beradi (int uchun 0, string uchun &quot;&quot;). Bu ko&#x27;p boshlovchilarni chalkashtiradigan xususiyatdir. Agar faqat tekshirish kerak bo&#x27;lsa, <code>find()</code> yoki <code>count()</code> ishlating.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="889f20f4-2986-4917-8a70-1ec933ddc5fe" class="">4.5. Element o&#x27;chirish</h2></div><div style="display:contents" dir="auto"><pre id="cc71a286-f9a2-4f16-b148-79011ae03aff" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">map&lt;string, int&gt; yoshlar = {{&quot;Ali&quot;, 20}, {&quot;Vali&quot;, 22}, {&quot;Sami&quot;, 19}};
+
+// Kalit bo&#x27;yicha o&#x27;chirish
+yoshlar.erase(&quot;Vali&quot;);  // Vali o&#x27;chirildi
+
+// Iterator bo&#x27;yicha o&#x27;chirish
+auto it = yoshlar.find(&quot;Ali&quot;);
+if (it != yoshlar.end()) {
+    yoshlar.erase(it);  // Ali o&#x27;chirildi
+}
+
+// Barcha elementlarni o&#x27;chirish
+yoshlar.clear();</code></pre></div><div style="display:contents" dir="auto"><h2 id="e50e8e49-13b3-46e4-bcc8-61d59541911f" class="">4.6. Element qidirish</h2></div><div style="display:contents" dir="auto"><pre id="0c71e1a6-3c4a-439a-b1c9-8235082d292b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">map&lt;string, int&gt; yoshlar = {{&quot;Ali&quot;, 20}, {&quot;Vali&quot;, 22}, {&quot;Sami&quot;, 19}};
+
+// find() — kalit bo&#x27;yicha qidirish, O(log n)
+auto it = yoshlar.find(&quot;Vali&quot;);
+if (it != yoshlar.end()) {
+    cout &lt;&lt; it-&gt;first &lt;&lt; &quot;: &quot; &lt;&lt; it-&gt;second &lt;&lt; endl;  // Vali: 22
+}
+
+// count() — kalit mavjudligini tekshirish (0 yoki 1)
+if (yoshlar.count(&quot;Ali&quot;) &gt; 0) {
+    cout &lt;&lt; &quot;Ali topildi!&quot; &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="a0225bda-e1af-416c-9482-2cde5744d5f8" class="">4.7. Chegaraviy qidirish</h2></div><div style="display:contents" dir="auto"><p id="6e747031-922d-4abd-b26b-376a9fcf0d34" class=""><code>set</code> kabi <code>map</code> da ham <code>lower_bound()</code> va <code>upper_bound()</code> metodlari mavjud:</p></div><div style="display:contents" dir="auto"><pre id="1352f00e-3e7d-4077-9879-3dc626d6aab0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">map&lt;int, string&gt; talabalar = {
+    {101, &quot;Ali&quot;}, {105, &quot;Vali&quot;}, {110, &quot;Sami&quot;}, {115, &quot;Nodira&quot;}
+};
+
+// 105 dan katta yoki teng bo&#x27;lgan birinchi element
+auto lb = talabalar.lower_bound(105);
+cout &lt;&lt; lb-&gt;first &lt;&lt; &quot;: &quot; &lt;&lt; lb-&gt;second &lt;&lt; endl;  // 105: Vali
+
+// 110 dan qat&#x27;iy katta bo&#x27;lgan birinchi element
+auto ub = talabalar.upper_bound(110);
+cout &lt;&lt; ub-&gt;first &lt;&lt; &quot;: &quot; &lt;&lt; ub-&gt;second &lt;&lt; endl;  // 115: Nodira</code></pre></div><div style="display:contents" dir="auto"><h2 id="192bb853-fe3d-4ec4-b0b5-341b0b36351f" class="">4.8. Iteratsiya: Structured Bindings bilan</h2></div><div style="display:contents" dir="auto"><p id="66553b12-7df8-4673-a362-e02341c1ed09" class=""><code>map</code> bo&#x27;ylab iteratsiya qilishning eng qulay usuli C++17 dagi Structured Bindings:</p></div><div style="display:contents" dir="auto"><pre id="0d5e563b-b5c5-41ca-9bdc-ab2d49781623" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">map&lt;string, int&gt; yoshlar = {{&quot;Ali&quot;, 20}, {&quot;Vali&quot;, 22}, {&quot;Sami&quot;, 19}};
+
+// C++17: Structured Bindings — eng qulay
+for (const auto &amp;[ism, yosh] : yoshlar) {
+    cout &lt;&lt; ism &lt;&lt; &quot; — &quot; &lt;&lt; yosh &lt;&lt; &quot; yosh&quot; &lt;&lt; endl;
+}
+
+// C++11: auto bilan
+for (const auto &amp;juftlik : yoshlar) {
+    cout &lt;&lt; juftlik.first &lt;&lt; &quot; — &quot; &lt;&lt; juftlik.second &lt;&lt; endl;
+}
+
+// Klassik usul
+for (map&lt;string,int&gt;::iterator it = yoshlar.begin(); it != yoshlar.end(); ++it) {
+    cout &lt;&lt; it-&gt;first &lt;&lt; &quot; — &quot; &lt;&lt; it-&gt;second &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="4cf98551-bcaf-4a0f-ad2d-0546227e471b" class=""><strong>Natija (barchasi bir xil):</strong></p></div><div style="display:contents" dir="auto"><pre id="79525a73-fbae-474f-a1b0-40a74d183a0c" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Ali — 20 yosh
+Sami — 19 yosh
+Vali — 22 yosh</code></pre></div><div style="display:contents" dir="auto"><p id="71f9c3fc-24b4-47ce-871e-2ce40e402b27" class="">E&#x27;tibor bering: <code>map</code> elementlarni <strong>kalit bo&#x27;yicha tartiblangan</strong> holda chiqardi (Ali, Sami, Vali — alifbo tartibida).</p></div><div style="display:contents" dir="auto"><h2 id="d8f0f5c4-20d0-4ff5-9031-727024a2fd0e" class="">4.9. <code>std::multimap</code></h2></div><div style="display:contents" dir="auto"><p id="9f5b7173-9f18-4d46-a92e-958b85c501c0" class=""><code>multimap</code> — bitta kalitga <strong>bir nechta qiymat</strong> bog&#x27;lash imkonini beradi:</p></div><div style="display:contents" dir="auto"><pre id="c739f0dd-44d3-41f0-a79b-8695480fdcc3" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;map&gt;
+
+multimap&lt;string, string&gt; fanlar;
+fanlar.insert({&quot;Ali&quot;, &quot;Matematika&quot;});
+fanlar.insert({&quot;Ali&quot;, &quot;Fizika&quot;});      // Bir xil kalit — ruxsat etilgan!
+fanlar.insert({&quot;Ali&quot;, &quot;Dasturlash&quot;});
+fanlar.insert({&quot;Vali&quot;, &quot;Kimyo&quot;});
+
+// Ali ning barcha fanlari
+auto diapazon = fanlar.equal_range(&quot;Ali&quot;);
+for (auto it = diapazon.first; it != diapazon.second; ++it) {
+    cout &lt;&lt; it-&gt;first &lt;&lt; &quot;: &quot; &lt;&lt; it-&gt;second &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="7c50eaae-b02b-4710-863b-823a1e01601d"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="66393f42-fbce-4351-896e-9951c416cfc3" class="">Muhim: <code>multimap</code> da <code>operator[]</code> yo&#x27;q, chunki bitta kalitga bir nechta qiymat to&#x27;g&#x27;ri kelishi mumkin — qaysi birini qaytarish kerakligi noaniq.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="e410a444-7912-4c15-8706-d24099f15dba" class="">4.10. Ishlash tezligi (Big-O)</h2></div><div style="display:contents" dir="ltr"><table id="16f424d5-8bf1-4b3a-aff6-955209581808" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="9bec2f86-c4ee-407d-8207-922a7b0d6929"><td id="ATuD" class=""><strong>Operatsiya</strong></td><td id="bt{l" class=""><strong>Murakkablik</strong></td><td id="OA;}" class=""><strong>Izoh</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="1bc6d139-75ab-43bb-8077-2b0c0247a972"><td id="ATuD" class="">Qo&#x27;shish (<code>insert</code>, <code>[]</code>)</td><td id="bt{l" class=""><strong>O(log n)</strong></td><td id="OA;}" class="">Daraxtga joylash</td></tr></div><div style="display:contents" dir="ltr"><tr id="724bc277-a389-48be-a140-83d1f43ccb55"><td id="ATuD" class="">O&#x27;chirish (<code>erase</code>)</td><td id="bt{l" class=""><strong>O(log n)</strong></td><td id="OA;}" class="">Topish + o&#x27;chirish</td></tr></div><div style="display:contents" dir="ltr"><tr id="c2e60b97-0a50-4209-b141-d4a59dd84d08"><td id="ATuD" class="">Qidirish (<code>find</code>, <code>at</code>)</td><td id="bt{l" class=""><strong>O(log n)</strong></td><td id="OA;}" class="">Kalit bo&#x27;yicha</td></tr></div><div style="display:contents" dir="ltr"><tr id="4ad77415-3a22-45b8-a3dc-0589fb78c65f"><td id="ATuD" class=""><code>operator[]</code></td><td id="bt{l" class=""><strong>O(log n)</strong></td><td id="OA;}" class="">Mavjud bo&#x27;lmasa yangi yaratadi!</td></tr></div><div style="display:contents" dir="ltr"><tr id="ecc35ed8-65f2-429c-aa39-3f6fe054bc01"><td id="ATuD" class="">Iteratsiya</td><td id="bt{l" class=""><strong>O(n)</strong></td><td id="OA;}" class="">Barcha juftliklarni ko&#x27;rish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="6e49b625-0fb9-431a-8eb1-32dfcdfac12f" class="">4.11. Amaliy kod misoli</h2></div><div style="display:contents" dir="auto"><pre id="8f326ade-c5c9-4359-8e0a-bc8032d788f0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    map&lt;string, string&gt; telefonlar;
+
+    // Kontaktlar qo&#x27;shish
+    telefonlar[&quot;Ali&quot;] = &quot;+998901234567&quot;;
+    telefonlar[&quot;Vali&quot;] = &quot;+998907654321&quot;;
+    telefonlar[&quot;Sami&quot;] = &quot;+998901112233&quot;;
+    telefonlar[&quot;Nodira&quot;] = &quot;+998909998877&quot;;
+
+    // Barcha kontaktlar (kalit bo&#x27;yicha tartiblangan)
+    cout &lt;&lt; &quot;Telefon daftarchasi:&quot; &lt;&lt; endl;
+    for (const auto &amp;[ism, raqam] : telefonlar) {
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; ism &lt;&lt; &quot;: &quot; &lt;&lt; raqam &lt;&lt; endl;
+    }
+
+    // Qidirish
+    string qidiruv = &quot;Vali&quot;;
+    auto it = telefonlar.find(qidiruv);
+    if (it != telefonlar.end()) {
+        cout &lt;&lt; &quot;\n&quot; &lt;&lt; qidiruv &lt;&lt; &quot; ning raqami: &quot; &lt;&lt; it-&gt;second &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; &quot;\n&quot; &lt;&lt; qidiruv &lt;&lt; &quot; topilmadi!&quot; &lt;&lt; endl;
+    }
+
+    // Yangilash
+    telefonlar[&quot;Ali&quot;] = &quot;+998901111111&quot;;
+    cout &lt;&lt; &quot;\nAli ning yangi raqami: &quot; &lt;&lt; telefonlar[&quot;Ali&quot;] &lt;&lt; endl;
+
+    // O&#x27;chirish
+    telefonlar.erase(&quot;Sami&quot;);
+    cout &lt;&lt; &quot;\nSami o&#x27;chirildi. Qoldi: &quot; &lt;&lt; telefonlar.size() &lt;&lt; &quot; ta kontakt&quot; &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="c26e9fe1-d148-4e51-aa09-21598430a3a8" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="ce003917-5b77-4dd0-8f17-8534cb9881e8" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Telefon daftarchasi:
+  Ali: +998901234567
+  Nodira: +998909998877
+  Sami: +998901112233
+  Vali: +998907654321
+
+Vali ning raqami: +998907654321
+
+Ali ning yangi raqami: +998901111111
+
+Sami o&#x27;chirildi. Qoldi: 3 ta kontakt</code></pre></div><div style="display:contents" dir="auto"><hr id="b48bc74a-dc1e-41ce-8834-cb6d452f03b3"/></div><div style="display:contents" dir="auto"><h1 id="73130f78-0147-40f8-b2c2-15ec54b1b155" class="">5-bob. Tartiblanmagan konteynerlar</h1></div><div style="display:contents" dir="auto"><h2 id="d2a9ef56-1243-4655-aada-4da8874f094a" class="">5.1. Xesh-jadval asosidagi tuzilma</h2></div><div style="display:contents" dir="auto"><p id="b2ffef9c-3682-4314-a08b-94645ad6789f" class=""><code>unordered_set</code> va <code>unordered_map</code> ichki tuzilishi <strong>xesh-jadval (hash table)</strong> dir. Har bir element qo&#x27;shilayotganda, uning kalitidan maxsus <strong>xesh funksiyasi</strong> orqali raqamli indeks hisoblanadi va element shu indeksga mos &quot;chelak&quot;ga (bucket) joylashtiriladi.</p></div><div style="display:contents" dir="auto"><p id="35bcbcb4-fd85-4d11-acc7-7978513f8c8b" class="">Bu yondashuvning afzalligi — <strong>o&#x27;rtacha holda O(1)</strong> vaqt murakkabligi. Lekin eng yomon holatda (ko&#x27;p xesh to&#x27;qnashuvlar bo&#x27;lganda) O(n) ga tushishi mumkin.</p></div><div style="display:contents" dir="auto"><h2 id="0a5609d4-a0f3-479b-b759-9541fefdbc1e" class="">5.2. <code>unordered_set</code></h2></div><div style="display:contents" dir="auto"><pre id="2f622e85-bccd-4c97-8ebc-c8ec5ac2980b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;unordered_set&gt;
+
+unordered_set&lt;int&gt; s = {30, 10, 50, 20, 40};
+
+s.insert(25);           // O(1) o&#x27;rtacha
+s.erase(10);            // O(1) o&#x27;rtacha
+bool bor = s.count(30); // O(1) o&#x27;rtacha
+
+// DIQQAT: elementlar tartiblangan EMAS!
+for (int x : s) cout &lt;&lt; x &lt;&lt; &quot; &quot;;  // Tartib kafolatlanmaydi</code></pre></div><div style="display:contents" dir="auto"><h2 id="79955d00-7b94-47eb-960b-e8addaebf82b" class="">5.3. <code>unordered_map</code></h2></div><div style="display:contents" dir="auto"><pre id="00093817-6aeb-4700-9b95-bb0b309bc5cf" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;unordered_map&gt;
+
+unordered_map&lt;string, int&gt; yoshlar;
+yoshlar[&quot;Ali&quot;] = 20;    // O(1) o&#x27;rtacha
+yoshlar[&quot;Vali&quot;] = 22;   // O(1) o&#x27;rtacha
+
+auto it = yoshlar.find(&quot;Ali&quot;);  // O(1) o&#x27;rtacha</code></pre></div><div style="display:contents" dir="auto"><h2 id="2f5a1123-7546-4892-b7ac-61715408eb75" class="">5.4. Ishlash tezligi</h2></div><div style="display:contents" dir="ltr"><table id="daeea2c2-3add-44eb-b787-38356ef95efe" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="a0cf700b-36db-4217-850a-8d5a954ef37b"><td id="awSy" class=""><strong>Operatsiya</strong></td><td id="nHSf" class=""><code><strong>map</strong></code><strong> / </strong><code><strong>set</strong></code></td><td id="CjaZ" class=""><code><strong>unordered_map</strong></code><strong> / </strong><code><strong>unordered_set</strong></code></td></tr></div><div style="display:contents" dir="ltr"><tr id="27e1da95-203a-4cd8-b046-b459a2561738"><td id="awSy" class="">Qo&#x27;shish</td><td id="nHSf" class="">O(log n)</td><td id="CjaZ" class=""><strong>O(1)</strong> o&#x27;rtacha, O(n) eng yomon</td></tr></div><div style="display:contents" dir="ltr"><tr id="b9fec397-102c-46a2-96eb-a5afe4da5a33"><td id="awSy" class="">Qidirish</td><td id="nHSf" class="">O(log n)</td><td id="CjaZ" class=""><strong>O(1)</strong> o&#x27;rtacha, O(n) eng yomon</td></tr></div><div style="display:contents" dir="ltr"><tr id="5442eddc-226f-42fe-b82d-a7aeadfbe310"><td id="awSy" class="">O&#x27;chirish</td><td id="nHSf" class="">O(log n)</td><td id="CjaZ" class=""><strong>O(1)</strong> o&#x27;rtacha, O(n) eng yomon</td></tr></div><div style="display:contents" dir="ltr"><tr id="a15e07a0-627f-427d-b6f9-cc8c1938a6f7"><td id="awSy" class="">Tartib</td><td id="nHSf" class="">✅ Kalit bo&#x27;yicha tartiblangan</td><td id="CjaZ" class="">❌ Tartiblanmagan</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="79a8ff87-3b55-482d-bfcb-5b8ae0dc6231" class="">5.5. Qachon <code>unordered</code> konteyner tanlash kerak?</h2></div><div style="display:contents" dir="auto"><ul id="6712f44c-8014-42dd-bf73-b4bc259bc831" class="bulleted-list"><li style="list-style-type:disc"><strong>Tartib kerak emas va faqat tezlik muhim bo&#x27;lsa</strong> → <code>unordered_map</code> / <code>unordered_set</code></li></ul></div><div style="display:contents" dir="auto"><ul id="382f6ff2-76e6-4dec-9cad-55930815cca1" class="bulleted-list"><li style="list-style-type:disc"><strong>Tartib kerak bo&#x27;lsa yoki </strong><code><strong>lower_bound</strong></code><strong>/</strong><code><strong>upper_bound</strong></code><strong> ishlatish kerak bo&#x27;lsa</strong> → <code>map</code> / <code>set</code></li></ul></div><div style="display:contents" dir="auto"><hr id="0ed88eca-ef95-47f4-be4f-95287167e656"/></div><div style="display:contents" dir="auto"><h1 id="8dc2d813-d11e-4dcd-af6a-348ac3d86b33" class="">6-bob. Qidiruv algoritmlari</h1></div><div style="display:contents" dir="auto"><h2 id="20d8e26e-0a57-457b-a830-1b4bbfa85870" class="">6.1. <code>std::find()</code> — Ketma-ket qidirish</h2></div><div style="display:contents" dir="auto"><p id="54f5b7c0-2a5f-4d7c-9378-1df8afe4df25" class=""><code>std::find()</code> — konteynerda elementni <strong>boshidan oxirigacha ketma-ket</strong> qidiradigan algoritm. U har qanday konteyner bilan ishlaydi, lekin <strong>O(n)</strong> vaqt murakkabligiga ega:</p></div><div style="display:contents" dir="auto"><pre id="735ab1dd-1564-4c09-9753-e438349fd106" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+
+vector&lt;int&gt; v = {10, 20, 30, 40, 50};
+
+auto it = find(v.begin(), v.end(), 30);
+if (it != v.end()) {
+    cout &lt;&lt; &quot;Topildi: &quot; &lt;&lt; *it &lt;&lt; endl;          // Topildi: 30
+    cout &lt;&lt; &quot;Indeks: &quot; &lt;&lt; (it - v.begin()) &lt;&lt; endl; // Indeks: 2
+} else {
+    cout &lt;&lt; &quot;Topilmadi&quot; &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="f5bb4a3d-b6f0-4949-bd17-f75ba7655c93" class="">6.2. <code>std::find_if()</code> — Shart bo&#x27;yicha qidirish</h2></div><div style="display:contents" dir="auto"><p id="151f945f-6d44-41c3-b2fb-afc0d3acb3ab" class=""><code>find_if()</code> — berilgan shartga mos keladigan <strong>birinchi</strong> elementni topadi:</p></div><div style="display:contents" dir="auto"><pre id="47d46f15-6c5a-4868-85ee-bc9cbd17a811" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {3, 7, 12, 5, 18, 9};
+
+// Birinchi juft sonni topish
+auto it = find_if(v.begin(), v.end(), [](int x) {
+    return x % 2 == 0;
+});
+
+if (it != v.end()) {
+    cout &lt;&lt; &quot;Birinchi juft son: &quot; &lt;&lt; *it &lt;&lt; endl;  // 12
+}
+
+// Birinchi 10 dan katta sonni topish
+auto it2 = find_if(v.begin(), v.end(), [](int x) {
+    return x &gt; 10;
+});
+cout &lt;&lt; &quot;10 dan katta birinchi: &quot; &lt;&lt; *it2 &lt;&lt; endl;  // 12</code></pre></div><div style="display:contents" dir="auto"><h2 id="630f251d-dacd-4dc1-83f7-22310ba8aec3" class="">6.3. <code>std::binary_search()</code> — Ikkilik qidirish</h2></div><div style="display:contents" dir="auto"><p id="7cda8bda-a3fd-4042-a092-e3df9e8d4ba3" class=""><code>binary_search()</code> — <strong>tartiblangan</strong> konteynerlarda ishlaydi va element mavjud yoki yo&#x27;qligini <strong>O(log n)</strong> da aniqlaydi:</p></div><div style="display:contents" dir="auto"><pre id="e3636412-76b0-49bc-b9a2-eebc3c8497d5" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {10, 20, 30, 40, 50};  // Tartiblangan bo&#x27;lishi SHART!
+
+bool bor = binary_search(v.begin(), v.end(), 30);
+cout &lt;&lt; (bor ? &quot;Topildi&quot; : &quot;Topilmadi&quot;) &lt;&lt; endl;  // Topildi
+
+bool bor2 = binary_search(v.begin(), v.end(), 25);
+cout &lt;&lt; (bor2 ? &quot;Topildi&quot; : &quot;Topilmadi&quot;) &lt;&lt; endl;  // Topilmadi</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-orange_background callout" style="white-space:pre-wrap;display:flex" id="e3f44d4e-2fe6-4a5b-970c-8c3adf4d1b51"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="84c9bd22-b2a6-4e5d-ba9f-ca1656607ffe" class="">Muhim: <code>binary_search()</code> faqat <code>true</code> yoki <code>false</code> qaytaradi — elementning o&#x27;zini yoki pozitsiyasini bermaydi. Pozitsiya kerak bo&#x27;lsa, <code>lower_bound()</code> ishlating.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="722a0290-8fdb-4be3-9b96-dfbb9f37eebf" class="">6.4. <code>std::lower_bound()</code> va <code>std::upper_bound()</code></h2></div><div style="display:contents" dir="auto"><p id="dac827d5-9885-499b-9adf-32537be2023a" class="">Bu algoritmlar <strong>tartiblangan</strong> konteynerlarda ishlaydi va element pozitsiyasini O(log n) da topadi:</p></div><div style="display:contents" dir="auto"><pre id="679b6769-5293-48b4-8db9-d9526da9669e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {10, 20, 30, 30, 40, 50};
+
+// lower_bound — berilgan qiymatdan &gt;= bo&#x27;lgan birinchi element
+auto lb = lower_bound(v.begin(), v.end(), 30);
+cout &lt;&lt; &quot;lower_bound(30): indeks &quot; &lt;&lt; (lb - v.begin()) &lt;&lt; endl;  // indeks 2
+
+// upper_bound — berilgan qiymatdan &gt; bo&#x27;lgan birinchi element
+auto ub = upper_bound(v.begin(), v.end(), 30);
+cout &lt;&lt; &quot;upper_bound(30): indeks &quot; &lt;&lt; (ub - v.begin()) &lt;&lt; endl;  // indeks 4
+
+// 30 necha marta bor?
+cout &lt;&lt; &quot;30 soni: &quot; &lt;&lt; (ub - lb) &lt;&lt; &quot; marta&quot; &lt;&lt; endl;  // 2 marta</code></pre></div><div style="display:contents" dir="auto"><h2 id="a6f36034-d550-4c97-9e61-de9ed9c91a34" class="">6.5. <code>std::count()</code> va <code>std::count_if()</code></h2></div><div style="display:contents" dir="auto"><pre id="33cfdf27-81b7-4889-9740-42afceae913c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {1, 2, 3, 2, 5, 2, 7};
+
+// count — aniq qiymatni sanash
+int soni = count(v.begin(), v.end(), 2);
+cout &lt;&lt; &quot;2 soni: &quot; &lt;&lt; soni &lt;&lt; endl;  // 3
+
+// count_if — shart bo&#x27;yicha sanash
+int juftlar = count_if(v.begin(), v.end(), [](int x) {
+    return x % 2 == 0;
+});
+cout &lt;&lt; &quot;Juft sonlar: &quot; &lt;&lt; juftlar &lt;&lt; endl;  // 3</code></pre></div><div style="display:contents" dir="auto"><h2 id="1ae2dcaf-9368-477f-8aeb-a66bc142bee1" class="">6.6. Konteynerning <code>find()</code> metodi vs STL <code>std::find()</code></h2></div><div style="display:contents" dir="auto"><p id="e278498a-2c28-44fa-8271-2c055228f120" class=""><code>set</code> va <code>map</code> ning <strong>o&#x27;z </strong><code><strong>find()</strong></code><strong> metodi</strong> bor va u STL ning <code>std::find()</code> algoritmidan <strong>ancha tezroq</strong>:</p></div><div style="display:contents" dir="auto"><ul id="f9cfd2bb-93c1-449f-be08-a979a41f7b94" class="bulleted-list"><li style="list-style-type:disc"><code><strong>set::find()</strong></code> — O(log n) — Red-Black Tree bo&#x27;ylab qidiradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="193f1a87-2975-43cd-aa38-5e24629ba0e3" class="bulleted-list"><li style="list-style-type:disc"><code><strong>std::find()</strong></code> — O(n) — elementlarni boshidan oxirigacha ketma-ket ko&#x27;rib chiqadi.</li></ul></div><div style="display:contents" dir="auto"><p id="e2cc25db-886d-4a6d-8eb7-df994a771a1a" class="">Shuning uchun <code>set</code> va <code>map</code> bilan ishlashda <strong>har doim konteynerning o&#x27;z </strong><code><strong>find()</strong></code><strong> metodini</strong> ishlating:</p></div><div style="display:contents" dir="auto"><pre id="2f81476c-eccf-468c-a7a7-1b426da0ea84" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">set&lt;int&gt; s = {10, 20, 30, 40, 50};
+
+// TO&#x27;G&#x27;RI — O(log n)
+auto it1 = s.find(30);
+
+// NOTO&#x27;G&#x27;RI — O(n), sekinroq!
+auto it2 = find(s.begin(), s.end(), 30);</code></pre></div><div style="display:contents" dir="auto"><h2 id="e4a32df3-9a21-45d6-ac9d-acca60fa6edd" class="">6.7. Amaliy misol: talabalarni turli usullarda qidirish</h2></div><div style="display:contents" dir="auto"><pre id="7abf4f8e-0a33-4759-8336-df275315e923" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    // 1. vector da find bilan qidirish — O(n)
+    vector&lt;string&gt; vTalabalar = {&quot;Ali&quot;, &quot;Vali&quot;, &quot;Sami&quot;, &quot;Nodira&quot;};
+    auto it = find(vTalabalar.begin(), vTalabalar.end(), &quot;Sami&quot;);
+    if (it != vTalabalar.end())
+        cout &lt;&lt; &quot;vector: &quot; &lt;&lt; *it &lt;&lt; &quot; topildi&quot; &lt;&lt; endl;
+
+    // 2. set da find bilan qidirish — O(log n)
+    set&lt;string&gt; sTalabalar(vTalabalar.begin(), vTalabalar.end());
+    auto it2 = sTalabalar.find(&quot;Sami&quot;);
+    if (it2 != sTalabalar.end())
+        cout &lt;&lt; &quot;set: &quot; &lt;&lt; *it2 &lt;&lt; &quot; topildi&quot; &lt;&lt; endl;
+
+    // 3. map da find bilan qidirish — O(log n)
+    map&lt;string, int&gt; mTalabalar = {{&quot;Ali&quot;, 85}, {&quot;Sami&quot;, 92}};
+    auto it3 = mTalabalar.find(&quot;Sami&quot;);
+    if (it3 != mTalabalar.end())
+        cout &lt;&lt; &quot;map: &quot; &lt;&lt; it3-&gt;first &lt;&lt; &quot; = &quot; &lt;&lt; it3-&gt;second &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><hr id="188945fd-a366-4c32-9564-440e473e1212"/></div><div style="display:contents" dir="auto"><h1 id="5daee2a9-cffd-49b9-8e99-dc927df5c98a" class="">7-bob. Saralash algoritmlari</h1></div><div style="display:contents" dir="auto"><h2 id="9d01600e-b04d-4d4e-aa36-97ace38c14d8" class="">7.1. <code>std::sort()</code> — Asosiy saralash</h2></div><div style="display:contents" dir="auto"><p id="0ba13954-b371-4095-82c0-6b9936a2fc40" class=""><code>std::sort()</code> — C++ standart kutubxonasidagi eng ko&#x27;p ishlatiladigan saralash algoritmidir. U <strong>IntroSort</strong> (Quicksort + Heapsort + Insertion sort aralashmasi) algoritmini ishlatadi va <strong>O(n log n)</strong> vaqt murakkabligiga ega.</p></div><div style="display:contents" dir="auto"><pre id="3a543278-194c-4fda-a620-6a433f5fb609" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+
+vector&lt;int&gt; v = {50, 30, 10, 40, 20};
+
+// O&#x27;sish tartibida saralash (standart)
+sort(v.begin(), v.end());
+// Natija: {10, 20, 30, 40, 50}
+
+// Kamayish tartibida saralash
+sort(v.begin(), v.end(), greater&lt;int&gt;());
+// Natija: {50, 40, 30, 20, 10}</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-orange_background callout" style="white-space:pre-wrap;display:flex" id="f1d59a87-d9e9-47cd-ae3d-a2b982347636"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="42fe7edb-7d06-4ed9-8640-e71891afa521" class="">Muhim: <code>std::sort()</code> faqat <strong>Random Access Iterator</strong> ni qo&#x27;llab-quvvatlaydigan konteynerlar bilan ishlaydi: <code>vector</code>, <code>deque</code>, <code>array</code> va oddiy massivlar. <code>list</code> va <code>set</code>/<code>map</code> bilan ishlamaydi!</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="36a2643c-f763-459b-95bf-a7fc8e702f50" class="">7.2. Maxsus taqqoslash funksiyasi (Custom Comparator)</h2></div><div style="display:contents" dir="auto"><p id="2ffda056-e597-4bc7-a11b-e42ce955b8bc" class="">Murakkab ob&#x27;yektlarni saralash uchun maxsus taqqoslash funksiyasi (lambda yoki funksiya) berish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="18c5323e-fa16-449c-878c-4c72f2179776" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">struct Talaba {
+    string ism;
+    int baho;
+    double gpa;
+};
+
+vector&lt;Talaba&gt; talabalar = {
+    {&quot;Ali&quot;, 85, 3.8},
+    {&quot;Vali&quot;, 92, 3.5},
+    {&quot;Sami&quot;, 78, 4.0},
+    {&quot;Nodira&quot;, 92, 3.9}
+};
+
+// Baho bo&#x27;yicha kamayish tartibida
+sort(talabalar.begin(), talabalar.end(),
+     [](const Talaba &amp;a, const Talaba &amp;b) {
+         return a.baho &gt; b.baho;
+     });
+
+// Ism bo&#x27;yicha alifbo tartibida
+sort(talabalar.begin(), talabalar.end(),
+     [](const Talaba &amp;a, const Talaba &amp;b) {
+         return a.ism &lt; b.ism;
+     });
+
+// Murakkab saralash: avval baho (kamayish), teng bo&#x27;lsa GPA (kamayish)
+sort(talabalar.begin(), talabalar.end(),
+     [](const Talaba &amp;a, const Talaba &amp;b) {
+         if (a.baho != b.baho) return a.baho &gt; b.baho;
+         return a.gpa &gt; b.gpa;
+     });</code></pre></div><div style="display:contents" dir="auto"><h2 id="7feb0919-b6aa-4425-98af-c8831ec335b1" class="">7.3. <code>std::stable_sort()</code> — Barqaror saralash</h2></div><div style="display:contents" dir="auto"><p id="78da50ac-20ee-4b2b-9773-7124d32ca4a9" class=""><code>stable_sort()</code> — teng qiymatli elementlarning <strong>asl tartibini saqlab qoladigan</strong> saralash algoritmi:</p></div><div style="display:contents" dir="auto"><pre id="30312673-7200-4bb3-a297-05f179f37c77" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;Talaba&gt; talabalar = {
+    {&quot;Ali&quot;, 85, 3.8},
+    {&quot;Vali&quot;, 92, 3.5},
+    {&quot;Sami&quot;, 92, 4.0},   // Vali va Sami bahosi teng
+    {&quot;Nodira&quot;, 78, 3.9}
+};
+
+// stable_sort: teng baholi talabalar asl tartibda qoladi
+stable_sort(talabalar.begin(), talabalar.end(),
+            [](const Talaba &amp;a, const Talaba &amp;b) {
+                return a.baho &gt; b.baho;
+            });
+// Natija: Vali(92), Sami(92), Ali(85), Nodira(78)
+// Vali Sami dan oldin — asl tartib saqlandi!</code></pre></div><div style="display:contents" dir="auto"><p id="9e9e15c3-1800-41c8-a8f4-2879e1e0d10e" class=""><code>std::sort()</code> da esa Vali va Sami o&#x27;rinlari almashib qolishi mumkin — bu kafolatlanmaydi.</p></div><div style="display:contents" dir="auto"><h2 id="b952284d-5792-4a1a-8374-4bf9f3112f1e" class="">7.4. <code>std::partial_sort()</code> — Qisman saralash</h2></div><div style="display:contents" dir="auto"><p id="d3b10cc8-210c-4091-b50f-b1a1948acbc0" class="">Agar sizga faqat <strong>eng katta (yoki eng kichik) k ta element</strong> kerak bo&#x27;lsa, butun massivni saralash shart emas:</p></div><div style="display:contents" dir="auto"><pre id="dac0e822-cd3a-45c6-b61b-e316f22d744a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {50, 30, 10, 40, 20, 80, 60, 70};
+
+// Faqat eng kichik 3 ta elementni saralash
+partial_sort(v.begin(), v.begin() + 3, v.end());
+// Natija: {10, 20, 30, ...qolganlari tartibsiz...}
+
+cout &lt;&lt; &quot;Top 3 kichik: &quot;;
+for (int i = 0; i &lt; 3; i++) cout &lt;&lt; v[i] &lt;&lt; &quot; &quot;;  // 10 20 30</code></pre></div><div style="display:contents" dir="auto"><p id="a8673e4a-6dc0-4bc0-96b8-25dafb9d43b4" class="">Bu <code>sort()</code> dan tezroq ishlaydi — O(n log k) vs O(n log n).</p></div><div style="display:contents" dir="auto"><h2 id="2c11e99a-7b3e-4559-9c79-289384d85d12" class="">7.5. <code>std::nth_element()</code> — N-chi elementni topish</h2></div><div style="display:contents" dir="auto"><p id="7abb960c-26ee-4470-a60e-57ff59b8226c" class="">Butun massivni saralamay, <strong>n-chi eng kichik (yoki katta) elementni</strong> topish uchun ishlatiladi. Masalan, medianni topish:</p></div><div style="display:contents" dir="auto"><pre id="58478de9-dc91-4a5f-85fd-1e9b00056770" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {50, 30, 10, 40, 20};
+
+// 2-indeksdagi element (median) to&#x27;g&#x27;ri joyga qo&#x27;yiladi
+nth_element(v.begin(), v.begin() + 2, v.end());
+cout &lt;&lt; &quot;Median: &quot; &lt;&lt; v[2] &lt;&lt; endl;  // 30
+// v[2] dan oldingilar kichikroq, keyingilar kattaroq (lekin tartibsiz)</code></pre></div><div style="display:contents" dir="auto"><p id="2cd93d4d-035a-4068-88b7-8e71eea615ea" class="">Vaqt murakkabligi <strong>O(n)</strong> — bu <code>sort()</code> ning O(n log n) dan ancha tez.</p></div><div style="display:contents" dir="auto"><h2 id="4861f428-bb67-4cb0-af1f-7d1a63cee430" class="">7.6. <code>std::is_sorted()</code> — Tartiblangan yoki yo&#x27;q?</h2></div><div style="display:contents" dir="auto"><pre id="4c9e459c-ea93-4983-9276-e067fd84f972" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v1 = {10, 20, 30, 40, 50};
+vector&lt;int&gt; v2 = {50, 30, 10, 40, 20};
+
+cout &lt;&lt; is_sorted(v1.begin(), v1.end()) &lt;&lt; endl;  // 1 (true)
+cout &lt;&lt; is_sorted(v2.begin(), v2.end()) &lt;&lt; endl;  // 0 (false)</code></pre></div><div style="display:contents" dir="auto"><h2 id="4f843334-905c-4305-8bc1-9f9306e77487" class="">7.7. Qaysi konteynerlarni <code>std::sort()</code> bilan saralash mumkin?</h2></div><div style="display:contents" dir="auto"><p id="e39a0584-70db-46e8-b259-67dabedc7f9e" class=""><code>std::sort()</code> faqat <strong>Random Access Iterator</strong> ni qo&#x27;llab-quvvatlaydigan konteynerlar bilan ishlaydi:</p></div><div style="display:contents" dir="auto"><ul id="a1da9335-5bb9-4b25-a1b0-a14a18ee781b" class="bulleted-list"><li style="list-style-type:disc"><code>vector</code> ✅</li></ul></div><div style="display:contents" dir="auto"><ul id="9ce63568-883e-4581-b85b-5596a87868f1" class="bulleted-list"><li style="list-style-type:disc"><code>deque</code> ✅</li></ul></div><div style="display:contents" dir="auto"><ul id="6086a73f-8791-4d51-9ced-e86d6977d5e1" class="bulleted-list"><li style="list-style-type:disc"><code>array</code> ✅</li></ul></div><div style="display:contents" dir="auto"><ul id="18e5dbea-5293-4a2e-b942-04eab2a50c28" class="bulleted-list"><li style="list-style-type:disc">Oddiy C-massiv ✅</li></ul></div><div style="display:contents" dir="auto"><ul id="82619a13-d200-4f41-85c2-091224d11f33" class="bulleted-list"><li style="list-style-type:disc"><code>list</code> ❌ (o&#x27;zining <code>list::sort()</code> metodi bor)</li></ul></div><div style="display:contents" dir="auto"><ul id="5b766324-0ffd-44e6-b8c7-1515248db7b1" class="bulleted-list"><li style="list-style-type:disc"><code>set</code> / <code>map</code> ❌ (allaqachon tartiblangan, saralash kerak emas va mumkin emas)</li></ul></div><div style="display:contents" dir="auto"><h2 id="ff794bb2-23a6-48cc-94d3-3bf27bff8f02" class="">7.8. Amaliy misol: talabalarni turli mezonlar bo&#x27;yicha saralash</h2></div><div style="display:contents" dir="auto"><pre id="d4fe3644-e951-4a68-acf0-633aad93382e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Talaba {
+    string ism;
+    int baho;
+};
+
+void chiqar(const vector&lt;Talaba&gt; &amp;t, const string &amp;sarlavha) {
+    cout &lt;&lt; &quot;\n&quot; &lt;&lt; sarlavha &lt;&lt; &quot;:&quot; &lt;&lt; endl;
+    for (const auto &amp;tal : t) {
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; tal.ism &lt;&lt; &quot; — &quot; &lt;&lt; tal.baho &lt;&lt; endl;
+    }
+}
+
+int main() {
+    vector&lt;Talaba&gt; talabalar = {
+        {&quot;Ali&quot;, 85}, {&quot;Vali&quot;, 92}, {&quot;Sami&quot;, 78},
+        {&quot;Nodira&quot;, 96}, {&quot;Sardor&quot;, 88}
+    };
+
+    // 1. Baho bo&#x27;yicha (o&#x27;sish)
+    sort(talabalar.begin(), talabalar.end(),
+         [](const Talaba &amp;a, const Talaba &amp;b) { return a.baho &lt; b.baho; });
+    chiqar(talabalar, &quot;Baho bo&#x27;yicha (o&#x27;sish)&quot;);
+
+    // 2. Baho bo&#x27;yicha (kamayish) — reyting
+    sort(talabalar.begin(), talabalar.end(),
+         [](const Talaba &amp;a, const Talaba &amp;b) { return a.baho &gt; b.baho; });
+    chiqar(talabalar, &quot;Reyting (kamayish)&quot;);
+
+    // 3. Ism bo&#x27;yicha (alifbo)
+    sort(talabalar.begin(), talabalar.end(),
+         [](const Talaba &amp;a, const Talaba &amp;b) { return a.ism &lt; b.ism; });
+    chiqar(talabalar, &quot;Ism bo&#x27;yicha (alifbo)&quot;);
+
+    // 4. Top 3 ni topish (partial_sort)
+    sort(talabalar.begin(), talabalar.end(),
+         [](const Talaba &amp;a, const Talaba &amp;b) { return a.baho &gt; b.baho; });
+    cout &lt;&lt; &quot;\nTop 3:&quot; &lt;&lt; endl;
+    for (int i = 0; i &lt; 3 &amp;&amp; i &lt; talabalar.size(); i++) {
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; (i+1) &lt;&lt; &quot;. &quot; &lt;&lt; talabalar[i].ism
+             &lt;&lt; &quot; — &quot; &lt;&lt; talabalar[i].baho &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="73460e19-a096-42ca-802d-da8f3071de9c" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="07154b62-97d7-4e77-ab29-273f7dd373cc" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Baho bo&#x27;yicha (o&#x27;sish):
+  Sami — 78
+  Ali — 85
+  Sardor — 88
+  Vali — 92
+  Nodira — 96
+
+Reyting (kamayish):
+  Nodira — 96
+  Vali — 92
+  Sardor — 88
+  Ali — 85
+  Sami — 78
+
+Ism bo&#x27;yicha (alifbo):
+  Ali — 85
+  Nodira — 96
+  Sami — 78
+  Sardor — 88
+  Vali — 92
+
+Top 3:
+  1. Nodira — 96
+  2. Vali — 92
+  3. Sardor — 88</code></pre></div><div style="display:contents" dir="auto"><hr id="efec9d63-0049-432c-b51c-a7bbd600003e"/></div><div style="display:contents" dir="auto"><h1 id="f0f0771e-358c-4f3e-8e59-2f51c1fc2c11" class="">8-bob. Amaliy loyiha — Telefon daftarchasi va talabalar reytingi</h1></div><div style="display:contents" dir="auto"><pre id="02a75d4a-f83c-435c-9d89-43fb4cc7a6ab" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;set&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// ========== 1. TELEFON DAFTARCHASI (map) ==========
+class TelefonDaftarchasi {
+    map&lt;string, string&gt; kontaktlar;
+public:
+    void qoshish(const string &amp;ism, const string &amp;raqam) {
+        kontaktlar[ism] = raqam;
+        cout &lt;&lt; &quot;\u2705 &quot; &lt;&lt; ism &lt;&lt; &quot; qo&#x27;shildi&quot; &lt;&lt; endl;
+    }
+
+    void qidirish(const string &amp;ism) const {
+        auto it = kontaktlar.find(ism);
+        if (it != kontaktlar.end()) {
+            cout &lt;&lt; &quot;\ud83d\udcde &quot; &lt;&lt; it-&gt;first &lt;&lt; &quot;: &quot; &lt;&lt; it-&gt;second &lt;&lt; endl;
+        } else {
+            cout &lt;&lt; &quot;\u274c &quot; &lt;&lt; ism &lt;&lt; &quot; topilmadi&quot; &lt;&lt; endl;
+        }
+    }
+
+    void ochirish(const string &amp;ism) {
+        if (kontaktlar.erase(ism)) {
+            cout &lt;&lt; &quot;\ud83d\uddd1\ufe0f &quot; &lt;&lt; ism &lt;&lt; &quot; o&#x27;chirildi&quot; &lt;&lt; endl;
+        } else {
+            cout &lt;&lt; &quot;\u274c &quot; &lt;&lt; ism &lt;&lt; &quot; topilmadi&quot; &lt;&lt; endl;
+        }
+    }
+
+    void hammasiniKorsat() const {
+        cout &lt;&lt; &quot;\n\ud83d\udcd6 Telefon daftarchasi (&quot; &lt;&lt; kontaktlar.size() &lt;&lt; &quot; ta):&quot; &lt;&lt; endl;
+        for (const auto &amp;[ism, raqam] : kontaktlar) {
+            cout &lt;&lt; &quot;  &quot; &lt;&lt; ism &lt;&lt; &quot;: &quot; &lt;&lt; raqam &lt;&lt; endl;
+        }
+    }
+};
+
+// ========== 2. NOYOB KURSLAR (set) ==========
+class KurslarRoyxati {
+    set&lt;string&gt; kurslar;
+public:
+    void qoshish(const string &amp;kurs) {
+        auto [it, kiritildi] = kurslar.insert(kurs);
+        if (kiritildi)
+            cout &lt;&lt; &quot;\u2705 &quot; &lt;&lt; kurs &lt;&lt; &quot; qo&#x27;shildi&quot; &lt;&lt; endl;
+        else
+            cout &lt;&lt; &quot;\u26a0\ufe0f &quot; &lt;&lt; kurs &lt;&lt; &quot; allaqachon mavjud&quot; &lt;&lt; endl;
+    }
+
+    void hammasiniKorsat() const {
+        cout &lt;&lt; &quot;\n\ud83d\udcda Noyob kurslar (&quot; &lt;&lt; kurslar.size() &lt;&lt; &quot; ta):&quot; &lt;&lt; endl;
+        for (const string &amp;k : kurslar) {
+            cout &lt;&lt; &quot;  - &quot; &lt;&lt; k &lt;&lt; endl;
+        }
+    }
+};
+
+// ========== 3. TALABALAR REYTINGI (vector + sort + find) ==========
+struct Talaba {
+    string ism;
+    int baho;
+};
+
+int main() {
+    // --- Telefon daftarchasi ---
+    cout &lt;&lt; &quot;=== TELEFON DAFTARCHASI ===&quot; &lt;&lt; endl;
+    TelefonDaftarchasi daftar;
+    daftar.qoshish(&quot;Ali&quot;, &quot;+998901234567&quot;);
+    daftar.qoshish(&quot;Vali&quot;, &quot;+998907654321&quot;);
+    daftar.qoshish(&quot;Sami&quot;, &quot;+998901112233&quot;);
+    daftar.qoshish(&quot;Nodira&quot;, &quot;+998909998877&quot;);
+    daftar.hammasiniKorsat();
+    daftar.qidirish(&quot;Vali&quot;);
+    daftar.ochirish(&quot;Sami&quot;);
+    daftar.hammasiniKorsat();
+
+    // --- Noyob kurslar ---
+    cout &lt;&lt; &quot;\n=== NOYOB KURSLAR ===&quot; &lt;&lt; endl;
+    KurslarRoyxati kurslar;
+    kurslar.qoshish(&quot;Dasturlash&quot;);
+    kurslar.qoshish(&quot;Matematika&quot;);
+    kurslar.qoshish(&quot;Fizika&quot;);
+    kurslar.qoshish(&quot;Dasturlash&quot;);  // Takroriy!
+    kurslar.qoshish(&quot;Kimyo&quot;);
+    kurslar.hammasiniKorsat();
+
+    // --- Talabalar reytingi ---
+    cout &lt;&lt; &quot;\n=== TALABALAR REYTINGI ===&quot; &lt;&lt; endl;
+    vector&lt;Talaba&gt; talabalar = {
+        {&quot;Ali&quot;, 85}, {&quot;Vali&quot;, 92}, {&quot;Sami&quot;, 78},
+        {&quot;Nodira&quot;, 96}, {&quot;Sardor&quot;, 88}
+    };
+
+    // Reyting bo&#x27;yicha saralash
+    sort(talabalar.begin(), talabalar.end(),
+         [](const Talaba &amp;a, const Talaba &amp;b) {
+             return a.baho &gt; b.baho;
+         });
+
+    cout &lt;&lt; &quot;\n\ud83c\udfc6 Reyting:&quot; &lt;&lt; endl;
+    int tartib = 1;
+    for (const auto &amp;t : talabalar) {
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; tartib++ &lt;&lt; &quot;. &quot; &lt;&lt; t.ism &lt;&lt; &quot; — &quot; &lt;&lt; t.baho &lt;&lt; endl;
+    }
+
+    // Talabani qidirish
+    string qidiruv = &quot;Sardor&quot;;
+    auto it = find_if(talabalar.begin(), talabalar.end(),
+                      [&amp;qidiruv](const Talaba &amp;t) { return t.ism == qidiruv; });
+    if (it != talabalar.end()) {
+        int pozitsiya = (it - talabalar.begin()) + 1;
+        cout &lt;&lt; &quot;\n\ud83d\udd0d &quot; &lt;&lt; it-&gt;ism &lt;&lt; &quot; reytingda &quot;
+             &lt;&lt; pozitsiya &lt;&lt; &quot;-o&#x27;rinda (&quot; &lt;&lt; it-&gt;baho &lt;&lt; &quot; ball)&quot; &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="549d5f03-0fd6-4c4c-924d-d4e8e5cc159a" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="331e65b4-32c2-4aec-936c-fe558bf47140" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">=== TELEFON DAFTARCHASI ===
+\u2705 Ali qo&#x27;shildi
+\u2705 Vali qo&#x27;shildi
+\u2705 Sami qo&#x27;shildi
+\u2705 Nodira qo&#x27;shildi
+
+\ud83d\udcd6 Telefon daftarchasi (4 ta):
+  Ali: +998901234567
+  Nodira: +998909998877
+  Sami: +998901112233
+  Vali: +998907654321
+
+\ud83d\udcde Vali: +998907654321
+\ud83d\uddd1\ufe0f Sami o&#x27;chirildi
+
+\ud83d\udcd6 Telefon daftarchasi (3 ta):
+  Ali: +998901234567
+  Nodira: +998909998877
+  Vali: +998907654321
+
+=== NOYOB KURSLAR ===
+\u2705 Dasturlash qo&#x27;shildi
+\u2705 Matematika qo&#x27;shildi
+\u2705 Fizika qo&#x27;shildi
+\u26a0\ufe0f Dasturlash allaqachon mavjud
+\u2705 Kimyo qo&#x27;shildi
+
+\ud83d\udcda Noyob kurslar (4 ta):
+  - Dasturlash
+  - Fizika
+  - Kimyo
+  - Matematika
+
+=== TALABALAR REYTINGI ===
+
+\ud83c\udfc6 Reyting:
+  1. Nodira — 96
+  2. Vali — 92
+  3. Sardor — 88
+  4. Ali — 85
+  5. Sami — 78
+
+\ud83d\udd0d Sardor reytingda 3-o&#x27;rinda (88 ball)</code></pre></div><div style="display:contents" dir="auto"><hr id="a3941f60-eeae-40e2-ab96-324556f30f45"/></div><div style="display:contents" dir="auto"><h1 id="737a2e31-fe10-44a2-986c-ce1e06f1aafb" class="">9-bob. Xulosa va tavsiyalar</h1></div><div style="display:contents" dir="auto"><h2 id="ef1b1bae-c31e-41ae-9d34-733b77419644" class="">9.1. Assotsiativ konteynerlar qiyosiy jadvali</h2></div><div style="display:contents" dir="ltr"><table id="6a84cb61-5de3-49d8-9fee-981d68ceeb41" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="8566546a-8164-4bf5-8dbe-15b7fa9cbe15"><td id="veFN" class=""><strong>Xususiyat</strong></td><td id="dBL_" class=""><code><strong>set</strong></code></td><td id="nsAQ" class=""><code><strong>map</strong></code></td><td id="{`df" class=""><code><strong>unordered_set</strong></code></td><td id="c^&lt;_" class=""><code><strong>unordered_map</strong></code></td></tr></div><div style="display:contents" dir="ltr"><tr id="778e4429-37e5-43fb-b76e-eba99144f09b"><td id="veFN" class=""><strong>Ichki tuzilishi</strong></td><td id="dBL_" class="">Red-Black Tree</td><td id="nsAQ" class="">Red-Black Tree</td><td id="{`df" class="">Hash Table</td><td id="c^&lt;_" class="">Hash Table</td></tr></div><div style="display:contents" dir="ltr"><tr id="3a67e747-a6f1-40db-9231-968cb26d7665"><td id="veFN" class=""><strong>Tartib</strong></td><td id="dBL_" class="">u2705 Tartiblangan</td><td id="nsAQ" class="">u2705 Tartiblangan</td><td id="{`df" class="">u274c Tartibsiz</td><td id="c^&lt;_" class="">u274c Tartibsiz</td></tr></div><div style="display:contents" dir="ltr"><tr id="d4815c64-ddca-4281-95ec-d639edf1da85"><td id="veFN" class=""><strong>Qidirish</strong></td><td id="dBL_" class="">O(log n)</td><td id="nsAQ" class="">O(log n)</td><td id="{`df" class="">O(1) o&#x27;rtacha</td><td id="c^&lt;_" class="">O(1) o&#x27;rtacha</td></tr></div><div style="display:contents" dir="ltr"><tr id="90cc85a9-5a7c-4032-8e11-6127b3a0ef0e"><td id="veFN" class=""><strong>Qo&#x27;shish</strong></td><td id="dBL_" class="">O(log n)</td><td id="nsAQ" class="">O(log n)</td><td id="{`df" class="">O(1) o&#x27;rtacha</td><td id="c^&lt;_" class="">O(1) o&#x27;rtacha</td></tr></div><div style="display:contents" dir="ltr"><tr id="bcc465b0-f63f-41e4-8d6f-1a9cd4898ca8"><td id="veFN" class=""><strong>Takroriy kalit</strong></td><td id="dBL_" class="">u274c</td><td id="nsAQ" class="">u274c</td><td id="{`df" class="">u274c</td><td id="c^&lt;_" class="">u274c</td></tr></div><div style="display:contents" dir="ltr"><tr id="ab3fa3a3-8423-47e7-96f5-9ee1b5a81374"><td id="veFN" class=""><strong>Qachon ishlatish</strong></td><td id="dBL_" class="">Noyob to&#x27;plam, tartib kerak</td><td id="nsAQ" class="">Lug&#x27;at, tartib kerak</td><td id="{`df" class="">Noyob to&#x27;plam, tezlik</td><td id="c^&lt;_" class="">Lug&#x27;at, tezlik</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="abc0b272-6651-4e66-8277-d1470c0663d4" class="">9.2. Qidiruv va saralash algoritmlari qiyosiy jadvali</h2></div><div style="display:contents" dir="ltr"><table id="3cb10bdd-0a52-459d-99fc-c6b012c5b99b" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="db747ec4-329b-4369-8d90-45a0c5fe8ab2"><td id="^?UH" class=""><strong>Algoritm</strong></td><td id="yn`i" class=""><strong>Murakkablik</strong></td><td id="DxBQ" class=""><strong>Talab</strong></td><td id="_}i:" class=""><strong>Qaytaradi</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="27d99d66-8ac6-4f7a-a1fa-0cbac6754390"><td id="^?UH" class=""><code>std::find()</code></td><td id="yn`i" class="">O(n)</td><td id="DxBQ" class="">Har qanday konteyner</td><td id="_}i:" class="">Iterator</td></tr></div><div style="display:contents" dir="ltr"><tr id="efe1f2e3-7c39-49d8-9a19-83e4b8e3ed4d"><td id="^?UH" class=""><code>std::find_if()</code></td><td id="yn`i" class="">O(n)</td><td id="DxBQ" class="">Har qanday konteyner</td><td id="_}i:" class="">Iterator</td></tr></div><div style="display:contents" dir="ltr"><tr id="61aad27f-c3b6-448c-b966-f6b54178e705"><td id="^?UH" class=""><code>std::binary_search()</code></td><td id="yn`i" class="">O(log n)</td><td id="DxBQ" class="">Tartiblangan konteyner</td><td id="_}i:" class="">bool</td></tr></div><div style="display:contents" dir="ltr"><tr id="5c538032-be4a-4079-a3ee-0c4207c5160b"><td id="^?UH" class=""><code>std::lower_bound()</code></td><td id="yn`i" class="">O(log n)</td><td id="DxBQ" class="">Tartiblangan konteyner</td><td id="_}i:" class="">Iterator</td></tr></div><div style="display:contents" dir="ltr"><tr id="f8621ccb-63c8-4857-b019-dcf2fe151520"><td id="^?UH" class=""><code>std::sort()</code></td><td id="yn`i" class="">O(n log n)</td><td id="DxBQ" class="">Random Access Iterator</td><td id="_}i:" class="">void</td></tr></div><div style="display:contents" dir="ltr"><tr id="c399805e-cbd7-4f5f-868f-bed1948b6b8e"><td id="^?UH" class=""><code>std::stable_sort()</code></td><td id="yn`i" class="">O(n log n)</td><td id="DxBQ" class="">Random Access Iterator</td><td id="_}i:" class="">void</td></tr></div><div style="display:contents" dir="ltr"><tr id="65e01f22-55bd-4628-a16f-30719d9e54f2"><td id="^?UH" class=""><code>std::partial_sort()</code></td><td id="yn`i" class="">O(n log k)</td><td id="DxBQ" class="">Random Access Iterator</td><td id="_}i:" class="">void</td></tr></div><div style="display:contents" dir="ltr"><tr id="e33d701a-45e6-4d58-9f9b-a066d0ef9308"><td id="^?UH" class=""><code>std::nth_element()</code></td><td id="yn`i" class="">O(n)</td><td id="DxBQ" class="">Random Access Iterator</td><td id="_}i:" class="">void</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="a10fa1d2-fc38-4c72-afe2-5b7165ac3989" class="">9.3. Eng ko&#x27;p yo&#x27;l qo&#x27;yiladigan xatolar</h2></div><div style="display:contents" dir="auto"><ol type="1" id="e76a67fe-d899-4549-921a-687d16ff0294" class="numbered-list" start="1"><li><code><strong>map</strong></code><strong> da </strong><code><strong>operator[]</strong></code><strong> bilan tekshirish</strong> — <code>yoshlar[&quot;Sami&quot;]</code> yozsangiz va Sami mavjud bo&#x27;lmasa, yangi element yaratiladi. Tekshirish uchun <code>find()</code> yoki <code>count()</code> ishlating.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="91d0a46b-9299-4ca0-9785-6ffbcac0c04f" class="numbered-list" start="2"><li><code><strong>set</strong></code><strong> elementini o&#x27;zgartirishga urinish</strong> — <code>set</code> elementlari <code>const</code> hisoblanadi. O&#x27;zgartirish uchun eski qiymatni <code>erase</code> qilib, yangisini <code>insert</code> qiling.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="131cec4e-aa2c-4ed6-a7b8-677ecd9721ea" class="numbered-list" start="3"><li><code><strong>set</strong></code><strong>/</strong><code><strong>map</strong></code><strong> da </strong><code><strong>std::find()</strong></code><strong> ishlatish</strong> — bu O(n). O&#x27;rniga konteynerning o&#x27;z <code>find()</code> metodini ishlating — u O(log n).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3a21dd29-8b3c-4c5a-8e95-1ec733dd73db" class="numbered-list" start="4"><li><strong>Tartiblanmagan konteynerlarda </strong><code><strong>binary_search()</strong></code><strong> ishlatish</strong> — <code>binary_search()</code> faqat tartiblangan konteynerda to&#x27;g&#x27;ri ishlaydi. Tartiblanmagan konteynerlarda noto&#x27;g&#x27;ri natija beradi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="be9a7375-c08c-48b7-ae3c-9e3e276d5e7c" class="numbered-list" start="5"><li><code><strong>list</strong></code><strong> da </strong><code><strong>std::sort()</strong></code><strong> ishlatish</strong> — <code>std::sort()</code> faqat Random Access Iterator bilan ishlaydi. <code>list</code> uchun o&#x27;zining <code>list::sort()</code> metodini ishlating.</li></ol></div><div style="display:contents" dir="auto"><h2 id="53ee6448-3edb-4e94-8626-16d601173f5b" class="">9.4. Mustaqil mashqlar</h2></div><div style="display:contents" dir="auto"><p id="2e0b1674-41f3-4a87-9c97-4a2115736186" class=""><strong>1-mashq (oson):</strong> <code>set&lt;int&gt;</code> yarating, 10 ta son qo&#x27;shing (ba&#x27;zilari takroriy bo&#x27;lsin). Noyob elementlar sonini, eng kichik va eng katta elementni chiqaring.</p></div><div style="display:contents" dir="auto"><p id="fe6d7278-001d-45db-b662-1dabe0ff3a53" class=""><strong>2-mashq (o&#x27;rta):</strong> <code>map&lt;string, vector&lt;int&gt;&gt;</code> yordamida talabalar va ularning baholarini saqlang. Har bir talabaning o&#x27;rtacha bahosini hisoblang va GPA bo&#x27;yicha saralang.</p></div><div style="display:contents" dir="auto"><p id="9873b0e5-7002-48c4-a553-246e6b9d5941" class=""><strong>3-mashq (murakkab):</strong> Matn faylidan so&#x27;zlarni o&#x27;qib, har bir so&#x27;z necha marta takrorlanganini <code>map&lt;string, int&gt;</code> yordamida hisoblang. Natijani takrorlanish soni bo&#x27;yicha kamayish tartibida chiqaring.</p></div><div style="display:contents" dir="auto"><p id="e28739c1-fa9f-4783-aa72-5e4db341792f" class=""><strong>4-mashq (qo&#x27;shimcha):</strong> <code>set</code> va <code>unordered_set</code> ga 100 000 ta element qo&#x27;shib, qidirish tezligini solishtiring. <code>chrono</code> kutubxonasi yordamida vaqtni o&#x27;lchang va natijalarni jadvalda solishtiring.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

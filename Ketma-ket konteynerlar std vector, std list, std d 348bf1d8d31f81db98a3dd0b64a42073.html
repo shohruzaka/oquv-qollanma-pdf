@@ -1,0 +1,1181 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Ketma-ket konteynerlar: std::vector, std::list, std::deque</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="348bf1d8-d31f-81db-98a3-dd0b64a42073" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/categories_green.svg"/></div><h1 class="page-title" dir="auto">Ketma-ket konteynerlar: std::vector, std::list, std::deque</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="42833790-3894-459b-816d-427ade8063e8" class="">C++ standart kutubxonasining eng muhim qismlaridan biri — <strong>STL (Standard Template Library)</strong> konteynerlaridir. Konteynerlar ma&#x27;lumotlarni xotirada saqlash va boshqarish uchun mo&#x27;ljallangan shablon sinflaridir. Ushbu qo&#x27;llanmada biz uchta asosiy <strong>ketma-ket konteyner</strong> — <code>std::vector</code>, <code>std::list</code> va <code>std::deque</code> ning ichki tuzilishini, xotiradagi joylashuvini va ishlash tezligi farqlarini batafsil ko&#x27;rib chiqamiz.</p></div><div style="display:contents" dir="auto"><hr id="e9db1311-9342-47d1-8084-1968af306444"/></div><div style="display:contents" dir="auto"><h1 id="467660ba-1760-426f-b7b3-93e219b84aa0" class="">1-bob. Ketma-ket konteynerlarga kirish</h1></div><div style="display:contents" dir="auto"><h2 id="748eb02f-2083-4b4b-a687-ba87f4626fd4" class="">1.1. Konteyner nima?</h2></div><div style="display:contents" dir="auto"><p id="5a614451-7a17-4d51-bfbd-e6e46501a109" class="">Dasturlashda <strong>konteyner</strong> — bu bir nechta ma&#x27;lumotlarni bitta ob&#x27;yekt ichida tartibli saqlash imkonini beradigan ma&#x27;lumotlar tuzilmasidir. C++ standart kutubxonasida konteynerlar uchta asosiy guruhga bo&#x27;linadi:</p></div><div style="display:contents" dir="auto"><ul id="f28659ed-fa29-4f12-b142-2d6b7f4f4931" class="bulleted-list"><li style="list-style-type:disc"><strong>Ketma-ket konteynerlar (Sequence containers):</strong> Elementlar qo&#x27;shilgan tartibda saqlanadi. Har bir elementning aniq o&#x27;rni (pozitsiyasi) bor. Bunga <code>vector</code>, <code>list</code>, <code>deque</code>, <code>array</code>, <code>forward_list</code> kiradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="fc724c29-6310-484a-ad4c-d208da1466b8" class="bulleted-list"><li style="list-style-type:disc"><strong>Assotsiativ konteynerlar (Associative containers):</strong> Elementlar kalit bo&#x27;yicha tartiblangan holda saqlanadi. Bunga <code>set</code>, <code>map</code>, <code>multiset</code>, <code>multimap</code> kiradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="c9d63e80-8222-479a-8a23-d377ee4a8955" class="bulleted-list"><li style="list-style-type:disc"><strong>Konteyner adaptorlar (Container adapters):</strong> Mavjud konteynerlar ustiga qurilgan maxsus interfeyslar. Bunga <code>stack</code>, <code>queue</code>, <code>priority_queue</code> kiradi.</li></ul></div><div style="display:contents" dir="auto"><p id="649975f8-7b40-4d99-98aa-24109958d388" class="">Bu qo&#x27;llanmada biz faqat birinchi guruh — <strong>ketma-ket konteynerlar</strong> bilan ishlaymiz.</p></div><div style="display:contents" dir="auto"><h2 id="e0e965a4-6a80-4be6-bf84-377b5d6adf14" class="">1.2. Ketma-ket konteynerlar nima uchun kerak?</h2></div><div style="display:contents" dir="auto"><p id="f55bc69c-a716-4688-9d9a-14a6367d307c" class="">Dastur yozish jarayonida ma&#x27;lumotlarni tartibli saqlash zarurati doimo paydo bo&#x27;ladi: talabalar ro&#x27;yxati, buyurtmalar ketma-ketligi, musiqa playlisti, brauzer tab&#x27;lari va boshqalar. Bu kabi holatlarda elementlarning <strong>qo&#x27;shilish tartibi saqlanishi</strong> muhim bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><p id="8839441e-a7fe-46f8-b8d1-a5af13949927" class="">Ketma-ket konteynerlar aynan shu ehtiyojni qondiradi — ular elementlarni dasturchi belgilagan tartibda saqlaydi va bu tartibni o&#x27;zgartirmaydi (agar dasturchi o&#x27;zi maxsus tartiblashtirmasa).</p></div><div style="display:contents" dir="auto"><h2 id="e1a36707-8494-4972-b320-f47779025ed7" class="">1.3. Uchta asosiy ketma-ket konteyner</h2></div><div style="display:contents" dir="auto"><p id="06e463c6-c84c-4a7a-a347-7c6ca1493458" class="">C++ standart kutubxonasi bir nechta ketma-ket konteynerlarni taqdim etsa-da, amaliyotda eng ko&#x27;p ishlatiladigan uchtasi quyidagilar:</p></div><div style="display:contents" dir="ltr"><table id="11a0f231-ef63-4d8d-8e05-4a3e77335700" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="f500d684-4cee-4750-9df2-96f1db328146"><td id="zrE^" class=""><strong>Konteyner</strong></td><td id="gjeL" class=""><strong>Ichki tuzilishi</strong></td><td id="xhXz" class=""><strong>Asosiy xususiyati</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="9ae09344-d7a4-4c63-9e2b-ff5adfb3de86"><td id="zrE^" class=""><code>std::vector</code></td><td id="gjeL" class="">Dinamik massiv</td><td id="xhXz" class="">Tez murojaat, oxirga tez qo&#x27;shish</td></tr></div><div style="display:contents" dir="ltr"><tr id="942fa3cb-7860-4d8f-aa30-d73cb3ce9f85"><td id="zrE^" class=""><code>std::list</code></td><td id="gjeL" class="">Ikki tomonlama bog&#x27;langan ro&#x27;yxat</td><td id="xhXz" class="">Istalgan joyga tez qo&#x27;shish/o&#x27;chirish</td></tr></div><div style="display:contents" dir="ltr"><tr id="f0561607-ee75-4a96-9f01-bfbd25ba5d69"><td id="zrE^" class=""><code>std::deque</code></td><td id="gjeL" class="">Blokli dinamik massiv</td><td id="xhXz" class="">Ikkala uchdan tez qo&#x27;shish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="0c840172-1169-4e86-a5df-145d2644950d" class="">1.4. Qaysi konteyner qachon ishlatiladi?</h2></div><div style="display:contents" dir="auto"><p id="b6c91696-1408-4b7f-ad4e-8ab61bb9e816" class="">Umumiy ko&#x27;rsatma sifatida quyidagi oddiy qoidaga amal qilish mumkin:</p></div><div style="display:contents" dir="auto"><ul id="c752843f-99ad-46d4-8f63-a09a814700a1" class="bulleted-list"><li style="list-style-type:disc"><strong>Odatdagi holatlarda</strong> → <code>vector</code> (90% hollarda eng to&#x27;g&#x27;ri tanlov).</li></ul></div><div style="display:contents" dir="auto"><ul id="30c2bf2f-3a9b-40a7-8428-97b7a7fc6a50" class="bulleted-list"><li style="list-style-type:disc"><strong>Elementlarni o&#x27;rtaga tez-tez qo&#x27;shish/o&#x27;chirish kerak bo&#x27;lsa</strong> → <code>list</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="da472990-e4eb-463e-991d-ab24fa97568f" class="bulleted-list"><li style="list-style-type:disc"><strong>Ikkala uchdan (boshi va oxiridan) tez qo&#x27;shish kerak bo&#x27;lsa</strong> → <code>deque</code>.</li></ul></div><div style="display:contents" dir="auto"><p id="a7dd1a30-2781-4e82-a1d4-c17fef92a635" class="">Bu qoidaning ortidagi sabablarni keyingi boblarda batafsil ko&#x27;rib chiqamiz.</p></div><div style="display:contents" dir="auto"><hr id="5c787b26-7c57-4f82-98bf-5770f6a322d2"/></div><div style="display:contents" dir="auto"><h1 id="a09be9ea-9045-47da-b836-0387d4a163ef" class="">2-bob. <code>std::vector</code> — Dinamik massiv</h1></div><div style="display:contents" dir="auto"><h2 id="c83049d5-1067-4023-8750-3c35d4f837e9" class="">2.1. <code>vector</code> nima?</h2></div><div style="display:contents" dir="auto"><p id="78355ac1-6a43-4d52-887d-866018b9605a" class=""><code>std::vector</code> — bu C++ standart kutubxonasidagi eng ko&#x27;p ishlatiladigan konteynerdir. U aslida <strong>dinamik massiv</strong> bo&#x27;lib, oddiy C-massivdan farqli o&#x27;laroq, hajmini dastur ishlash vaqtida avtomatik o&#x27;zgartira oladi. Yangi element qo&#x27;shilsa — o&#x27;zi kengayadi, element o&#x27;chirilsa — hajmi kamayadi.</p></div><div style="display:contents" dir="auto"><p id="31afad56-8413-4d8f-8e43-7f70fb7f486f" class="">Ishlatish uchun <code>&lt;vector&gt;</code> header faylini qo&#x27;shish kerak:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="e21d163a-80c7-4866-ab80-9f95bf15959c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;vector&gt;
+using namespace std;
+
+vector&lt;int&gt; sonlar;           // Bo&#x27;sh vektor
+vector&lt;string&gt; ismlar = {&quot;Ali&quot;, &quot;Vali&quot;, &quot;Sami&quot;};  // Boshlang&#x27;ich qiymatlar
+vector&lt;double&gt; baholar(5, 0.0);  // 5 ta element, hammasi 0.0</code></pre></div><div style="display:contents" dir="auto"><h2 id="5e5e49e0-2a5e-4cf1-be48-75dbdf4c6a57" class="">2.2. Xotirada joylashuvi: uzluksiz xotira bloki</h2></div><div style="display:contents" dir="auto"><p id="94e9e497-b3ec-4a79-a2f8-7321509c9644" class=""><code>vector</code> ning eng muhim xususiyati shundaki, uning barcha elementlari xotirada <strong>uzluksiz (contiguous)</strong> joylashadi — ya&#x27;ni bir-birining yonida, ketma-ket tartibda. Bu xuddi oddiy C-massivdek ishlaydi.</p></div><div style="display:contents" dir="auto"><p id="6f4ca637-923e-4a4c-bb8e-919e67fa8429" class="">Tasavvur qiling, xotira — bu uzun javon. <code>vector</code> elementlari shu javonda yonma-yon qo&#x27;yilgan kitoblarga o&#x27;xshaydi. Ularni topish uchun faqat birinchisining joyini va tartib raqamini bilish kifoya.</p></div><div style="display:contents" dir="auto"><p id="24ceec8a-91cf-4d13-b0b9-73a0ead27b3d" class="">Bu xususiyat ikki muhim afzallik beradi:</p></div><div style="display:contents" dir="auto"><ul id="e884d398-adc3-4710-b044-94066135a92b" class="bulleted-list"><li style="list-style-type:disc"><strong>Tez murojaat:</strong> Istalgan elementga bir zumda (O(1)) murojaat qilish mumkin — chunki manzilni hisoblash juda oddiy: <code>boshlanish_manzili + index * element_hajmi</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="dda1c670-cdb9-4b01-9a9a-6acd8a133b4c" class="bulleted-list"><li style="list-style-type:disc"><strong>Kesh samadorligi (cache-friendliness):</strong> Protsessor keshi ketma-ket joylashgan ma&#x27;lumotlarni bir yo&#x27;la yuklay oladi, bu esa <code>vector</code> ni eng tez konteynerga aylantiradi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="800122ab-291f-4d57-be98-962aa76f1403" class="">2.3. <code>size()</code> va <code>capacity()</code> farqi</h2></div><div style="display:contents" dir="auto"><p id="105b0f91-8da7-491a-8764-7a8a9227d442" class=""><code>vector</code> da ikkita muhim tushuncha bor — <strong>hajm</strong> va <strong>sig&#x27;im</strong>:</p></div><div style="display:contents" dir="auto"><ul id="da721406-0911-4266-a1f5-08af8df7dc61" class="bulleted-list"><li style="list-style-type:disc"><code><strong>size()</strong></code> — vektor ichida <strong>hozirda mavjud</strong> elementlar soni.</li></ul></div><div style="display:contents" dir="auto"><ul id="60422ee6-939f-4880-8dba-d28fed55ecdd" class="bulleted-list"><li style="list-style-type:disc"><code><strong>capacity()</strong></code> — vektorga <strong>qo&#x27;shimcha xotira ajratmasdan</strong> sig&#x27;adigan elementlar soni.</li></ul></div><div style="display:contents" dir="auto"><pre id="5d193581-f390-4e96-beed-9be10694b6c5" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v;
+cout &lt;&lt; &quot;Hajm: &quot; &lt;&lt; v.size() &lt;&lt; endl;      // 0
+cout &lt;&lt; &quot;Sig&#x27;im: &quot; &lt;&lt; v.capacity() &lt;&lt; endl;  // 0
+
+v.push_back(10);
+v.push_back(20);
+v.push_back(30);
+
+cout &lt;&lt; &quot;Hajm: &quot; &lt;&lt; v.size() &lt;&lt; endl;      // 3
+cout &lt;&lt; &quot;Sig&#x27;im: &quot; &lt;&lt; v.capacity() &lt;&lt; endl;  // 4 (yoki undan ko&#x27;p)</code></pre></div><div style="display:contents" dir="auto"><p id="6ac319c9-fbc6-4419-832e-2c6fa7f46928" class=""><code>capacity()</code> har doim <code>size()</code> ga teng yoki undan katta bo&#x27;ladi. Kompilyator kelajakda element qo&#x27;shilishi mumkinligini hisobga olib, qo&#x27;shimcha joy ajratib qo&#x27;yadi.</p></div><div style="display:contents" dir="auto"><h2 id="57da9f96-e036-432e-a610-9c9753839770" class="">2.4. Elementlarni qo&#x27;shish va o&#x27;chirish</h2></div><div style="display:contents" dir="auto"><pre id="82972a4d-4daf-47c7-b9ea-8e76240b5fda" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {10, 20, 30};
+
+// Oxirga qo&#x27;shish — O(1) amortizatsiyalangan
+v.push_back(40);          // {10, 20, 30, 40}
+
+// Oxirgisini o&#x27;chirish — O(1)
+v.pop_back();             // {10, 20, 30}
+
+// O&#x27;rtaga qo&#x27;shish — O(n) chunki elementlar suriladi
+v.insert(v.begin() + 1, 15);  // {10, 15, 20, 30}
+
+// O&#x27;rtadan o&#x27;chirish — O(n) chunki elementlar suriladi
+v.erase(v.begin() + 2);       // {10, 15, 30}
+
+// Oxirga yangi element yaratib qo&#x27;shish (C++11)
+v.emplace_back(50);           // {10, 15, 30, 50}</code></pre></div><div style="display:contents" dir="auto"><p id="c3b9088e-cbaa-44e7-abf5-46bb1dacac35" class="">Oxirga qo&#x27;shish (<code>push_back</code>) va oxirgini o&#x27;chirish (<code>pop_back</code>) juda tez (O(1)) bo&#x27;ladi. Lekin o&#x27;rtaga yoki boshiga qo&#x27;shish/o&#x27;chirish <strong>sekin</strong> (O(n)), chunki qolgan barcha elementlarni surish kerak bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><h2 id="a1aba4e9-a856-46ab-896c-52fac8a8c817" class="">2.5. Sig&#x27;im kengayishi mexanizmi (Reallocation)</h2></div><div style="display:contents" dir="auto"><p id="f1484798-bfe7-4915-950e-7e7352494813" class="">Qachonki <code>size()</code> miqdori <code>capacity()</code> ga teng bo&#x27;lib qolsa va yangi element qo&#x27;shilsa, vektor quyidagi ishlarni bajaradi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="b5f04dbb-2e08-40c8-aae4-a8416e93886d" class="numbered-list" start="1"><li>Yangi, kattaroq xotira bloki ajratiladi (odatda hozirgi sig&#x27;imning <strong>2 baravar</strong>i).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="60556073-f410-4c0a-b8bc-1ae15a60e74e" class="numbered-list" start="2"><li>Barcha mavjud elementlar eski blokdan <strong>yangi blokga ko&#x27;chiriladi</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4d28e017-5b70-487b-bf22-f4f5cf5f29ab" class="numbered-list" start="3"><li>Eski xotira bloki <strong>bo&#x27;shatiladi</strong>.</li></ol></div><div style="display:contents" dir="auto"><p id="c7b04600-7524-4f28-a3c6-761c62b5806e" class="">Bu jarayon <strong>reallocation</strong> (qayta ajratish) deb ataladi. U qimmatbaho operatsiya bo&#x27;lgani uchun, <code>vector</code> sig&#x27;imni har safar kattaroq oshiradi — shunda qayta ajratish kamroq sodir bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><p id="630deb3a-bc27-40cc-9fea-59df34826e82" class="">Shuning uchun <code>push_back</code> ning vaqt murakkabligi <strong>amortizatsiyalangan O(1)</strong> deb ataladi — ko&#x27;p hollarda O(1), lekin vaqti-vaqti bilan reallocation sodir bo&#x27;lganda O(n).</p></div><div style="display:contents" dir="auto"><h2 id="52b8383c-cc6c-45ad-9a82-dca72429455c" class="">2.6. <code>reserve()</code> va <code>shrink_to_fit()</code></h2></div><div style="display:contents" dir="auto"><p id="57c12bbc-7c49-40c9-a360-61c7535c651f" class="">Agar oldindan qancha element bo&#x27;lishini bilsangiz, <code>reserve()</code> yordamida sig&#x27;imni oldindan belgilash mumkin. Bu reallocation sonini kamaytiradi va dasturni tezlashtiradi:</p></div><div style="display:contents" dir="auto"><pre id="0b7f73bd-e5bc-4030-87c1-ffba1f91a415" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v;
+v.reserve(1000);  // 1000 ta element uchun joy ajratildi
+// Endi 1000 ta push_back qilguncha reallocation bo&#x27;lmaydi
+
+cout &lt;&lt; &quot;Hajm: &quot; &lt;&lt; v.size() &lt;&lt; endl;      // 0 (element hali yo&#x27;q)
+cout &lt;&lt; &quot;Sig&#x27;im: &quot; &lt;&lt; v.capacity() &lt;&lt; endl;  // 1000</code></pre></div><div style="display:contents" dir="auto"><p id="0e8e2726-e7a5-46b3-952e-ece19af1ddc0" class=""><code>shrink_to_fit()</code> esa ortiqcha ajratilgan xotirani bo&#x27;shatadi:</p></div><div style="display:contents" dir="auto"><pre id="2a1f5716-51b2-4142-a603-6cb991ba7a15" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">v.shrink_to_fit();  // capacity() ni size() ga teng qilishga harakat qiladi</code></pre></div><div style="display:contents" dir="auto"><h2 id="913eeab9-694b-42a0-a01c-6fee4a4ccf2a" class="">2.7. Elementlarga murojaat</h2></div><div style="display:contents" dir="auto"><p id="bcbde8b7-fc87-419c-bf78-fc74c65c1d59" class=""><code>vector</code> da elementlarga bir nechta usulda murojaat qilish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="cb024474-f49d-4892-9ea7-6b04ee507060" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {10, 20, 30, 40, 50};
+
+// 1. operator[] — tez, lekin chegarani tekshirmaydi
+cout &lt;&lt; v[2] &lt;&lt; endl;        // 30
+
+// 2. at() — chegarani tekshiradi, xato bo&#x27;lsa out_of_range otadi
+cout &lt;&lt; v.at(2) &lt;&lt; endl;     // 30
+// v.at(100);                // out_of_range xatosi!
+
+// 3. front() va back() — birinchi va oxirgi element
+cout &lt;&lt; v.front() &lt;&lt; endl;   // 10
+cout &lt;&lt; v.back() &lt;&lt; endl;    // 50
+
+// 4. data() — ichki massivga ko&#x27;rsatkich (C-massiv kabi)
+int* ptr = v.data();
+cout &lt;&lt; ptr[0] &lt;&lt; endl;      // 10</code></pre></div><div style="display:contents" dir="auto"><p id="80ec6f11-5341-4ea2-9da3-4f6edfa8f4c3" class=""><code>operator[]</code> tezroq ishlaydi, lekin xavfli — chegaradan chiqsa ham xato bermaydi (undefined behavior). <code>at()</code> esa xavfsizroq — chegaradan chiqsa <code>out_of_range</code> istisnosi otadi.</p></div><div style="display:contents" dir="auto"><h2 id="575c7eaf-0b55-41b8-a0f9-7ffe77fecccf" class="">2.8. Iterator invalidation</h2></div><div style="display:contents" dir="auto"><p id="5bd9f18d-fc4c-4f30-bc6e-1aa1fb62a167" class=""><code>vector</code> bilan ishlashda eng ko&#x27;p xato qilinadigan jihat — <strong>iteratorlarning yaroqsiz bo&#x27;lishi (iterator invalidation)</strong>. Quyidagi holatlarda vektor iteratorlari yaroqsiz bo&#x27;ladi:</p></div><div style="display:contents" dir="auto"><ul id="83e0d868-84fe-4920-8000-a3a2623dcdae" class="bulleted-list"><li style="list-style-type:disc"><strong>Reallocation sodir bo&#x27;lganda</strong> — barcha iteratorlar yaroqsiz bo&#x27;ladi (chunki elementlar yangi manzilga ko&#x27;chadi).</li></ul></div><div style="display:contents" dir="auto"><ul id="dfbffedf-6a91-4f01-b8dd-a828e9dd9f56" class="bulleted-list"><li style="list-style-type:disc"><strong>Element qo&#x27;shilganda (insert)</strong> — qo&#x27;shilgan nuqtadan keyingi barcha iteratorlar yaroqsiz bo&#x27;ladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="b07a249e-1b4b-423b-99ba-58c29a712693" class="bulleted-list"><li style="list-style-type:disc"><strong>Element o&#x27;chirilganda (erase)</strong> — o&#x27;chirilgan nuqtadan keyingi barcha iteratorlar yaroqsiz bo&#x27;ladi.</li></ul></div><div style="display:contents" dir="auto"><pre id="892f9ee4-53d0-47f6-b24d-2eed2b23c1af" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {10, 20, 30};
+auto it = v.begin() + 1;  // 20 ga ishora qiladi
+
+v.push_back(40);  // Reallocation bo&#x27;lishi mumkin!
+// Endi &#x27;it&#x27; YAROQSIZ — uni ishlatish xavfli!</code></pre></div><div style="display:contents" dir="auto"><h2 id="f16d0a75-e6f2-4557-83d1-fd88d1ca6384" class="">2.9. Ishlash tezligi (Big-O)</h2></div><div style="display:contents" dir="ltr"><table id="cc94d475-1127-4d6b-84df-cd9db9d1d736" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="17f700a3-c9ea-43d4-a391-4c7fdfb3ae78"><td id="gAbQ" class=""><strong>Operatsiya</strong></td><td id="jvZ:" class=""><strong>Murakkablik</strong></td><td id="FHTi" class=""><strong>Izoh</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="48e94c5b-9258-42c1-85b7-625d7f25ab9b"><td id="gAbQ" class="">Elementga murojaat (<code>v[i]</code>)</td><td id="jvZ:" class=""><strong>O(1)</strong></td><td id="FHTi" class="">Indeks orqali tez murojaat</td></tr></div><div style="display:contents" dir="ltr"><tr id="df83a783-c697-43f8-8c06-9c083b12eabd"><td id="gAbQ" class="">Oxirga qo&#x27;shish (<code>push_back</code>)</td><td id="jvZ:" class=""><strong>O(1)</strong> amortizatsiyalangan</td><td id="FHTi" class="">Reallocation paytida O(n)</td></tr></div><div style="display:contents" dir="ltr"><tr id="7b4c493b-606c-477e-b36c-a9166962d2e6"><td id="gAbQ" class="">Oxirgini o&#x27;chirish (<code>pop_back</code>)</td><td id="jvZ:" class=""><strong>O(1)</strong></td><td id="FHTi" class="">Doim tez</td></tr></div><div style="display:contents" dir="ltr"><tr id="23e9f678-f5bc-4253-9f4b-18b8680dd65f"><td id="gAbQ" class="">Boshiga qo&#x27;shish</td><td id="jvZ:" class=""><strong>O(n)</strong></td><td id="FHTi" class="">Barcha elementlar suriladi</td></tr></div><div style="display:contents" dir="ltr"><tr id="c1a8ebaf-568f-440c-95dc-29b2b10e75ee"><td id="gAbQ" class="">O&#x27;rtaga qo&#x27;shish/o&#x27;chirish</td><td id="jvZ:" class=""><strong>O(n)</strong></td><td id="FHTi" class="">Keyingi elementlar suriladi</td></tr></div><div style="display:contents" dir="ltr"><tr id="ff89435c-1a04-43b7-abde-1f6119ddb197"><td id="gAbQ" class="">Qidirish</td><td id="jvZ:" class=""><strong>O(n)</strong></td><td id="FHTi" class="">Ketma-ket ko&#x27;rib chiqish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="24ea8574-ea8e-4b9c-8894-d0f8e6c2b022" class="">2.10. Amaliy kod misoli</h2></div><div style="display:contents" dir="auto"><pre id="909592f9-da4d-4f19-80be-22a4cd720e20" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; baholar;
+
+    // Elementlarni qo&#x27;shish
+    baholar.push_back(85);
+    baholar.push_back(92);
+    baholar.push_back(78);
+    baholar.push_back(96);
+    baholar.push_back(88);
+
+    // Saralash
+    sort(baholar.begin(), baholar.end());
+
+    // Chiqarish
+    cout &lt;&lt; &quot;Saralangan baholar: &quot;;
+    for (int b : baholar) {
+        cout &lt;&lt; b &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; endl;
+
+    // O&#x27;rtacha hisoblash
+    double yigindi = 0;
+    for (int b : baholar) yigindi += b;
+    cout &lt;&lt; &quot;O&#x27;rtacha: &quot; &lt;&lt; yigindi / baholar.size() &lt;&lt; endl;
+
+    // Eng katta va eng kichik
+    cout &lt;&lt; &quot;Eng past: &quot; &lt;&lt; baholar.front() &lt;&lt; endl;
+    cout &lt;&lt; &quot;Eng yuqori: &quot; &lt;&lt; baholar.back() &lt;&lt; endl;
+
+    // Ma&#x27;lumot
+    cout &lt;&lt; &quot;Soni: &quot; &lt;&lt; baholar.size() &lt;&lt; endl;
+    cout &lt;&lt; &quot;Sig&#x27;im: &quot; &lt;&lt; baholar.capacity() &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="3935714d-97b1-43a2-a9c0-18b4b5170c6b" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="c17c5e3b-d970-4327-a13f-a1024dab8b21" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Saralangan baholar: 78 85 88 92 96
+O&#x27;rtacha: 87.8
+Eng past: 78
+Eng yuqori: 96
+Soni: 5
+Sig&#x27;im: 8</code></pre></div><div style="display:contents" dir="auto"><hr id="155b8f9d-62aa-4c6c-86aa-f52e073bfcdd"/></div><div style="display:contents" dir="auto"><h1 id="bddfd81f-3e78-47ec-81cd-6363f15c6e75" class="">3-bob. <code>std::list</code> — Ikki tomonlama bog&#x27;langan ro&#x27;yxat</h1></div><div style="display:contents" dir="auto"><h2 id="c9cec58a-1863-4797-9499-e3c76703adeb" class="">3.1. <code>list</code> nima?</h2></div><div style="display:contents" dir="auto"><p id="5d745bb5-51c2-44f9-b68e-873c8e3db394" class=""><code>std::list</code> — bu <strong>ikki tomonlama bog&#x27;langan ro&#x27;yxat (doubly linked list)</strong> asosida qurilgan konteynerdir. <code>vector</code> dan butunlay boshqacha tuzilishga ega — elementlar xotirada bir-biridan alohida joylarda saqlanadi va ular <strong>ko&#x27;rsatkichlar</strong> orqali bir-biriga bog&#x27;langan.</p></div><div style="display:contents" dir="auto"><p id="dd9f49f8-2b4c-4e58-9fbc-0f3b90e992df" class="">Ishlatish uchun <code>&lt;list&gt;</code> header faylini qo&#x27;shish kerak:</p></div><div style="display:contents" dir="auto"><pre id="ab4bdce3-efc8-46a3-b848-c58ce2d509e6" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;list&gt;
+using namespace std;
+
+list&lt;int&gt; sonlar;                           // Bo&#x27;sh ro&#x27;yxat
+list&lt;string&gt; ismlar = {&quot;Ali&quot;, &quot;Vali&quot;, &quot;Sami&quot;}; // Boshlang&#x27;ich qiymatlar</code></pre></div><div style="display:contents" dir="auto"><h2 id="8357e30d-9916-430f-9f28-202646f1e1f1" class="">3.2. Xotirada joylashuvi: tarqoq tugunlar</h2></div><div style="display:contents" dir="auto"><p id="444bcc8a-8145-4c7e-80fe-c7d27706eb52" class=""><code>vector</code> dan farqli o&#x27;laroq, <code>list</code> elementlari xotirada <strong>tarqoq (non-contiguous)</strong> holda joylashadi. Har bir element alohida xotira blokida (tugun — node) saqlanadi va tugunlar bir-biriga ko&#x27;rsatkichlar orqali bog&#x27;langan.</p></div><div style="display:contents" dir="auto"><p id="adba6568-9241-48d4-8e1c-26bca11acb12" class="">Buni hayotiy misolga o&#x27;xshatish mumkin: <code>vector</code> — bu bitta uzun javondagi kitoblar (yonma-yon turadi). <code>list</code> esa turli xonalarga tarqalib ketgan kitoblar bo&#x27;lib, har bir kitobda &quot;keyingi kitob falonchi xonada&quot; degan yozuv bor.</p></div><div style="display:contents" dir="auto"><h2 id="0eafa358-42ec-45bf-86c1-141e071c0fc1" class="">3.3. Tugun (Node) tuzilishi</h2></div><div style="display:contents" dir="auto"><p id="1ff75b9b-dc35-478e-b74a-d31d9a28220e" class="">Har bir tugun uchta qismdan iborat:</p></div><div style="display:contents" dir="auto"><pre id="4e0bb150-e4b4-4336-8803-9666586b447b" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">+------+------+------+
+| prev | data | next |
++------+------+------+</code></pre></div><div style="display:contents" dir="auto"><ul id="c4d358ef-cc5a-4cb7-98ac-36dc89af78eb" class="bulleted-list"><li style="list-style-type:disc"><code><strong>prev</strong></code> — oldingi tugunga ko&#x27;rsatkich.</li></ul></div><div style="display:contents" dir="auto"><ul id="092fa0e9-1caa-4eea-91df-259cd0fce823" class="bulleted-list"><li style="list-style-type:disc"><code><strong>data</strong></code> — elementning o&#x27;zi (qiymati).</li></ul></div><div style="display:contents" dir="auto"><ul id="2664eac7-2bcd-46d2-95b6-b7b4cdd49e96" class="bulleted-list"><li style="list-style-type:disc"><code><strong>next</strong></code> — keyingi tugunga ko&#x27;rsatkich.</li></ul></div><div style="display:contents" dir="auto"><p id="4cd0dbbc-05ec-441d-a7c2-379b9d2908e6" class="">Birinchi tugunning <code>prev</code> ko&#x27;rsatkichi va oxirgi tugunning <code>next</code> ko&#x27;rsatkichi <code>nullptr</code> ga ishora qiladi (yoki sentinel node ga, kompilyatorga qarab).</p></div><div style="display:contents" dir="auto"><h2 id="78919ad0-9875-4f9b-ac5c-b08ab252852f" class="">3.4. Elementlarni qo&#x27;shish va o&#x27;chirish</h2></div><div style="display:contents" dir="auto"><p id="d8c14ad7-2133-4898-a697-3794f3d84ec6" class=""><code>list</code> ning eng kuchli tomoni — istalgan joyga element qo&#x27;shish yoki o&#x27;chirish <strong>O(1)</strong> vaqtda bajariladi (agar iteratoringiz shu joyda turgan bo&#x27;lsa):</p></div><div style="display:contents" dir="auto"><pre id="c72ca43e-a95c-4f85-82c5-5d578fb2a808" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">list&lt;int&gt; l = {10, 20, 30};
+
+// Oxirga qo&#x27;shish — O(1)
+l.push_back(40);            // {10, 20, 30, 40}
+
+// Boshiga qo&#x27;shish — O(1)
+l.push_front(5);            // {5, 10, 20, 30, 40}
+
+// Oxirgini o&#x27;chirish — O(1)
+l.pop_back();               // {5, 10, 20, 30}
+
+// Birinchini o&#x27;chirish — O(1)
+l.pop_front();              // {10, 20, 30}
+
+// O&#x27;rtaga qo&#x27;shish — O(1) (iterator bo&#x27;lsa)
+auto it = l.begin();
+advance(it, 1);             // 20 ga ishora qiladi
+l.insert(it, 15);           // {10, 15, 20, 30}
+
+// O&#x27;rtadan o&#x27;chirish — O(1) (iterator bo&#x27;lsa)
+it = l.begin();
+advance(it, 2);             // 20 ga ishora qiladi
+l.erase(it);                // {10, 15, 30}</code></pre></div><div style="display:contents" dir="auto"><p id="9786ff45-b102-422c-a836-dec0b4070e7b" class=""><code>list</code> da qo&#x27;shish/o&#x27;chirish paytida boshqa elementlar <strong>surilmaydi</strong> — faqat ko&#x27;rsatkichlar o&#x27;zgartiriladi. Bu juda muhim afzallik.</p></div><div style="display:contents" dir="auto"><h2 id="fe419bf6-8210-4547-82dc-c42d7ffcffa8" class="">3.5. <code>splice()</code> — elementlarni bir ro&#x27;yxatdan boshqasiga ko&#x27;chirish</h2></div><div style="display:contents" dir="auto"><p id="b4a26464-7242-4813-b62d-3ad3ec5ab493" class=""><code>list</code> ning o&#x27;ziga xos va juda kuchli metodi — <code>splice()</code>. U elementlarni bir ro&#x27;yxatdan boshqasiga <strong>nusxa ko&#x27;chirmasdan, shunchaki ko&#x27;rsatkichlarni qayta bog&#x27;lash</strong> orqali ko&#x27;chiradi. Bu O(1) vaqtda bajariladi:</p></div><div style="display:contents" dir="auto"><pre id="ca9bd6f1-6cbe-466c-b685-c046ae8d5f2b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">list&lt;int&gt; l1 = {1, 2, 3};
+list&lt;int&gt; l2 = {10, 20, 30};
+
+// l2 ning barcha elementlarini l1 ning boshiga ko&#x27;chirish
+l1.splice(l1.begin(), l2);
+// l1: {10, 20, 30, 1, 2, 3}
+// l2: {} (bo&#x27;sh qoladi)</code></pre></div><div style="display:contents" dir="auto"><h2 id="29440b2c-65c1-45a4-aa65-1a7aa4e935d8" class="">3.6. <code>list</code> ga xos maxsus metodlar</h2></div><div style="display:contents" dir="auto"><p id="4d77fc29-6580-41ba-833f-4c3f019951f7" class=""><code>list</code> boshqa konteynerlardan farqli o&#x27;laroq, o&#x27;zining <strong>ichki</strong> <code>sort()</code>, <code>merge()</code>, <code>unique()</code>, <code>reverse()</code> va <code>remove()</code> metodlariga ega:</p></div><div style="display:contents" dir="auto"><pre id="be7eeba3-659d-43d8-bd99-a109c0458b03" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">list&lt;int&gt; l = {30, 10, 50, 20, 10, 40, 10};
+
+// Tartiblash (list ning o&#x27;z sort metodi — merge sort ishlatadi)
+l.sort();                  // {10, 10, 10, 20, 30, 40, 50}
+
+// Ketma-ket takroriy elementlarni o&#x27;chirish
+l.unique();                // {10, 20, 30, 40, 50}
+
+// Muayyan qiymatni o&#x27;chirish
+l.remove(30);              // {10, 20, 40, 50}
+
+// Teskari tartib
+l.reverse();               // {50, 40, 20, 10}</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="91ea7caa-6108-45ca-8d93-59d5217ce596"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="382b0931-2b77-4065-bb2f-f4afff1a28af" class="">Nima uchun <code>list</code> da o&#x27;zining <code>sort()</code> metodi bor? Chunki STL ning <code>std::sort()</code> algoritmi <strong>Random Access Iterator</strong> talab qiladi. <code>list</code> iteratorlari esa faqat <strong>Bidirectional</strong> — ya&#x27;ni faqat oldinga va orqaga yura oladi, tasodifiy sakrash mumkin emas. Shu sababli <code>list</code> o&#x27;z ichki saralash algoritmi (merge sort) ni ishlatadi.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="5a804353-d2c9-4353-b1e9-acea77b4a112" class="">3.7. Elementlarga murojaat</h2></div><div style="display:contents" dir="auto"><p id="eda7d60e-8dc7-43b1-abc4-58bab307d1a1" class=""><code>list</code> da <strong>tasodifiy murojaat (random access) yo&#x27;q!</strong> Ya&#x27;ni <code>l[3]</code> yoki <code>l.at(3)</code> deb yozib bo&#x27;lmaydi. Faqat birinchi va oxirgi elementga tez murojaat qilish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="5b99f79f-b9d8-4fa8-ae42-3bb8e64e74b5" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">list&lt;int&gt; l = {10, 20, 30, 40, 50};
+
+cout &lt;&lt; l.front() &lt;&lt; endl;   // 10 — O(1)
+cout &lt;&lt; l.back() &lt;&lt; endl;    // 50 — O(1)
+
+// 3-elementga kirish uchun — iterator bilan yurish kerak
+auto it = l.begin();
+advance(it, 2);  // 2 ta qadam — O(n)
+cout &lt;&lt; *it &lt;&lt; endl;  // 30</code></pre></div><div style="display:contents" dir="auto"><p id="673eaa71-74f6-4fd1-8008-50474cf1ae77" class="">Bu <code>list</code> ning eng katta kamchiligidir — istalgan elementga kirishda ro&#x27;yxatni boshidan (yoki oxiridan) bosqichma-bosqich yurish kerak.</p></div><div style="display:contents" dir="auto"><h2 id="05c32ceb-d162-4639-824e-d4457616dd41" class="">3.8. Iterator invalidation</h2></div><div style="display:contents" dir="auto"><p id="0cf361d5-7fd3-4376-a97f-bb667c8e40df" class=""><code>list</code> da iterator invalidation xavfi <strong>juda kam</strong>. Faqat o&#x27;chirilgan element iteratori yaroqsiz bo&#x27;ladi. Qolgan barcha iteratorlar amal qilishda davom etadi — chunki boshqa elementlarning xotiradagi manzili o&#x27;zgarmaydi:</p></div><div style="display:contents" dir="auto"><pre id="a82010c4-8368-4778-b94f-01ade2c122d4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">list&lt;int&gt; l = {10, 20, 30};
+auto it = l.begin();  // 10 ga ishora qiladi
+
+l.push_back(40);      // ✅ it hali ham yaroqli
+l.push_front(5);      // ✅ it hali ham yaroqli</code></pre></div><div style="display:contents" dir="auto"><p id="e4d27f2d-391d-44d4-b8fb-505050168ab8" class="">Bu <code>vector</code> dan muhim afzallik — <code>vector</code> da har qanday qo&#x27;shish/o&#x27;chirish iteratorlarni buzishi mumkin.</p></div><div style="display:contents" dir="auto"><h2 id="a1d1b0e8-c217-4e9d-b439-b0b6a89955ba" class="">3.9. Ishlash tezligi (Big-O)</h2></div><div style="display:contents" dir="ltr"><table id="e9d850a3-781e-40b2-b4a9-1d6367a0f518" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="cfd06853-3f15-4fa6-95f9-f383be305a83"><td id="RB&lt;O" class=""><strong>Operatsiya</strong></td><td id="Ji?V" class=""><strong>Murakkablik</strong></td><td id="UagS" class=""><strong>Izoh</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="a8973ca3-fb45-40c3-bc21-506d2c30d93e"><td id="RB&lt;O" class="">Elementga murojaat</td><td id="Ji?V" class=""><strong>O(n)</strong></td><td id="UagS" class="">Boshidan yurish kerak</td></tr></div><div style="display:contents" dir="ltr"><tr id="46009ff1-a566-4c10-8039-34b74905c697"><td id="RB&lt;O" class="">Boshiga qo&#x27;shish/o&#x27;chirish</td><td id="Ji?V" class=""><strong>O(1)</strong></td><td id="UagS" class="">Faqat ko&#x27;rsatkichlar o&#x27;zgaradi</td></tr></div><div style="display:contents" dir="ltr"><tr id="ef84ba30-96b2-4c65-8462-aa808a926b06"><td id="RB&lt;O" class="">Oxirga qo&#x27;shish/o&#x27;chirish</td><td id="Ji?V" class=""><strong>O(1)</strong></td><td id="UagS" class="">Faqat ko&#x27;rsatkichlar o&#x27;zgaradi</td></tr></div><div style="display:contents" dir="ltr"><tr id="823c5603-9788-4638-9ef8-e1ff045254e9"><td id="RB&lt;O" class="">O&#x27;rtaga qo&#x27;shish/o&#x27;chirish</td><td id="Ji?V" class=""><strong>O(1)</strong></td><td id="UagS" class="">Iterator bo&#x27;lsa — faqat ko&#x27;rsatkichlar</td></tr></div><div style="display:contents" dir="ltr"><tr id="4b34c6ed-038d-459a-a4a2-6b47e5f87a9e"><td id="RB&lt;O" class="">Qidirish</td><td id="Ji?V" class=""><strong>O(n)</strong></td><td id="UagS" class="">Ketma-ket ko&#x27;rib chiqish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="8a5146a9-209d-45bc-bbfb-feb1ec9133c8" class="">3.10. <code>std::forward_list</code> haqida qisqacha</h2></div><div style="display:contents" dir="auto"><p id="8f75fb10-d5bb-4566-8858-5db58e98e427" class="">C++11 da <code>std::forward_list</code> — <strong>bir tomonlama bog&#x27;langan ro&#x27;yxat (singly linked list)</strong> ham kiritilgan. U <code>list</code> ga o&#x27;xshash, lekin har bir tugunda faqat <code>next</code> ko&#x27;rsatkich bor (<code>prev</code> yo&#x27;q). Bu kamroq xotira sarflaydi, lekin faqat oldinga yurish mumkin.</p></div><div style="display:contents" dir="auto"><h2 id="1c9b7178-9c23-4a7d-a513-6191718195f9" class="">3.11. Amaliy kod misoli</h2></div><div style="display:contents" dir="auto"><pre id="0b01a93c-cb6c-464d-85ce-edccab5c468d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;list&gt;
+using namespace std;
+
+int main() {
+    list&lt;string&gt; playlist;
+
+    // Qo&#x27;shiqlar qo&#x27;shish
+    playlist.push_back(&quot;Bahor keldi&quot;);
+    playlist.push_back(&quot;Onam&quot;);
+    playlist.push_front(&quot;Vatan&quot;);
+    playlist.push_back(&quot;Salom&quot;);
+
+    // Ro&#x27;yxatni chiqarish
+    cout &lt;&lt; &quot;Playlist:&quot; &lt;&lt; endl;
+    int tartib = 1;
+    for (const string &amp;qoshiq : playlist) {
+        cout &lt;&lt; tartib++ &lt;&lt; &quot;. &quot; &lt;&lt; qoshiq &lt;&lt; endl;
+    }
+
+    // Birinchi va oxirgi
+    cout &lt;&lt; &quot;\nBirinchi: &quot; &lt;&lt; playlist.front() &lt;&lt; endl;
+    cout &lt;&lt; &quot;Oxirgi: &quot; &lt;&lt; playlist.back() &lt;&lt; endl;
+
+    // Teskari tartib
+    playlist.reverse();
+    cout &lt;&lt; &quot;\nTeskari playlist:&quot; &lt;&lt; endl;
+    for (const string &amp;qoshiq : playlist) {
+        cout &lt;&lt; &quot;- &quot; &lt;&lt; qoshiq &lt;&lt; endl;
+    }
+
+    cout &lt;&lt; &quot;\nUmumiy: &quot; &lt;&lt; playlist.size() &lt;&lt; &quot; ta qo&#x27;shiq&quot; &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="f343a597-35ea-4631-a996-089852a4f734" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="7959c323-aa22-4fac-baef-b1bd2203b6c5" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Playlist:
+1. Vatan
+2. Bahor keldi
+3. Onam
+4. Salom
+
+Birinchi: Vatan
+Oxirgi: Salom
+
+Teskari playlist:
+- Salom
+- Onam
+- Bahor keldi
+- Vatan
+
+Umumiy: 4 ta qo&#x27;shiq</code></pre></div><div style="display:contents" dir="auto"><hr id="bb18e000-53fb-4af2-ae8c-492e8b5aa424"/></div><div style="display:contents" dir="auto"><h1 id="b44c749a-5d84-4366-9543-7cacf57950b9" class="">4-bob. <code>std::deque</code> — Ikki tomonlama navbat</h1></div><div style="display:contents" dir="auto"><h2 id="5adace29-531a-4451-bf54-fcf433869c3c" class="">4.1. <code>deque</code> nima?</h2></div><div style="display:contents" dir="auto"><p id="719497ca-ce9e-4f19-abf3-0fe493ebefa5" class=""><code>std::deque</code> (&quot;deck&quot; deb o&#x27;qiladi, Double-Ended Queue) — bu <strong>ikkala uchidan tez qo&#x27;shish va o&#x27;chirish</strong> imkonini beradigan konteynerdir. U <code>vector</code> va <code>list</code> ning eng yaxshi xususiyatlarini birlashtirgan o&#x27;ziga xos tuzilmaga ega.</p></div><div style="display:contents" dir="auto"><p id="60c36687-59d7-472e-8c77-304c846689f2" class="">Ishlatish uchun <code>&lt;deque&gt;</code> header faylini qo&#x27;shish kerak:</p></div><div style="display:contents" dir="auto"><pre id="b9fd087e-bb22-4eb1-9d3f-971bfd116927" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;deque&gt;
+using namespace std;
+
+deque&lt;int&gt; d;                           // Bo&#x27;sh deque
+deque&lt;string&gt; buyruqlar = {&quot;ochish&quot;, &quot;yopish&quot;};  // Boshlang&#x27;ich qiymatlar</code></pre></div><div style="display:contents" dir="auto"><h2 id="62109337-5b02-4165-8f2d-e470957023ee" class="">4.2. Xotirada joylashuvi: blokli tuzilma</h2></div><div style="display:contents" dir="auto"><p id="d7103773-52be-4ff7-930b-c039365a46fc" class=""><code>deque</code> xotirada <strong>bir nechta alohida bloklar (chunks)</strong> shaklida saqlanadi. Bu bloklar o&#x27;z navbatida <strong>markaziy xarita (map)</strong> deb ataladigan ko&#x27;rsatkichlar massivi orqali boshqariladi.</p></div><div style="display:contents" dir="auto"><p id="fa71517b-d1f1-4f3c-ae33-f8e3cd13c346" class="">Tasavvur qiling, <code>vector</code> — bu bitta uzun javon, <code>list</code> — turli xonalardagi kitoblar. <code>deque</code> esa <strong>bir nechta kichik javonlar</strong> bo&#x27;lib, ular markaziy katalog orqali boshqariladi.</p></div><div style="display:contents" dir="auto"><p id="4e357a7d-6487-4949-a8ca-08c6471189e8" class="">Bu tuzilmaning afzalliklari:</p></div><div style="display:contents" dir="auto"><ul id="b64dc632-a8e7-41c3-a961-b5a19b5f0c8b" class="bulleted-list"><li style="list-style-type:disc">Boshiga element qo&#x27;shish uchun butun massivni surish shart emas — yangi blok qo&#x27;shiladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="14c1eccc-66d0-4b43-ac36-5ed719169197" class="bulleted-list"><li style="list-style-type:disc">Oxiriga element qo&#x27;shish ham yangi blok qo&#x27;shish bilan hal bo&#x27;ladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="4f337c3a-c2fd-41ec-bd2b-4be466a71d05" class="bulleted-list"><li style="list-style-type:disc">Tasodifiy murojaat ham mumkin — chunki markaziy xarita orqali kerakli blok va undagi indeks hisoblanadi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="0ec4634a-72c8-4f67-8759-eeb32e9fc5f4" class="">4.3. Ikki tomondan tez qo&#x27;shish</h2></div><div style="display:contents" dir="auto"><p id="56a50cf1-c8c4-4b66-a305-301f3f1bd179" class=""><code>deque</code> ning boshqa konteynerlardan asosiy farqi — <strong>ikkala uchdan</strong> O(1) vaqtda qo&#x27;shish/o&#x27;chirish:</p></div><div style="display:contents" dir="auto"><pre id="d3c03289-97b0-4ed9-8c18-a655ffb09960" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">deque&lt;int&gt; d = {20, 30};
+
+// Oxirga qo&#x27;shish — O(1)
+d.push_back(40);          // {20, 30, 40}
+
+// Boshiga qo&#x27;shish — O(1)  (vector da bu O(n)!)
+d.push_front(10);         // {10, 20, 30, 40}
+
+// Oxirgini o&#x27;chirish — O(1)
+d.pop_back();             // {10, 20, 30}
+
+// Birinchini o&#x27;chirish — O(1)  (vector da bu O(n)!)
+d.pop_front();            // {20, 30}</code></pre></div><div style="display:contents" dir="auto"><p id="4f9a2a69-62bc-4ffc-859c-2d7e104d880f" class="">Bu <code>vector</code> dan muhim afzallik — <code>vector</code> da boshiga qo&#x27;shish/o&#x27;chirish O(n) bo&#x27;ladi, chunki barcha elementlarni surish kerak. <code>deque</code> da esa bu O(1).</p></div><div style="display:contents" dir="auto"><h2 id="be762123-3aec-4ea2-b623-5035f59de7e4" class="">4.4. O&#x27;rtaga qo&#x27;shish va o&#x27;chirish</h2></div><div style="display:contents" dir="auto"><pre id="a69a61de-2e7c-4eef-b26c-25aae241f352" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">deque&lt;int&gt; d = {10, 20, 30, 40};
+
+// O&#x27;rtaga qo&#x27;shish — O(n)
+d.insert(d.begin() + 2, 25);   // {10, 20, 25, 30, 40}
+
+// O&#x27;rtadan o&#x27;chirish — O(n)
+d.erase(d.begin() + 1);        // {10, 25, 30, 40}</code></pre></div><div style="display:contents" dir="auto"><p id="576d8658-b43c-4708-afb3-83ddf29e4679" class="">O&#x27;rtaga qo&#x27;shish/o&#x27;chirish <code>vector</code> kabi O(n) bo&#x27;ladi — chunki elementlarni surish kerak.</p></div><div style="display:contents" dir="auto"><h2 id="89cd6496-3430-4c00-a62e-f579d7c32eee" class="">4.5. Elementlarga murojaat</h2></div><div style="display:contents" dir="auto"><p id="645b985a-f584-421f-a7bc-5b5b2a921a6c" class=""><code>deque</code> da <code>vector</code> kabi <strong>tasodifiy murojaat (random access)</strong> mavjud:</p></div><div style="display:contents" dir="auto"><pre id="87aa7510-f608-4621-934d-c9c97f027120" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">deque&lt;int&gt; d = {10, 20, 30, 40, 50};
+
+cout &lt;&lt; d[2] &lt;&lt; endl;        // 30 — O(1)
+cout &lt;&lt; d.at(3) &lt;&lt; endl;     // 40 — O(1), chegarani tekshiradi
+cout &lt;&lt; d.front() &lt;&lt; endl;   // 10 — O(1)
+cout &lt;&lt; d.back() &lt;&lt; endl;    // 50 — O(1)</code></pre></div><div style="display:contents" dir="auto"><p id="c68dbaa6-ff54-4942-bf59-dab7ba267916" class="">Lekin <code>deque</code> da <code>data()</code> metodi yo&#x27;q — chunki elementlar xotirada uzluksiz emas.</p></div><div style="display:contents" dir="auto"><h2 id="98ca3598-5e98-46d2-a052-4dcd7534d2d2" class="">4.6. Iterator invalidation</h2></div><div style="display:contents" dir="auto"><p id="5932e98c-ed56-4bab-9bc7-b2a18077b438" class=""><code>deque</code> da iterator invalidation <code>vector</code> ga o&#x27;xshash, lekin ba&#x27;zi farqlari bor:</p></div><div style="display:contents" dir="auto"><ul id="00b80f90-5830-4428-8dbf-02a32fa30f68" class="bulleted-list"><li style="list-style-type:disc"><strong>Boshiga yoki oxirga qo&#x27;shishda</strong> — barcha iteratorlar yaroqsiz bo&#x27;lishi mumkin, lekin <strong>referenslar yaroqli qoladi</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="ed5e5322-52de-4cf2-9413-5a79d8fa2000" class="bulleted-list"><li style="list-style-type:disc"><strong>O&#x27;rtaga qo&#x27;shish/o&#x27;chirishda</strong> — barcha iteratorlar va referenslar yaroqsiz bo&#x27;ladi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="eca5a167-7c51-4fef-b441-52cce4802201" class="">4.7. Ishlash tezligi (Big-O)</h2></div><div style="display:contents" dir="ltr"><table id="eac53ae8-de5c-4827-8ee9-ed92ada8c773" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="afd37fe2-1dc1-4d53-94d9-7ff52523c588"><td id="fA^J" class=""><strong>Operatsiya</strong></td><td id="qw|s" class=""><strong>Murakkablik</strong></td><td id="WX~&lt;" class=""><strong>Izoh</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="2722554c-d4af-494b-a2f4-f3f3d4be3cd5"><td id="fA^J" class="">Elementga murojaat (<code>d[i]</code>)</td><td id="qw|s" class=""><strong>O(1)</strong></td><td id="WX~&lt;" class="">Indeks orqali murojaat</td></tr></div><div style="display:contents" dir="ltr"><tr id="e2dd4b59-6b2b-4064-9790-2956e397fd80"><td id="fA^J" class="">Oxirga qo&#x27;shish/o&#x27;chirish</td><td id="qw|s" class=""><strong>O(1)</strong></td><td id="WX~&lt;" class="">Yangi blok qo&#x27;shiladi</td></tr></div><div style="display:contents" dir="ltr"><tr id="33cc397c-2322-4c06-ae19-a056094ac6ad"><td id="fA^J" class="">Boshiga qo&#x27;shish/o&#x27;chirish</td><td id="qw|s" class=""><strong>O(1)</strong></td><td id="WX~&lt;" class="">Yangi blok qo&#x27;shiladi</td></tr></div><div style="display:contents" dir="ltr"><tr id="bb3c1619-2c42-45d8-9275-be354c5a5c80"><td id="fA^J" class="">O&#x27;rtaga qo&#x27;shish/o&#x27;chirish</td><td id="qw|s" class=""><strong>O(n)</strong></td><td id="WX~&lt;" class="">Elementlar suriladi</td></tr></div><div style="display:contents" dir="ltr"><tr id="da0c7191-5baa-41ef-af4c-b7c089f912bb"><td id="fA^J" class="">Qidirish</td><td id="qw|s" class=""><strong>O(n)</strong></td><td id="WX~&lt;" class="">Ketma-ket ko&#x27;rib chiqish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="eebc7e5f-aa3d-4879-8741-cd5f6bb3359d" class="">4.8. Amaliy kod misoli</h2></div><div style="display:contents" dir="auto"><pre id="d6cb6c5b-e7d5-47c6-976b-f4688351985f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;deque&gt;
+using namespace std;
+
+int main() {
+    deque&lt;string&gt; brauzerTablar;
+
+    // Tab&#x27;larni qo&#x27;shish
+    brauzerTablar.push_back(&quot;Google&quot;);
+    brauzerTablar.push_back(&quot;YouTube&quot;);
+    brauzerTablar.push_back(&quot;GitHub&quot;);
+    brauzerTablar.push_front(&quot;Gmail&quot;);  // Boshiga qo&#x27;shish — tez!
+
+    // Tab&#x27;larni chiqarish
+    cout &lt;&lt; &quot;Brauzer tab&#x27;lari:&quot; &lt;&lt; endl;
+    for (int i = 0; i &lt; brauzerTablar.size(); i++) {
+        cout &lt;&lt; &quot;  Tab &quot; &lt;&lt; i + 1 &lt;&lt; &quot;: &quot; &lt;&lt; brauzerTablar[i] &lt;&lt; endl;
+    }
+
+    // Birinchi tabni yopish
+    cout &lt;&lt; &quot;\nYopildi: &quot; &lt;&lt; brauzerTablar.front() &lt;&lt; endl;
+    brauzerTablar.pop_front();
+
+    // Oxirgi tabni yopish
+    cout &lt;&lt; &quot;Yopildi: &quot; &lt;&lt; brauzerTablar.back() &lt;&lt; endl;
+    brauzerTablar.pop_back();
+
+    cout &lt;&lt; &quot;\nQolgan tab&#x27;lar: &quot;;
+    for (const string &amp;tab : brauzerTablar) {
+        cout &lt;&lt; tab &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="e3b0b14e-4d20-4505-b8bf-10b04bfe3357" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="198fc64d-b227-4995-a6b8-0baa02e9c4ee" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Brauzer tab&#x27;lari:
+  Tab 1: Gmail
+  Tab 2: Google
+  Tab 3: YouTube
+  Tab 4: GitHub
+
+Yopildi: Gmail
+Yopildi: GitHub
+
+Qolgan tab&#x27;lar: Google YouTube</code></pre></div><div style="display:contents" dir="auto"><hr id="daf2a0a5-e596-4077-91b7-0fb048962af8"/></div><div style="display:contents" dir="auto"><h1 id="646febe7-1017-4002-a555-c7e6a7c69458" class="">5-bob. Xotirada joylashuv farqlari</h1></div><div style="display:contents" dir="auto"><h2 id="77c1a7db-520b-4890-a861-a630661d4376" class="">5.1. <code>vector</code> xotira modeli</h2></div><div style="display:contents" dir="auto"><pre id="8b6115f5-ff33-4f98-87c9-2ab19f91367c" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">  Uzluksiz xotira bloki
+  ┌────┬────┬────┬────┬────┬────┬────┐
+  │ 10 │ 20 │ 30 │ 40 │ 50 │    │    │
+  └────┴────┴────┴────┴────┴────┴────┘
+  ↑                        ↑         ↑
+begin()                  size=5   capacity=7</code></pre></div><div style="display:contents" dir="auto"><p id="9b40843f-970d-462e-8404-a229d567d588" class="">Barcha elementlar <strong>bitta uzluksiz xotira bloki</strong>da joylashadi. <code>size</code> — hozirgi elementlar soni, <code>capacity</code> — ajratilgan umumiy joy.</p></div><div style="display:contents" dir="auto"><h2 id="4464fcff-2851-4ea0-ab27-337743007e3c" class="">5.2. <code>list</code> xotira modeli</h2></div><div style="display:contents" dir="auto"><pre id="75cba80c-ad4e-492e-b306-ef540283930d" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">┌─────────┐    ┌─────────┐    ┌─────────┐
+│ prev: ∅ │    │ prev: ──┼───→│ prev: ──┼───→
+│ data: 10│←───┼─next    │←───┼─next    │
+│ next: ──┼───→│ data: 20│    │ data: 30│
+└─────────┘    └─────────┘    └─────────┘
+ (0x1A00)       (0x2F40)       (0x8B20)
+  Tarqoq manzillar!</code></pre></div><div style="display:contents" dir="auto"><p id="86a512ab-3102-437c-a8b3-84026f687113" class="">Har bir element <strong>alohida tugun</strong>da, xotiraning turli joylarida saqlanadi. Tugunlar <code>prev</code> va <code>next</code> ko&#x27;rsatkichlar orqali bog&#x27;langan.</p></div><div style="display:contents" dir="auto"><h2 id="83ba7650-6be8-472c-b628-ca3ed6a083c3" class="">5.3. <code>deque</code> xotira modeli</h2></div><div style="display:contents" dir="auto"><pre id="20988a6d-01fd-4619-8c18-be1158bcfca8" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Markaziy xarita (Map)
+┌─────┬─────┬─────┐
+│ ptr │ ptr │ ptr │
+└──┼──┴──┼──┴──┼──┘
+   ↓     ↓     ↓
+┌────┐ ┌────┐ ┌────┐
+│ 10 │ │ 30 │ │ 50 │
+│ 20 │ │ 40 │ │    │
+└────┘ └────┘ └────┘
+Blok1   Blok2   Blok3</code></pre></div><div style="display:contents" dir="auto"><p id="753ef413-8b35-46b1-908a-fd376035f5c5" class="">Elementlar <strong>bir nechta kichik bloklarda</strong> saqlanadi. Bloklar o&#x27;z ichida uzluksiz, lekin bloklar bir-biridan alohida joylashgan. Markaziy xarita bloklarning manzillarini saqlaydi.</p></div><div style="display:contents" dir="auto"><h2 id="6679692a-11ad-4005-be01-1603527ced26" class="">5.4. Cache-friendliness (Kesh samadorligi)</h2></div><div style="display:contents" dir="auto"><p id="39c71de5-ffa3-4586-871f-f580cfb80722" class="">Zamonaviy protsessorlar xotiradan ma&#x27;lumot o&#x27;qiganda, faqat so&#x27;ralgan baytni emas, balki uning atrofidagi butun bir blokni (cache line — odatda 64 bayt) kesh xotirasiga yuklaydi. Shuning uchun <strong>ketma-ket joylashgan</strong> ma&#x27;lumotlar bilan ishlash <strong>tarqoq</strong> joylashgan ma&#x27;lumotlarga qaraganda ancha tezroq.</p></div><div style="display:contents" dir="auto"><ul id="46b53daa-0811-46d5-a37f-935d393b994f" class="bulleted-list"><li style="list-style-type:disc"><code><strong>vector</strong></code> — eng yaxshi kesh samadorligi. Barcha elementlar ketma-ket joylashgan, shuning uchun protsessor keshi ularni bir yo&#x27;la yuklaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="1b29d43c-9388-4bde-8c1a-71200b71acbf" class="bulleted-list"><li style="list-style-type:disc"><code><strong>deque</strong></code> — o&#x27;rtacha kesh samadorligi. Blok ichidagi elementlar ketma-ket, lekin bloklar o&#x27;rtasida sakrash bo&#x27;ladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="a6d93417-7e53-4a42-98e8-062896569cd2" class="bulleted-list"><li style="list-style-type:disc"><code><strong>list</strong></code> — eng yomon kesh samadorligi. Har bir element xotiraning boshqa joyida, shuning uchun har bir murojaat kesh xatosiga (cache miss) olib kelishi mumkin.</li></ul></div><div style="display:contents" dir="auto"><h2 id="c74a7807-674f-45f4-a84d-bcb112d6fc67" class="">5.5. Element boshiga qo&#x27;shimcha xotira sarfi</h2></div><div style="display:contents" dir="ltr"><table id="8344cd5a-fcdf-4561-be9e-61630e68e113" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="ff452e85-9c76-47f7-98a4-ebe50947111e"><td id="RaVB" class=""><strong>Konteyner</strong></td><td id="CNyg" class=""><strong>Element boshiga qo&#x27;shimcha xotira</strong></td><td id="}kYE" class=""><strong>Izoh</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="93067004-6794-4ac6-a326-47b3ab66df78"><td id="RaVB" class=""><code>vector</code></td><td id="CNyg" class="">0 bayt (+ ortiqcha sig&#x27;im)</td><td id="}kYE" class="">Faqat element o&#x27;zi saqlanadi</td></tr></div><div style="display:contents" dir="ltr"><tr id="88a28eb5-a49a-4553-8581-7c952de58791"><td id="RaVB" class=""><code>list</code></td><td id="CNyg" class="">16 bayt (2 ta ko&#x27;rsatkich)</td><td id="}kYE" class="">Har bir tugunga prev + next</td></tr></div><div style="display:contents" dir="ltr"><tr id="bf579e9b-ba7a-400f-ae8d-dcddeb8b012a"><td id="RaVB" class=""><code>deque</code></td><td id="CNyg" class="">~0 bayt (+ xarita va blok sarfi)</td><td id="}kYE" class="">Blok ichida qo&#x27;shimcha sarf kam</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1db9bca9-9e58-473b-9212-ad130a008936" class=""><code>list</code> eng ko&#x27;p xotira sarflaydi — har bir element uchun 16 bayt qo&#x27;shimcha (64-bitli tizimda). Agar element o&#x27;zi 4 bayt (<code>int</code>) bo&#x27;lsa, <code>list</code> har bir element uchun <strong>jami 20+ bayt</strong> sarflaydi — ya&#x27;ni foydali ma&#x27;lumotdan 4 baravar ko&#x27;p!</p></div><div style="display:contents" dir="auto"><hr id="a5bd7037-4242-441c-8f3f-5bf546836698"/></div><div style="display:contents" dir="auto"><h1 id="fd1be83a-5ba9-4b76-a4e0-9ae0656bfdf7" class="">6-bob. Ishlash tezligi farqlari — Amaliy taqqoslash</h1></div><div style="display:contents" dir="auto"><h2 id="5093fcc4-f817-4082-980f-e46e850ee13a" class="">6.1. Umumiy Big-O murakkablik jadvali</h2></div><div style="display:contents" dir="ltr"><table id="ca987294-f3de-4f0b-a416-07cfb2899bab" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2defe2fc-61e0-4711-81e3-68f10db763a7"><td id="|Y[M" class=""><strong>Operatsiya</strong></td><td id="H&gt;VA" class=""><strong>vector</strong></td><td id="`zTv" class=""><strong>list</strong></td><td id="dXR]" class=""><strong>deque</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="74f6f579-6ee3-41c1-adea-9d59136c69e4"><td id="|Y[M" class="">Tasodifiy murojaat <code>[i]</code></td><td id="H&gt;VA" class=""><strong>O(1)</strong> ✅</td><td id="`zTv" class=""><strong>O(n)</strong> ❌</td><td id="dXR]" class=""><strong>O(1)</strong> ✅</td></tr></div><div style="display:contents" dir="ltr"><tr id="7d978e22-6d00-4b95-8d28-37e6297e6311"><td id="|Y[M" class="">Oxirga qo&#x27;shish</td><td id="H&gt;VA" class=""><strong>O(1)</strong>  • ✅</td><td id="`zTv" class=""><strong>O(1)</strong> ✅</td><td id="dXR]" class=""><strong>O(1)</strong> ✅</td></tr></div><div style="display:contents" dir="ltr"><tr id="a3f9a360-d0b7-4f5f-a498-b1b8543f8559"><td id="|Y[M" class="">Boshiga qo&#x27;shish</td><td id="H&gt;VA" class=""><strong>O(n)</strong> ❌</td><td id="`zTv" class=""><strong>O(1)</strong> ✅</td><td id="dXR]" class=""><strong>O(1)</strong> ✅</td></tr></div><div style="display:contents" dir="ltr"><tr id="b62ad578-db68-4f75-8fd6-75d4e95f3e49"><td id="|Y[M" class="">O&#x27;rtaga qo&#x27;shish</td><td id="H&gt;VA" class=""><strong>O(n)</strong></td><td id="`zTv" class=""><strong>O(1)</strong>† ✅</td><td id="dXR]" class=""><strong>O(n)</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="d465a192-ba9a-43f8-87e5-deaf006996bb"><td id="|Y[M" class="">O&#x27;rtadan o&#x27;chirish</td><td id="H&gt;VA" class=""><strong>O(n)</strong></td><td id="`zTv" class=""><strong>O(1)</strong>† ✅</td><td id="dXR]" class=""><strong>O(n)</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="6cfcfb8b-3244-4d80-8799-7efcdc509845"><td id="|Y[M" class="">Qidirish</td><td id="H&gt;VA" class=""><strong>O(n)</strong></td><td id="`zTv" class=""><strong>O(n)</strong></td><td id="dXR]" class=""><strong>O(n)</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="9940aba0-a1cf-471e-8517-701e725ed48e"><td id="|Y[M" class="">Kesh samadorligi</td><td id="H&gt;VA" class=""><strong>Eng yaxshi</strong> ✅</td><td id="`zTv" class=""><strong>Eng yomon</strong> ❌</td><td id="dXR]" class=""><strong>Yaxshi</strong></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="ef20ea90-f884-422c-a14b-cc0c7cead6a6" class=""><em>\</em> amortizatsiyalangan — reallocation paytida O(n)*</p></div><div style="display:contents" dir="auto"><p id="b1079833-aec0-446b-bd60-697c02a252e4" class=""><em>† iterator allaqachon shu pozitsiyada turgan bo&#x27;lsa</em></p></div><div style="display:contents" dir="auto"><h2 id="840d87ab-eb07-47aa-a317-4c21b69232dc" class="">6.2. Oxiriga element qo&#x27;shish tezligi</h2></div><div style="display:contents" dir="auto"><p id="8eb51a68-dc5a-40e4-83aa-2041e3f4865c" class="">Uchala konteyner ham oxiriga element qo&#x27;shishni O(1) da bajaradi. Lekin amaliyotda <code>vector</code> biroz tezroq ishlaydi — chunki kesh samadorligi yuqori va elementlar ketma-ket joylashgan.</p></div><div style="display:contents" dir="auto"><h2 id="8f5b0a73-3c38-41b1-8dd1-ec09fc3f2195" class="">6.3. Boshiga element qo&#x27;shish tezligi</h2></div><div style="display:contents" dir="auto"><p id="203e25bc-78dd-4703-8c41-7ec1ca1d499d" class="">Bu operatsiyada <code>vector</code> aniq yutqazadi:</p></div><div style="display:contents" dir="auto"><ul id="476a1626-5763-4b6c-be0e-a88b910398d0" class="bulleted-list"><li style="list-style-type:disc"><code><strong>vector</strong></code> — barcha elementlarni bitta o&#x27;ringa surish kerak → O(n).</li></ul></div><div style="display:contents" dir="auto"><ul id="dd85b019-3a45-43ce-b5d7-9d96484b1912" class="bulleted-list"><li style="list-style-type:disc"><code><strong>list</strong></code> — faqat bitta tugun yaratib, ko&#x27;rsatkichlarni o&#x27;zgartirish → O(1).</li></ul></div><div style="display:contents" dir="auto"><ul id="5d469aaf-2e1e-4823-b1d9-f5d30c0376f8" class="bulleted-list"><li style="list-style-type:disc"><code><strong>deque</strong></code> — blok boshida joy bo&#x27;lsa, shunchaki element yoziladi → O(1).</li></ul></div><div style="display:contents" dir="auto"><h2 id="1d214e2f-6e6b-4e16-ba6e-350b84a4c541" class="">6.4. O&#x27;rtaga element qo&#x27;shish/o&#x27;chirish tezligi</h2></div><div style="display:contents" dir="auto"><ul id="07511ef4-3035-42ce-963d-316b362bd8ab" class="bulleted-list"><li style="list-style-type:disc"><code><strong>list</strong></code> — bu operatsiyada eng tez. Faqat ko&#x27;rsatkichlarni qayta bog&#x27;lash → O(1). Lekin qo&#x27;shish joyigacha yetib borish O(n) vaqt oladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="fcac0562-216c-40cf-abd2-d4dbdc2380d8" class="bulleted-list"><li style="list-style-type:disc"><code><strong>vector</strong></code> va <code><strong>deque</strong></code> — elementlarni surish kerak → O(n).</li></ul></div><div style="display:contents" dir="ltr"><figure class="block-color-orange_background callout" style="white-space:pre-wrap;display:flex" id="2674aa5b-6a37-44af-8294-6f88fc46ae22"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="dddf5ba3-b82a-4fa3-91bb-0cd7d439e109" class="">Muhim nuance: <code>list</code> da o&#x27;rtaga qo&#x27;shish O(1) deyiladi, lekin bu — <strong>agar iterator allaqachon shu pozitsiyada turgan bo&#x27;lsa</strong>. Kerakli pozitsiyaga yetib borish uchun O(n) vaqt ketadi. Shuning uchun umumiy holda <code>list</code> da o&#x27;rtaga qo&#x27;shish <strong>O(n) qidirish + O(1) qo&#x27;shish</strong> = O(n) bo&#x27;ladi.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="ac7e740c-eebc-4c13-be53-06cbb54e03b5" class="">6.5. Elementga tasodifiy murojaat tezligi</h2></div><div style="display:contents" dir="auto"><ul id="181daf02-d6d7-4d41-a54f-22e572d60031" class="bulleted-list"><li style="list-style-type:disc"><code><strong>vector</strong></code> — eng tez. Manzil = boshlanish + index × hajm → O(1).</li></ul></div><div style="display:contents" dir="auto"><ul id="5a0b1bd3-b97a-4b48-a76e-6036d1d8a65d" class="bulleted-list"><li style="list-style-type:disc"><code><strong>deque</strong></code> — tez. Markaziy xarita orqali blok topiladi → O(1), lekin <code>vector</code> dan biroz sekinroq.</li></ul></div><div style="display:contents" dir="auto"><ul id="5f355d09-c976-47e2-9969-fc39a9df27db" class="bulleted-list"><li style="list-style-type:disc"><code><strong>list</strong></code> — eng sekin. Boshidan ketma-ket yurish kerak → O(n).</li></ul></div><div style="display:contents" dir="auto"><h2 id="42077360-8790-4d3c-8010-0d3e818738fb" class="">6.6. Iteratsiya tezligi — Cache ta&#x27;siri</h2></div><div style="display:contents" dir="auto"><p id="cc143a8e-56d0-4ff9-aa42-c29557de3e82" class="">Barcha elementlarni ko&#x27;rib chiqish (iteratsiya) nazariy jihatdan har uchala konteynerda O(n). Lekin amaliyotda kesh samadorligi tufayli tezlik <strong>sezilarli darajada</strong> farq qiladi:</p></div><div style="display:contents" dir="auto"><ul id="61fdc05c-aa7c-4d89-b392-a96dd1e90556" class="bulleted-list"><li style="list-style-type:disc"><code><strong>vector</strong></code> — eng tez iteratsiya. Elementlar ketma-ket joylashgan, protsessor keshi ularni samarali yuklaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="3f7a8024-e3eb-4ad9-9725-104e95fe6486" class="bulleted-list"><li style="list-style-type:disc"><code><strong>deque</strong></code> — <code>vector</code> dan biroz sekinroq. Bloklar orasida sakrash bo&#x27;ladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="0f6575aa-1155-435d-ac3b-7d808975360b" class="bulleted-list"><li style="list-style-type:disc"><code><strong>list</strong></code> — eng sekin iteratsiya. Har bir tugun xotiraning boshqa joyida, kesh xatolari ko&#x27;p.</li></ul></div><div style="display:contents" dir="auto"><p id="a1670782-8266-4e33-93cc-1645c14dc8b2" class="">Real testlarda <code>list</code> bo&#x27;ylab iteratsiya <code>vector</code> ga nisbatan <strong>5-10 marta sekinroq</strong> bo&#x27;lishi mumkin — faqat kesh samaradorligi tufayli.</p></div><div style="display:contents" dir="auto"><hr id="1ede989b-a033-4080-81ed-36fa1169ac02"/></div><div style="display:contents" dir="auto"><h1 id="f7f6f069-8272-4a72-88f4-358f2300d54f" class="">7-bob. Umumiy metodlar va iteratorlar</h1></div><div style="display:contents" dir="auto"><h2 id="603292b0-3d23-476c-a3f1-a158455ef304" class="">7.1. Barcha konteynerlarga umumiy metodlar</h2></div><div style="display:contents" dir="auto"><p id="0922bdb8-523c-489e-9dc9-17eb64160f1a" class="">Uchala konteyner ham STL standartiga muvofiq bir xil interfeysdagi metodlarga ega:</p></div><div style="display:contents" dir="auto"><pre id="dcec5a14-b162-42f6-a85a-263006e299fd" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Umumiy metodlar
+v.size();       // Elementlar soni
+v.empty();      // Bo&#x27;sh yoki yo&#x27;qligini tekshirish
+v.clear();      // Barcha elementlarni o&#x27;chirish
+v.begin();      // Birinchi elementga iterator
+v.end();        // Oxirgi elementdan keyingi pozitsiyaga iterator
+v.rbegin();     // Teskari iterator (oxiridan boshlab)
+v.rend();       // Teskari iteratorning oxiri
+v.front();      // Birinchi element
+v.back();       // Oxirgi element
+v.swap(v2);     // Ikki konteynerni almashtirish</code></pre></div><div style="display:contents" dir="auto"><h2 id="2aafdbb9-7abd-4055-9336-9a31471abf92" class="">7.2. Iterator turlari</h2></div><div style="display:contents" dir="auto"><pre id="cfb8d2e4-6cb6-45a3-9765-459fafc7fc83" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {10, 20, 30};
+
+// Oddiy iterator
+vector&lt;int&gt;::iterator it = v.begin();
+
+// Const iterator — elementni o&#x27;zgartirish taqiqlangan
+vector&lt;int&gt;::const_iterator cit = v.cbegin();
+
+// Reverse iterator — teskari tartibda yurish
+vector&lt;int&gt;::reverse_iterator rit = v.rbegin();
+
+// C++11 — auto bilan soddalashtirish
+auto it2 = v.begin();  // Kompilyator turni o&#x27;zi aniqlaydi</code></pre></div><div style="display:contents" dir="auto"><h2 id="79d9d396-c2e6-453b-ad96-353ca30589fe" class="">7.3. Range-based for loop</h2></div><div style="display:contents" dir="auto"><p id="ed97bd72-f9a9-4a69-87e9-02e913161609" class="">C++11 dan boshlab barcha konteynerlar bilan <code>range-based for</code> ishlatish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="fe59fe54-a8fe-45be-a846-915d373284f2" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;int&gt; v = {10, 20, 30};
+list&lt;string&gt; l = {&quot;Ali&quot;, &quot;Vali&quot;};
+deque&lt;double&gt; d = {1.1, 2.2, 3.3};
+
+for (int x : v)            cout &lt;&lt; x &lt;&lt; &quot; &quot;;       // 10 20 30
+for (const string &amp;s : l)  cout &lt;&lt; s &lt;&lt; &quot; &quot;;       // Ali Vali
+for (double x : d)         cout &lt;&lt; x &lt;&lt; &quot; &quot;;       // 1.1 2.2 3.3</code></pre></div><div style="display:contents" dir="auto"><h2 id="c1432a89-d5af-440c-854d-ad31292cbc7f" class="">7.4. STL algoritmlari bilan ishlash</h2></div><div style="display:contents" dir="auto"><pre id="f59e25ef-59f9-4ff6-924c-f5586e7a2eb3" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;algorithm&gt;
+
+vector&lt;int&gt; v = {30, 10, 50, 20, 40};
+
+// sort — faqat vector va deque uchun ishlaydi
+sort(v.begin(), v.end());    // {10, 20, 30, 40, 50}
+
+// find — barcha konteynerlar uchun
+auto it = find(v.begin(), v.end(), 30);
+if (it != v.end()) cout &lt;&lt; &quot;Topildi: &quot; &lt;&lt; *it &lt;&lt; endl;
+
+// count — elementni sanash
+int soni = count(v.begin(), v.end(), 10);  // 1
+
+// list uchun o&#x27;z sort metodi
+list&lt;int&gt; l = {30, 10, 20};
+l.sort();  // {10, 20, 30} — list ning ichki metodi</code></pre></div><div style="display:contents" dir="auto"><h2 id="f6e32e3d-742e-4281-b866-54df8db5c62a" class="">7.5. Nima uchun <code>list</code> da <code>std::sort()</code> ishlamaydi?</h2></div><div style="display:contents" dir="auto"><p id="15d14ac8-7e62-4b1a-b551-823784b53b74" class=""><code>std::sort()</code> algoritmi <strong>Random Access Iterator</strong> talab qiladi — ya&#x27;ni iterator istalgan pozitsiyaga O(1) da sakray olishi kerak (<code>it + 5</code>, <code>it - 3</code> kabi). <code>vector</code> va <code>deque</code> iteratorlari buni qo&#x27;llab-quvvatlaydi.</p></div><div style="display:contents" dir="auto"><p id="31d85bb9-87f9-4cae-b994-1d1f4086b2cc" class=""><code>list</code> iteratorlari esa faqat <strong>Bidirectional Iterator</strong> — faqat <code>++it</code> (oldinga) va <code>--it</code> (orqaga) amallari ishlaydi. Shu sababli <code>list</code> o&#x27;zining ichki <code>sort()</code> metodiga ega — u <strong>merge sort</strong> algoritmini ishlatadi va bog&#x27;langan ro&#x27;yxat tuzilmasiga optimallashtirilgan.</p></div><div style="display:contents" dir="auto"><hr id="9ccb307d-7f54-4715-ba1c-0685f029406f"/></div><div style="display:contents" dir="auto"><h1 id="67e3e614-dafd-4237-9b39-7f3dd96c0033" class="">8-bob. Qaysi konteyner qachon ishlatiladi?</h1></div><div style="display:contents" dir="auto"><h2 id="76b7f7e3-5068-4b4c-83f3-6df297a9e74a" class="">8.1. Qaror qabul qilish algoritmi</h2></div><div style="display:contents" dir="auto"><p id="e2421c62-d0ed-4276-8e5a-93faa13b79b4" class="">Quyidagi savollarga javob berib, to&#x27;g&#x27;ri konteynerni tanlash mumkin:</p></div><div style="display:contents" dir="auto"><ol type="1" id="fd25c54f-556a-4460-8e26-ffd146270c27" class="numbered-list" start="1"><li><strong>Elementlarga indeks orqali tez murojaat kerakmi?</strong><div style="display:contents" dir="auto"><ul id="576de9db-cb87-407a-8ee3-3b68987afe52" class="bulleted-list"><li style="list-style-type:disc">Ha → <code>vector</code> yoki <code>deque</code></li></ul></div><div style="display:contents" dir="auto"><ul id="3d6324ba-d84e-4aec-8c13-54417c7294d9" class="bulleted-list"><li style="list-style-type:disc">Yo&#x27;q → keyingi savolga o&#x27;ting</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3f6e75ec-672c-487d-85e3-bb1339590231" class="numbered-list" start="2"><li><strong>Elementlar ro&#x27;yxatning o&#x27;rtasiga tez-tez qo&#x27;shiladimi yoki o&#x27;chiriladimi?</strong><div style="display:contents" dir="auto"><ul id="bd9b2b1e-20fa-4ef8-b56d-d283aa7b1ef2" class="bulleted-list"><li style="list-style-type:disc">Ha → <code>list</code></li></ul></div><div style="display:contents" dir="auto"><ul id="0ac30f8c-86ae-4834-9c9b-6d486d4e1cf2" class="bulleted-list"><li style="list-style-type:disc">Yo&#x27;q → keyingi savolga o&#x27;ting</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="238d69ca-0438-4063-8e79-e4fcb5e3bf59" class="numbered-list" start="3"><li><strong>Ro&#x27;yxatning boshiga tez-tez element qo&#x27;shiladimi?</strong><div style="display:contents" dir="auto"><ul id="7c7d6854-968f-400f-a422-705fde1477d7" class="bulleted-list"><li style="list-style-type:disc">Ha → <code>deque</code></li></ul></div><div style="display:contents" dir="auto"><ul id="a316b4eb-b384-4f0c-b346-0c3aa53c5f3e" class="bulleted-list"><li style="list-style-type:disc">Yo&#x27;q → <code>vector</code></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h2 id="aeae3119-9f5e-4cc2-9c5f-5273f34a670b" class="">8.2. <code>vector</code> tanlash kerak bo&#x27;lgan holatlar</h2></div><div style="display:contents" dir="auto"><p id="ace6fd0b-9f14-471a-8f1e-6a9f8f6a2b0b" class=""><code>vector</code> — <strong>standart tanlov</strong>. Agar qaysi konteynerni ishlatishni bilmasangiz, <code>vector</code> dan boshlang. U quyidagi holatlarda eng yaxshi ishlaydi:</p></div><div style="display:contents" dir="auto"><ul id="419c8aaf-5495-4639-a586-1fe84b19621f" class="bulleted-list"><li style="list-style-type:disc">Ma&#x27;lumotlar ko&#x27;pincha oxirga qo&#x27;shiladi va kamdan-kam o&#x27;chiriladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="40509a19-06ce-40a6-b0f0-682400f29c04" class="bulleted-list"><li style="list-style-type:disc">Elementlarga indeks orqali tez-tez murojaat qilinadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="fa52e4c7-540e-4464-8e15-23c48cb3b555" class="bulleted-list"><li style="list-style-type:disc">Ma&#x27;lumotlar ustida saralash, qidirish kabi algoritmlar ishlatiladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="4414ac7d-a0e8-4057-ad81-1df7250764a1" class="bulleted-list"><li style="list-style-type:disc">Xotira tejamkorligi muhim.</li></ul></div><div style="display:contents" dir="auto"><p id="61d6e492-1cc7-42be-8b48-0571964edcd6" class=""><strong>Real misol:</strong> Talabalar baholar jadvali, harid ro&#x27;yxati, sensor ma&#x27;lumotlari.</p></div><div style="display:contents" dir="auto"><h2 id="c9c9cc6a-3065-4c42-8639-56384c858e5a" class="">8.3. <code>list</code> tanlash kerak bo&#x27;lgan holatlar</h2></div><div style="display:contents" dir="auto"><p id="4776a69c-f09f-42f5-b6b3-664a791540f6" class=""><code>list</code> quyidagi holatlarda <code>vector</code> dan ustun turadi:</p></div><div style="display:contents" dir="auto"><ul id="080b7d23-7173-4ec5-8d6b-40ffa2b60a89" class="bulleted-list"><li style="list-style-type:disc">Elementlar ro&#x27;yxatning <strong>o&#x27;rtasiga tez-tez</strong> qo&#x27;shiladi yoki o&#x27;chiriladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="9e77d731-505b-447e-b612-086b8459b17f" class="bulleted-list"><li style="list-style-type:disc">Elementlarni bir ro&#x27;yxatdan boshqasiga <strong>ko&#x27;chirish</strong> (<code>splice</code>) kerak.</li></ul></div><div style="display:contents" dir="auto"><ul id="ae9f7f67-99f0-49fc-b7b4-6060e986fa87" class="bulleted-list"><li style="list-style-type:disc"><strong>Iterator barqarorligi</strong> muhim — ya&#x27;ni element qo&#x27;shilganda/o&#x27;chirilganda boshqa iteratorlar buzilmasligi kerak.</li></ul></div><div style="display:contents" dir="auto"><p id="8d0c589b-e4f6-43c6-9e4d-bc6e09086833" class=""><strong>Real misol:</strong> Musiqa playlisti (qo&#x27;shiqlarni o&#x27;rtaga qo&#x27;yish/olib tashlash), matn muharriri (satrlarni qo&#x27;shish/o&#x27;chirish).</p></div><div style="display:contents" dir="auto"><h2 id="fd7e00d0-43c3-4ae8-a939-1016676bea31" class="">8.4. <code>deque</code> tanlash kerak bo&#x27;lgan holatlar</h2></div><div style="display:contents" dir="auto"><p id="9f86d8bf-85be-405b-a02a-408c99888245" class=""><code>deque</code> quyidagi holatlarda eng mos tanlov:</p></div><div style="display:contents" dir="auto"><ul id="f6295601-3098-4f25-b67e-37b80a1a27a7" class="bulleted-list"><li style="list-style-type:disc">Elementlar <strong>ikkala uchdan</strong> — ham boshidan, ham oxiridan — tez-tez qo&#x27;shiladi/o&#x27;chiriladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="eda7f017-566c-4d73-83de-f5c9cf36dc66" class="bulleted-list"><li style="list-style-type:disc"><code>vector</code> kabi tasodifiy murojaat kerak, lekin boshiga ham tez qo&#x27;shish kerak.</li></ul></div><div style="display:contents" dir="auto"><p id="386b6d0a-efe0-4a27-83fa-766f6614c6b4" class=""><strong>Real misol:</strong> Brauzer tab&#x27;lari (birinchi va oxirgi tabni tez yopish), Undo/Redo tarixchasi, sliding window algoritmlari.</p></div><div style="display:contents" dir="auto"><h2 id="34f75c8b-b294-4b85-97a3-660ac74ed0a4" class="">8.5. Xulosa: real loyihalardagi tanlov</h2></div><div style="display:contents" dir="ltr"><table id="c70ad87d-7ab0-472b-954c-18fa9d3ec92d" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="b0089a16-6c0c-4f37-be4f-8237354ee649"><td id="}SPF" class=""><strong>Loyiha</strong></td><td id="L_bA" class=""><strong>Eng mos konteyner</strong></td><td id="fVc]" class=""><strong>Sababi</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="73b6d9b4-28c0-4db7-b98c-6bf5b3891e31"><td id="}SPF" class="">Talabalar jadvali</td><td id="L_bA" class=""><code>vector</code></td><td id="fVc]" class="">Indeks murojaat, saralash, kamdan-kam o&#x27;zgartirish</td></tr></div><div style="display:contents" dir="ltr"><tr id="37bd0ccb-860a-4246-9ab9-c2890ec37c66"><td id="}SPF" class="">Musiqa playlisti</td><td id="L_bA" class=""><code>list</code></td><td id="fVc]" class="">O&#x27;rtaga tez qo&#x27;shish/o&#x27;chirish, splice</td></tr></div><div style="display:contents" dir="ltr"><tr id="960e896e-9165-47e8-9e1c-842b659d0144"><td id="}SPF" class="">Brauzer tab&#x27;lari</td><td id="L_bA" class=""><code>deque</code></td><td id="fVc]" class="">Ikkala uchdan tez ochish/yopish</td></tr></div><div style="display:contents" dir="ltr"><tr id="6401a054-d1b3-4d34-80c0-74298039808d"><td id="}SPF" class="">Sensor ma&#x27;lumotlari</td><td id="L_bA" class=""><code>vector</code></td><td id="fVc]" class="">Oxirga qo&#x27;shish, kesh samadorligi</td></tr></div><div style="display:contents" dir="ltr"><tr id="e1dc70d1-ebd3-4ab5-ac86-7bf92ead0f55"><td id="}SPF" class="">Matn muharriri satrlari</td><td id="L_bA" class=""><code>list</code></td><td id="fVc]" class="">O&#x27;rtaga tez qo&#x27;shish, iterator barqarorligi</td></tr></div><div style="display:contents" dir="ltr"><tr id="2098c491-4213-4765-8d58-a943741aa6b1"><td id="}SPF" class="">Undo/Redo tarixchasi</td><td id="L_bA" class=""><code>deque</code></td><td id="fVc]" class="">Ikkala uchdan boshqarish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="b2f83ac1-4106-41c0-af49-bcc5c0b28819"/></div><div style="display:contents" dir="auto"><h1 id="b90ed6d1-dd6f-42f9-95f4-69adf04c3685" class="">9-bob. Amaliy loyiha — Talabalar ro&#x27;yxatini boshqarish</h1></div><div style="display:contents" dir="auto"><p id="449a86c0-9a19-4b44-820b-0b9df5ff08ac" class="">Keling, uchala konteynerni bitta vazifada solishtiramiz. Har birining afzalliklari va kamchiliklarini amalda ko&#x27;ramiz:</p></div><div style="display:contents" dir="auto"><pre id="4e758b0a-3804-4933-8b50-cb4bb42471eb" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;list&gt;
+#include &lt;deque&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+#include &lt;chrono&gt;
+using namespace std;
+using namespace std::chrono;
+
+struct Talaba {
+    string ism;
+    double gpa;
+};
+
+// Chiqarish funksiyasi (shablon — har uchala konteyner uchun ishlaydi)
+template &lt;typename Container&gt;
+void chiqar(const Container &amp;c, const string &amp;nomi) {
+    cout &lt;&lt; &quot;\n=== &quot; &lt;&lt; nomi &lt;&lt; &quot; (&quot; &lt;&lt; c.size() &lt;&lt; &quot; ta) ===&quot; &lt;&lt; endl;
+    for (const Talaba &amp;t : c) {
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; t.ism &lt;&lt; &quot; — GPA: &quot; &lt;&lt; t.gpa &lt;&lt; endl;
+    }
+}
+
+int main() {
+    // ============ VECTOR ============
+    vector&lt;Talaba&gt; vTalabalar;
+    vTalabalar.push_back({&quot;Ali&quot;, 3.8});
+    vTalabalar.push_back({&quot;Vali&quot;, 3.5});
+    vTalabalar.push_back({&quot;Sami&quot;, 4.0});
+    vTalabalar.push_back({&quot;Nodira&quot;, 3.9});
+
+    // Saralash (vector da oson!)
+    sort(vTalabalar.begin(), vTalabalar.end(),
+         [](const Talaba &amp;a, const Talaba &amp;b) {
+             return a.gpa &gt; b.gpa;  // GPA bo&#x27;yicha kamayish tartibida
+         });
+
+    chiqar(vTalabalar, &quot;VECTOR — GPA bo&#x27;yicha saralangan&quot;);
+
+    // Indeks orqali murojaat
+    cout &lt;&lt; &quot;\nBirinchi: &quot; &lt;&lt; vTalabalar[0].ism &lt;&lt; endl;
+    cout &lt;&lt; &quot;Uchinchi: &quot; &lt;&lt; vTalabalar[2].ism &lt;&lt; endl;
+
+    // ============ LIST ============
+    list&lt;Talaba&gt; lTalabalar;
+    lTalabalar.push_back({&quot;Ali&quot;, 3.8});
+    lTalabalar.push_back({&quot;Vali&quot;, 3.5});
+    lTalabalar.push_back({&quot;Sami&quot;, 4.0});
+
+    // O&#x27;rtaga qo&#x27;shish (list da tez!)
+    auto it = lTalabalar.begin();
+    advance(it, 1);  // 2-pozitsiyaga
+    lTalabalar.insert(it, {&quot;Nodira&quot;, 3.9});  // O(1)
+
+    // Saralash (list ning o&#x27;z metodi)
+    lTalabalar.sort([](const Talaba &amp;a, const Talaba &amp;b) {
+        return a.ism &lt; b.ism;  // Ism bo&#x27;yicha alifbo tartibida
+    });
+
+    chiqar(lTalabalar, &quot;LIST — Ism bo&#x27;yicha saralangan&quot;);
+
+    // ============ DEQUE ============
+    deque&lt;Talaba&gt; dTalabalar;
+    dTalabalar.push_back({&quot;Ali&quot;, 3.8});
+    dTalabalar.push_back({&quot;Vali&quot;, 3.5});
+    dTalabalar.push_front({&quot;Sardor&quot;, 3.7});   // Boshiga — tez!
+    dTalabalar.push_back({&quot;Sami&quot;, 4.0});
+    dTalabalar.push_front({&quot;Nodira&quot;, 3.9});   // Boshiga — tez!
+
+    chiqar(dTalabalar, &quot;DEQUE — Qo&#x27;shilish tartibi&quot;);
+
+    // Indeks orqali murojaat
+    cout &lt;&lt; &quot;\nBirinchi: &quot; &lt;&lt; dTalabalar[0].ism &lt;&lt; endl;
+    cout &lt;&lt; &quot;Oxirgi: &quot; &lt;&lt; dTalabalar.back().ism &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="fb097910-6136-44eb-90ba-9ad97ed822b9" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="bd5b71d5-5be7-4152-9c18-fcdb409cdddf" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">=== VECTOR — GPA bo&#x27;yicha saralangan (4 ta) ===
+  Sami — GPA: 4
+  Nodira — GPA: 3.9
+  Ali — GPA: 3.8
+  Vali — GPA: 3.5
+
+Birinchi: Sami
+Uchinchi: Ali
+
+=== LIST — Ism bo&#x27;yicha saralangan (4 ta) ===
+  Ali — GPA: 3.8
+  Nodira — GPA: 3.9
+  Sami — GPA: 4
+  Vali — GPA: 3.5
+
+=== DEQUE — Qo&#x27;shilish tartibi (5 ta) ===
+  Nodira — GPA: 3.9
+  Sardor — GPA: 3.7
+  Ali — GPA: 3.8
+  Vali — GPA: 3.5
+  Sami — GPA: 4
+
+Birinchi: Nodira
+Oxirgi: Sami</code></pre></div><div style="display:contents" dir="auto"><hr id="44750936-8eb9-43c1-b12a-f2c55736ea59"/></div><div style="display:contents" dir="auto"><h1 id="698179bd-6520-40f2-a0a2-63df126d937f" class="">10-bob. Xulosa va tavsiyalar</h1></div><div style="display:contents" dir="auto"><h2 id="a4fac5ce-e056-49db-a114-5da718ef26f7" class="">10.1. Uchta konteyner — umumiy qiyosiy jadval</h2></div><div style="display:contents" dir="ltr"><table id="90174d71-96f4-408a-8cdb-00ff77bdcaa7" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="cfdc87ed-4384-434c-ba74-188467a5a442"><td id="st;y" class=""><strong>Xususiyat</strong></td><td id="`;_H" class=""><code><strong>vector</strong></code></td><td id="DMYi" class=""><code><strong>list</strong></code></td><td id="RgZ}" class=""><code><strong>deque</strong></code></td></tr></div><div style="display:contents" dir="ltr"><tr id="90ff03ab-b78b-4079-87db-c0283fd8280f"><td id="st;y" class=""><strong>Ichki tuzilishi</strong></td><td id="`;_H" class="">Dinamik massiv</td><td id="DMYi" class="">Ikki tomonlama bog&#x27;langan ro&#x27;yxat</td><td id="RgZ}" class="">Blokli massiv</td></tr></div><div style="display:contents" dir="ltr"><tr id="9e0c2d5e-fc5d-4f2b-b89c-91f2d46e353a"><td id="st;y" class=""><strong>Xotira joylashuvi</strong></td><td id="`;_H" class="">Uzluksiz</td><td id="DMYi" class="">Tarqoq</td><td id="RgZ}" class="">Bloklar ichida uzluksiz</td></tr></div><div style="display:contents" dir="ltr"><tr id="9e35c2cc-0e7f-4e6a-b1cb-44639b77ba8c"><td id="st;y" class=""><strong>Tasodifiy murojaat</strong></td><td id="`;_H" class="">✅ O(1)</td><td id="DMYi" class="">❌ O(n)</td><td id="RgZ}" class="">✅ O(1)</td></tr></div><div style="display:contents" dir="ltr"><tr id="3abcbeb8-cf4e-4628-be34-11231cb7162f"><td id="st;y" class=""><strong>Oxirga qo&#x27;shish</strong></td><td id="`;_H" class="">✅ O(1)*</td><td id="DMYi" class="">✅ O(1)</td><td id="RgZ}" class="">✅ O(1)</td></tr></div><div style="display:contents" dir="ltr"><tr id="383c306e-1c34-42cb-8ba6-33cba693805d"><td id="st;y" class=""><strong>Boshiga qo&#x27;shish</strong></td><td id="`;_H" class="">❌ O(n)</td><td id="DMYi" class="">✅ O(1)</td><td id="RgZ}" class="">✅ O(1)</td></tr></div><div style="display:contents" dir="ltr"><tr id="033b7d98-f4cc-4925-ba71-5165e34248d0"><td id="st;y" class=""><strong>O&#x27;rtaga qo&#x27;shish</strong></td><td id="`;_H" class="">❌ O(n)</td><td id="DMYi" class="">✅ O(1)†</td><td id="RgZ}" class="">❌ O(n)</td></tr></div><div style="display:contents" dir="ltr"><tr id="edc2413c-9bd4-4995-bccf-c7ad2d12fe59"><td id="st;y" class=""><strong>Kesh samadorligi</strong></td><td id="`;_H" class="">Eng yaxshi</td><td id="DMYi" class="">Eng yomon</td><td id="RgZ}" class="">Yaxshi</td></tr></div><div style="display:contents" dir="ltr"><tr id="49d2d0bc-a957-4ced-a4a9-93afe3813099"><td id="st;y" class=""><strong>Xotira sarfi</strong></td><td id="`;_H" class="">Kam</td><td id="DMYi" class="">Yuqori (+16 bayt/element)</td><td id="RgZ}" class="">O&#x27;rtacha</td></tr></div><div style="display:contents" dir="ltr"><tr id="08eb7c30-d3f1-4517-a116-05c98bd916f1"><td id="st;y" class=""><strong>Qachon tanlash</strong></td><td id="`;_H" class="">90% hollarda standart tanlov</td><td id="DMYi" class="">O&#x27;rtaga tez-tez qo&#x27;shish/o&#x27;chirish</td><td id="RgZ}" class="">Ikkala uchdan tez qo&#x27;shish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="9adcc514-5e11-49d2-8563-6dac4626e8b9" class="">10.2. Eng ko&#x27;p yo&#x27;l qo&#x27;yiladigan xatolar</h2></div><div style="display:contents" dir="auto"><ol type="1" id="f148aafc-960a-4ccd-815a-0e5b3111e5b1" class="numbered-list" start="1"><li><code><strong>list</strong></code><strong> da </strong><code><strong>operator[]</strong></code><strong> ishlatishga urinish</strong> — <code>list</code> da tasodifiy murojaat yo&#x27;q. <code>at()</code> yoki <code>[]</code> ishlamaydi. Faqat iterator bilan yurish mumkin.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e6064a14-bdd7-4c2e-8271-cc2616565c90" class="numbered-list" start="2"><li><code><strong>vector</strong></code><strong> da boshiga tez-tez element qo&#x27;shish</strong> — bu O(n) operatsiya. Agar boshiga tez-tez qo&#x27;shish kerak bo&#x27;lsa, <code>deque</code> yoki <code>list</code> ishlating.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="07f09175-13ef-4260-a6a1-1c849e74fba3" class="numbered-list" start="3"><li><strong>Iterator invalidation ni e&#x27;tiborsiz qoldirish</strong> — <code>vector</code> da element qo&#x27;shilgandan keyin eski iteratorlarni ishlatish <strong>undefined behavior</strong> ga olib keladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="ca1666a1-ffaf-4d19-acee-ba0b19e02050" class="numbered-list" start="4"><li><code><strong>list</strong></code><strong> ni har doim </strong><code><strong>vector</strong></code><strong> dan tez deb o&#x27;ylash</strong> — nazariy Big-O tahlili <code>list</code> ni afzal ko&#x27;rsatsa ham, amaliyotda kesh samadorligi tufayli <code>vector</code> ko&#x27;p hollarda tezroq ishlaydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="d7fc864f-45f1-4078-ad44-4d593136cc45" class="numbered-list" start="5"><li><code><strong>reserve()</strong></code><strong> ni unutish</strong> — agar oldindan qancha element bo&#x27;lishini bilsangiz, <code>vector</code> da <code>reserve()</code> ishlatish dasturni sezilarli darajada tezlashtiradi.</li></ol></div><div style="display:contents" dir="auto"><h2 id="5a0f6a4c-6fc1-4be0-bd4d-40e7077e18df" class="">10.3. Mustaqil mashqlar</h2></div><div style="display:contents" dir="auto"><p id="d9bc0c15-3afe-4701-81f5-90b73cc5dbbb" class=""><strong>1-mashq (oson):</strong> <code>vector&lt;int&gt;</code> yarating, 10 ta son qo&#x27;shing, saralang va teskari tartibda chiqaring.</p></div><div style="display:contents" dir="auto"><p id="594cc3a2-7e33-4344-8439-a2a931d8f45a" class=""><strong>2-mashq (o&#x27;rta):</strong> <code>list&lt;string&gt;</code> yordamida oddiy &quot;matn muharriri&quot; yarating. Funksiyalar: satr qo&#x27;shish (boshiga, oxiriga, o&#x27;rtaga), satr o&#x27;chirish, barcha satrlarni chiqarish.</p></div><div style="display:contents" dir="auto"><p id="4b4dd758-eff4-454a-8f5b-2fb571cbe893" class=""><strong>3-mashq (murakkab):</strong> <code>deque&lt;int&gt;</code> yordamida <strong>Sliding Window Maximum</strong> masalasini yeching: berilgan massiv va k o&#x27;lchamdagi oyna uchun har bir oyna pozitsiyasidagi maksimal qiymatni toping.</p></div><div style="display:contents" dir="auto"><p id="a6d37508-d4a0-4107-bd7f-36d1719859d1" class=""><strong>4-mashq (qo&#x27;shimcha):</strong> Uchala konteynerga 100 000 ta element qo&#x27;shib, boshiga qo&#x27;shish, oxiriga qo&#x27;shish va iteratsiya tezligini o&#x27;lchang. Natijalarni jadvalda solishtiring.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

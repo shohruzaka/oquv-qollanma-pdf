@@ -1,0 +1,3141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Dasturlash 2 - O'quv Qo'llanma</title>
+    <style>
+        /* Global Styles */
+        @page {
+            size: A4;
+            margin: 25mm 20mm;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Container for screen viewing */
+        .book-container {
+            width: 210mm;
+            margin: 40px auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+            padding: 0;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            height: 297mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: 60px;
+            border: 15px double #0056b3;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        }
+
+        .cover-title {
+            margin-top: 100px;
+            font-size: 60pt;
+            color: #0056b3;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .cover-subtitle {
+            font-size: 24pt;
+            color: #444;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .cover-footer {
+            margin-bottom: 50px;
+            font-size: 14pt;
+            color: #666;
+        }
+
+        /* Content Pages */
+        .content-section {
+            padding: 25mm 20mm;
+            min-height: 297mm;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 28pt;
+            color: #000;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            text-align: center;
+            page-break-before: always;
+        }
+
+        h2 {
+            font-size: 20pt;
+            color: #0056b3;
+            margin-top: 35px;
+            border-left: 8px solid #0056b3;
+            padding-left: 15px;
+            background: #f4f8ff;
+        }
+
+        h3 {
+            font-size: 16pt;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            margin-top: 25px;
+        }
+
+        p {
+            font-size: 12pt;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 10.5pt;
+            line-height: 1.4;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        code {
+            font-family: "Consolas", monospace;
+            background: #f1f2f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: 95%;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        /* Callouts / Blockquotes */
+        blockquote {
+            background-color: #eef7ff;
+            border: 1px solid #b3d7ff;
+            border-left: 6px solid #007bff;
+            padding: 20px 30px;
+            margin: 25px 0;
+            font-style: normal;
+            border-radius: 4px;
+        }
+
+        blockquote p {
+            margin-bottom: 0;
+            color: #004085;
+            font-weight: 500;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 11pt;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0056b3;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Page Breaks */
+        .page-break {
+            page-break-after: always;
+        }
+
+        /* Print Specifics */
+        @media print {
+            body { background: white; }
+            .book-container { 
+                width: 100%; 
+                margin: 0; 
+                box-shadow: none; 
+            }
+            h1 { page-break-before: always; }
+            pre { white-space: pre-wrap; word-break: break-all; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="book-container">
+    <!-- COVER -->
+    <div class="cover-page">
+        <div></div>
+        <div>
+            <div class="cover-title">Dasturlash 2</div>
+            <div class="cover-subtitle">O'quv Qo'llanma</div>
+        </div>
+        <div class="cover-footer">
+            Toshkent — 2026
+        </div>
+    </div>
+
+    <div class="content-section">
+<h1>Kirish: Nega aynan C++?</h1>
+<p>Dasturlash dunyosida yuzlab tillar mavjud bo‘lib, ularning har biri ma’lum bir sohada o‘z afzalliklariga ega. Biroq, C++ tili o‘zining 40 yildan ortiq tarixi davomida yetakchilikni qo‘ldan boy bermay kelmoqda. Ushbu <strong>"Dasturlash 2"</strong> o‘quv qo‘llanmasi sizga ushbu kuchli tilning nafaqat sintaksisini, balki uning ortida yotgan chuqur mantiqiy tamoyillarni o‘rgatadi.</p>
+<h3>C++ tilining zamonaviy texnologiyalardagi o‘rni</h3>
+<p>C++ — bu nafaqat "eski" til, balki zamonaviy dunyoning "dvigateli" hisoblanadi. Bugungi kunda biz foydalanadigan ko‘plab texnologiyalar aynan shu tilda qurilgan:
+*   <strong>Operatsion tizimlar:</strong> Windows, macOS va Linuxning asosiy qismlari.
+*   <strong>Brauzerlar:</strong> Google Chrome, Firefox va Safari.
+*   <strong>O‘yin sanoati:</strong> Unreal Engine kabi dunyodagi eng kuchli o‘yin dvigatellari.
+*   <strong>Moliya tizimlari:</strong> Dunyo fond birjalari va bank tizimlarining yuqori tezlik talab qiluvchi qismlari.
+*   <strong>Sun’iy intellekt:</strong> TensorFlow va PyTorch kabi kutubxonalarning ichki, tezkor qismlari.</p>
+<h3>Kursning maqsadi va vazifalari</h3>
+<p>Ushbu o‘quv qo‘llanma dasturlashning asosiy tushunchalaridan professional darajadagi dasturiy ta’minotni loyihalashga o‘tish ko‘prigidir. Biz ushbu kurs davomida quyidagi vazifalarni bajaramiz:
+1.  <strong>Matnlar bilan ishlash:</strong> Zamonaviy dasturlarda ma’lumotlarning 80% matn ko‘rinishida bo‘ladi. Biz <code>std::string</code> kutubxonasini mukammal o‘rganamiz.
+2.  <strong>Obyektga yo‘naltirilgan dasturlash (OOP):</strong> Dasturni obyektlar va ularning munosabatlari asosida qurishni, kodni qayta ishlatish va himoya qilishni (Inkapsulyatsiya, Merosxo‘rlik, Polimorfizm) o‘rganamiz.
+3.  <strong>Standart Shablonlar Kutubxonasi (STL):</strong> Tayyor konteynerlar (vector, map, set) va algoritmlar yordamida "velosiped ixtiro qilmasdan" samarali kod yozishni o‘zlashtiramiz.
+4.  <strong>Xatoliklar bilan ishlash:</strong> Dasturimiz kutilmagan vaziyatlarda to‘xtab qolmasligi uchun xatolarni professional boshqarishni o‘rganamiz.</p>
+<h3>Qanday o‘rganish kerak?</h3>
+<p>Dasturlashni o‘rganish — bu amaliyotdir. Har bir bobda berilgan kod namunalarini shunchaki o‘qib o‘tib ketmang. Ularni o‘zingizning kod tahrirlagichingizda (Visual Studio, Code::Blocks yoki CLion) yozib ko'ring, natijani tahlil qiling va o'zgartirishlar kiritib eksperiment o'tkazing.</p>
+<p>Keling, dasturlashning ushbu sehrli va mantiqiy dunyosiga birgalikda sayohat qilamiz!</p><h1>1-bob. C++ da matnlar bilan ishlash. String kutubxonasi metodlari.</h1>
+<h2>Satrlarga kirish</h2>
+<p>Dasturlashda matnli ma'lumotlar (ismlar, manzillar, xabarlar) bilan ishlash eng ko'p uchraydigan vazifalardan biridir. C++ tilida buni amalga oshirishning ikkita asosiy yo‘li bor.</p>
+<h3>1.1. C-style string va C++ <code>std::string</code></h3>
+<p>C++ tili C tilining davomchisi bo‘lgani uchun, unda hali ham eski uslubdagi matnlar ishlatiladi. Lekin zamonaviy dasturlashda <code>std::string</code> klassi mutloq yetakchidir.</p>
+<ul>
+<li>
+<p><strong>C-style string:</strong> Bu shunchaki belgilar massivi (<code>char</code> array). Uning oxiri har doim maxfiy <code>\0</code> (null-terminator) belgisi bilan tugaydi.</p>
+<ul>
+<li><em>Kamchiligi:</em> Hajmi chegaralangan, xotira bilan ishlash xavfli, matnlarni qo‘shish yoki solishtirish uchun qo‘shimcha funksiyalar (<code>strcpy</code>, <code>strlen</code>) kerak.</li>
+</ul>
+</li>
+<li>
+<p><strong>C++ <code>std::string</code>:</strong> Bu maxsus klass bo‘lib, u massivni o‘z ichiga oladi, lekin uni boshqarishni to‘liq avtomatlashtiradi.</p>
+<ul>
+<li><em>Afzalligi:</em> Hajmi dinamik ravishda o‘zgaradi, xavfsiz va juda ko‘p tayyor metodlarga ega.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>💡 Sehrli sumka qiyosi:</strong>
+<strong>C-style string</strong> — bu qo‘lda yasalgan oddiy qog‘oz quti. Agar unga sig‘maydigan narsa solmoqchi bo‘lsangiz, quti yirtilib ketadi (Buffer Overflow).<br />
+<strong>std::string</strong> — bu "sehrli" sumka. Ichiga qancha narsa solsangiz, u o‘zi shuncha kengayaveradi.</p>
+</blockquote>
+<h3>1.2. Nega <code>std::string</code> ni tanlashimiz kerak?</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Xususiyat</th>
+<th style="text-align: left;">C-style String (char[])</th>
+<th style="text-align: left;">C++ std::string</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Turi</strong></td>
+<td style="text-align: left;">Belgilar massivi</td>
+<td style="text-align: left;">Klass (Obyekt)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hajmi</strong></td>
+<td style="text-align: left;">Statik (Oldindan belgilangan)</td>
+<td style="text-align: left;">Dinamik (O'zi o'zgaradi)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Birlashtirish</strong></td>
+<td style="text-align: left;"><code>strcat()</code> funksiyasi kerak</td>
+<td style="text-align: left;">Shunchaki <code>+</code> operatori</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Xavfsizlik</strong></td>
+<td style="text-align: left;">Past (Xato qilish oson)</td>
+<td style="text-align: left;">Yuqori (Avtomatlashgan)</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3. Kutubxonani ulash va ishni boshlash</h3>
+<p>C++ da matnlar bilan ishlash uchun <code>#include &lt;string&gt;</code> sarlavha faylini ulashimiz shart.</p>
+<p><strong>Eng oddiy namuna:</strong></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt; // Satrlar bilan ishlash kutubxonasi
+
+using namespace std;
+
+int main() {
+    string salom = &quot;Assalomu alaykum&quot;;
+    string ism = &quot;Aziz&quot;;
+
+    // Matnlarni birlashtirish (Concatenation)
+    string natija = salom + &quot;, &quot; + ism + &quot;!&quot;;
+
+    cout &lt;&lt; natija &lt;&lt; endl; 
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong>
+<code>Assalomu alaykum, Aziz!</code></p>
+<hr />
+<h2>2. Satrlarni yaratish va kiritish-chiqarish</h2>
+<h3>2.1. Satrlarni yaratish (Initsializatsiya)</h3>
+<pre><code class="language-cpp">string s1;              // Bo‘sh satr
+string s2 = &quot;Salom&quot;;    // Qiymat bilan
+string s3(&quot;Dunyo&quot;);     // Konstruktor orqali
+string s4 = s2;         // Nusxa olish
+string s5(5, 'A');      // Takrorlanuvchi belgilar: &quot;AAAAA&quot;
+</code></pre>
+<h3>2.2. Kiritish va chiqarish (Input/Output)</h3>
+<p><strong>A) <code>cin &gt;&gt;</code> operatori:</strong> Satrni faqat birinchi bo‘shliqqa (probel) gacha o‘qiydi.</p>
+<pre><code class="language-cpp">string ism;
+cout &lt;&lt; &quot;Ismingizni kiriting: &quot;;
+cin &gt;&gt; ism; // &quot;Ali Valiyev&quot; kiritilsa, faqat &quot;Ali&quot; o'qiladi.
+</code></pre>
+<p><strong>B) <code>getline()</code> funksiyasi:</strong> Butun bir gapni (probellari bilan) o‘qib olish uchun.</p>
+<pre><code class="language-cpp">string toliqIsm;
+cout &lt;&lt; &quot;To'liq ismingizni kiriting: &quot;;
+getline(cin, toliqIsm); // &quot;Ali Valiyev&quot; - hammasini o'qiydi.
+</code></pre>
+<blockquote>
+<p><strong>⚠️ Muhim maslahat:</strong> Agar siz <code>cin &gt;&gt;</code> dan keyin darrov <code>getline()</code> ishlatmoqchi bo‘lsangiz, oraliqda <code>cin.ignore();</code> funksiyasini chaqirib qo‘yishingiz shart. Aks holda, <code>getline()</code> oldingi kiritishdan qolgan "Enter" belgisini o‘qib oladi.</p>
+</blockquote>
+<hr />
+<h2>3. O‘lcham va Sig‘im (Capacity) metodlari</h2>
+<ul>
+<li><strong><code>size()</code> / <code>length()</code></strong>: Satrdagi belgilar sonini qaytaradi.</li>
+<li><strong><code>empty()</code></strong>: Satr bo'sh bo'lsa <code>true</code> qaytaradi.</li>
+<li><strong><code>clear()</code></strong>: Satr ichidagi barcha belgilarni o'chirib tashlaydi.</li>
+<li><strong><code>capacity()</code></strong>: Satrga xotiradan hozircha ajratilgan umumiy joy.</li>
+</ul>
+<pre><code class="language-cpp">string s = &quot;C++&quot;;
+cout &lt;&lt; &quot;Uzunligi: &quot; &lt;&lt; s.size() &lt;&lt; endl;      // 3
+s.clear();
+if (s.empty()) cout &lt;&lt; &quot;Satr bo'sh!&quot; &lt;&lt; endl;
+</code></pre>
+<hr />
+<h2>4. Elementlarga murojaat (Access)</h2>
+<ul>
+<li><strong><code>s[i]</code></strong>: Indeks orqali murojaat (tezkor, lekin xavfsizligi past).</li>
+<li><strong><code>s.at(i)</code></strong>: Indeks orqali murojaat (xavfsiz, chegaradan chiqsa xato beradi).</li>
+<li><strong><code>front()</code> / <code>back()</code></strong>: Birinchi va oxirgi harfga murojaat.</li>
+</ul>
+<pre><code class="language-cpp">string s = &quot;Dastur&quot;;
+cout &lt;&lt; s[0];      // 'D'
+cout &lt;&lt; s.at(1);   // 'a'
+s.back() = '!';    // &quot;Dastur!&quot;
+</code></pre>
+<hr />
+<h2>5. Satrni tahrirlash (Modifiers)</h2>
+<ul>
+<li><strong><code>push_back('A')</code></strong>: Oxiriga bitta belgi qo'shish.</li>
+<li><strong><code>append("matn")</code></strong>: Matn qo'shish.</li>
+<li><strong><code>insert(index, "matn")</code></strong>: Ko'rsatilgan joyga matn qistirish.</li>
+<li><strong><code>erase(index, len)</code></strong>: Ma'lum bir qismni o'chirish.</li>
+<li><strong><code>replace(index, len, "yangi")</code></strong>: Bir qismni boshqasiga almashtirish.</li>
+</ul>
+<pre><code class="language-cpp">string s = &quot;Salom&quot;;
+s.push_back('!');            // &quot;Salom!&quot;
+s.insert(0, &quot;Assalom, &quot;);     // &quot;Assalom, Salom!&quot;
+s.erase(8, 6);               // &quot;Assalom, !&quot;
+</code></pre>
+<hr />
+<h2>6. Qidiruv va Kesib olish (Operations)</h2>
+<ul>
+<li><strong><code>find("soz")</code></strong>: So'zning birinchi uchragan indeksini qaytaradi. Topilmasa <code>string::npos</code> qaytaradi.</li>
+<li><strong><code>substr(index, len)</code></strong>: Matndan nusxa kesib oladi.</li>
+</ul>
+<pre><code class="language-cpp">string email = &quot;ali.valiyev@university.uz&quot;;
+size_t joy = email.find('@');
+if (joy != string::npos) {
+    string login = email.substr(0, joy); // &quot;ali.valiyev&quot;
+}
+</code></pre>
+<hr />
+<h2>7. Taqqoslash va Konvertatsiya (Conversion)</h2>
+<ul>
+<li><strong><code>compare(s2)</code></strong>: Ikki matnni solishtiradi (0 bo'lsa - teng).</li>
+<li><strong><code>to_string(son)</code></strong>: Sonni matnga aylantiradi.</li>
+<li><strong><code>stoi(matn)</code></strong>: Matnni butun songa (<code>int</code>) aylantiradi.</li>
+</ul>
+<pre><code class="language-cpp">int yosh = 20;
+string s = &quot;Men &quot; + to_string(yosh) + &quot; yoshdaman&quot;;
+
+string narx_m = &quot;150&quot;;
+int narx = stoi(narx_m); // 150
+</code></pre><h1>2-bob. Murakkab tiplar (Struct va Enum). Ma’lumotlarni guruhlash.</h1>
+<h2>1. Nima uchun bizga murakkab tiplar kerak?</h2>
+<p>Dasturlashni endi boshlaganlar odatda oddiy (primitiv) ma'lumot tiplari bilan ishlashadi: <code>int</code> (butun son), <code>double</code> (kasr son), <code>string</code> (matn). Lekin real loyihalarda ma'lumotlar kamdan-kam holda yakka holda yuradi. Ular doim qandaydir mantiqiy butunlikning bir qismi bo'ladi.</p>
+<h3>1.1. Ma'lumotlarni tarqoqlikdan qutqarish (Muammo)</h3>
+<p>Tasavvur qiling, biz universitet talabalari uchun <strong>onlayn dasturlash olimpiadasi platformasini</strong> yaratyapmiz. Har bir ishtirokchi haqida quyidagi ma'lumotlarni saqlashimiz kerak:</p>
+<ol>
+<li>Ism-sharifi (<code>string</code>)</li>
+<li>To'g'ri ishlagan masalalari soni (<code>int</code>)</li>
+<li>Sarflagan umumiy vaqti (<code>double</code>)</li>
+</ol>
+<p>Agar bizda bitta ishtirokchi bo'lsa, muammo yo'q. Lekin ishtirokchilar 100 ta bo'lsa, buni qanday saqlaymiz?</p>
+<p><strong>Noto'g'ri (eski) yondashuv — Parallel massivlar:</strong></p>
+<pre><code class="language-cpp">string ismlar[100];
+int ishlaganMasalalari[100];
+double sarflaganVaqti[100];
+</code></pre>
+<h3>1.2. Ma'lumotlarni guruhlash falsafasi (Yechim)</h3>
+<p>Aynan shu muammoni hal qilish uchun C++ bizga <strong>O'zimizning shaxsiy ma'lumot tipimizni</strong> yaratish imkonini beradi. Biz tarqoq ma'lumotlarni bitta mantiqiy "quti"ga joylaymiz va unga umumiy nom beramiz.</p>
+<p>Bu nafaqat kodni tartibli qiladi, balki inson miyasi ma'lumotlarni qanday qabul qilsa, dastur ham xuddi shunday ishlashini ta'minlaydi.</p>
+<hr />
+<h2>2. <code>struct</code> (Struktura) asoslari</h2>
+<p>C++ tilida ma'lumotlarni guruhlash uchun <code>struct</code> (structure — tuzilma) kalit so'zidan foydalaniladi.</p>
+<h3>2.1. E'lon qilish (Sintaksis)</h3>
+<p>Yangi tip yaratish qoidasi juda oddiy. Odatda strukturani <code>main</code> funksiyasidan tashqarida, yuqoriroqda e'lon qilish tavsiya etiladi (shunda dasturdagi barcha funksiyalar uni taniydi).</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// O'zimizning yangi tipimizni yaratyapmiz
+struct Ishtirokchi {
+    string ism;
+    int masalalarSoni;
+    double vaqt;
+}; // DIQQAT: Struktura oxirida nuqtali vergul (;) qo'yilishi shart!
+</code></pre>
+<p>Bu kod xotiradan hali joy ajratmaydi. U shunchaki kompilyatorga: <em>"Agar men kelajakda <code>Ishtirokchi</code> degan narsa yaratsam, uning ichida mana shu uchta maydon bo'lishi kerak"</em>, deb qolip chizib beradi xolos.</p>
+<h3>2.2. Maydonlarga (Fields) murojaat qilish</h3>
+<p>Endi biz ushbu qolipdan foydalanib, haqiqiy obyektlar yaratamiz. Struktura ichidagi o'zgaruvchilar <strong>maydonlar (fields)</strong> deb ataladi. Ularga yetib borish uchun nuqta (<code>.</code>) operatoridan foydalanamiz.</p>
+<pre><code class="language-cpp">int main() {
+    // 1. Ishtirokchi tipidagi o'zgaruvchi yaratamiz
+    Ishtirokchi talaba1; 
+
+    // 2. Ichidagi maydonlarga ma'lumot yozamiz
+    talaba1.ism = &quot;Azizbek&quot;;
+    talaba1.masalalarSoni = 5;
+    talaba1.vaqt = 120.5;
+
+    // 3. Ma'lumotni o'qiymiz
+    cout &lt;&lt; &quot;Olimpiada qatnashchisi: &quot; &lt;&lt; talaba1.ism &lt;&lt; endl;
+    cout &lt;&lt; &quot;Natija: &quot; &lt;&lt; talaba1.masalalarSoni &lt;&lt; &quot; ta masala.&quot; &lt;&lt; endl;
+
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Olimpiada qatnashchisi: Azizbek
+Natija: 5 ta masala.
+</code></pre>
+<h3>2.3. Initsializatsiya usullari (Tezkor to'ldirish)</h3>
+<p>Yuqoridagi kabi har bir maydonni alohida yozib chiqish zerikarli. C++ da qiymatlarni bittada berishning zamonaviy usullari mavjud:</p>
+<p><strong>A) Jingalak qavslar orqali (Uniform Initialization):</strong><br />
+Siz qiymatlarni qanday ketma-ketlikda e'lon qilgan bo'lsangiz, shunday tartibda yozishingiz mumkin.</p>
+<pre><code class="language-cpp">Ishtirokchi talaba2 = {&quot;Sardor&quot;, 4, 145.2};
+</code></pre>
+<p><strong>B) Standart qiymatlar (Default values - C++11):</strong>
+Siz qolipning o'zidayoq ba'zi maydonlarga dastlabki qiymatni berib ketishingiz mumkin.</p>
+<pre><code class="language-cpp">struct Ishtirokchi {
+    string ism = &quot;Noma'lum&quot;;
+    int masalalarSoni = 0; // Yangi ishtirokchi ro'yxatdan o'tsa, bali 0 dan boshlanadi
+    double vaqt = 0.0;
+};
+
+// Endi faqat ismini bersak, qolganlari avtomatik 0 bo'ladi
+Ishtirokchi talaba3 = {&quot;Nodira&quot;};
+</code></pre>
+<hr />
+<h2>3. <code>struct</code> bilan murakkab amallar</h2>
+<p>Biz bitta ishtirokchi uchun ma'lumotlar "qutisi"ni yaratishni o'rgandik. Lekin real dasturlarda obyeklar har doim ko'p bo'ladi va ular bir-biri bilan uzviy bog'lanadi. Ushbu bobda strukturalarni qanday qilib keng miqyosda ishlatishni ko'rib chiqamiz.</p>
+<h3>3.1. Strukturalar massivini (Array of structs) yaratish</h3>
+<p>Tasavvur qiling, olimpiadaga 100 nafar talaba keldi. Har biri uchun alohida <code>talaba1</code>, <code>talaba2</code> deb o'zgaruvchi yaratib chiqmaymiz. Buning o'rniga, butun boshli <strong>strukturalar massivini</strong> yaratamiz.</p>
+<p>Bu xuddi ichida 100 ta bo'linmasi bor katta javonga o'xshaydi va har bir bo'linmada bittadan <code>Ishtirokchi</code> ning to'liq ma'lumoti turadi.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Ishtirokchi {
+    string ism;
+    int masalalarSoni = 0;
+};
+
+int main() {
+    // 100 ta ishtirokchi sig'adigan massiv yaratamiz
+    Ishtirokchi ro'yxat[100];
+
+    // 0-indeksdagi (birinchi) ishtirokchi ma'lumotlarini to'ldiramiz
+    ro'yxat[0].ism = &quot;Azizbek&quot;;
+    ro'yxat[0].masalalarSoni = 5;
+
+    // 1-indeksdagi (ikkinchi) ishtirokchi
+    ro'yxat[1].ism = &quot;Nodira&quot;;
+    ro'yxat[1].masalalarSoni = 8;
+
+    // Ularni ekranga chiqarish
+    for(int i = 0; i &lt; 2; i++) {
+        cout &lt;&lt; ro'yxat[i].ism &lt;&lt; &quot; &quot; &lt;&lt; ro'yxat[i].masalalarSoni &lt;&lt; &quot; ta masala yechdi.&quot; &lt;&lt; endl;
+    }
+
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Azizbek 5 ta masala yechdi.
+Nodira 8 ta masala yechdi.
+</code></pre>
+<p>Ko'rib turganingizdek, endi chalkashlik yo'q. <code>ro'yxat[0]</code> deganda aniq bitta odamning barcha ma'lumotlariga murojaat qilyapmiz. Agar massivni saralash (sort) kerak bo'lsa ham, faqatgina indekslarning o'rni almashadi, ichidagi ma'lumotlar qanday bo'lsa shundayligicha, birgalikda ko'chadi.</p>
+<h3>3.2. Ichma-ich strukturalar (Nested structs)</h3>
+<p>Ba'zan bir obyektning ichidagi maydonlar ham murakkablashib ketadi. Masalan, ishtirokchining manzili: viloyat, tuman, ko'cha nomlaridan iborat bo'lishi mumkin. Ularni bitta <code>string</code> ga yozish o'rniga, mantiqan alohida strukturaga ajratgan ma'qul.</p>
+<p>Bu <strong>quti ichidagi quti</strong> degani.</p>
+<pre><code class="language-cpp">// 1. Avval kichik (ichki) strukturani yaratamiz
+struct Manzil {
+    string viloyat;
+    string shahar;
+};
+
+// 2. Keyin uni katta (tashqi) struktura ichida ishlatamiz
+struct Ishtirokchi {
+    string ism;
+    Manzil yashashJoyi; // Struktura ichida struktura!
+    int masalalarSoni;
+};
+
+int main() {
+    Ishtirokchi talaba1;
+    talaba1.ism = &quot;Sardor&quot;;
+
+    // Ichki strukturaga yetib borish uchun nuqtani ikki marta ishlatamiz
+    talaba1.yashashJoyi.viloyat = &quot;Farg'ona&quot;;
+    talaba1.yashashJoyi.shahar = &quot;Marg'ilon&quot;;
+    talaba1.masalalarSoni = 4;
+
+    cout &lt;&lt; talaba1.ism &lt;&lt; &quot; &quot; &lt;&lt; talaba1.yashashJoyi.viloyat &lt;&lt; &quot;dan keldi.&quot; &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<blockquote>
+<p><strong>💡 Muhim qoida:</strong> Ichma-ich struktura yaratayotganda, ichkarida ishlatiladigan struktura (bu yerda <code>Manzil</code>) asosiy strukturadan (<code>Ishtirokchi</code>) <strong>oldin</strong> e'lon qilingan bo'lishi shart. Kompilyator yuqoridan pastga o'qiydi.</p>
+</blockquote>
+<h3>3.3. Funksiyalar va strukturalar (Nusxa &amp; Havola)</h3>
+<p>Strukturalarni xuddi oddiy tiplar kabi funksiyalarga argument sifatida berish yoki funksiyadan qaytarish mumkin. Lekin bu yerda judayam nozik va professional dasturchilar e'tibor beradigan bitta jihat bor: <strong>Xotira sarfi</strong>.</p>
+<p>Tasavvur qiling, <code>Ishtirokchi</code> strukturasi ichida juda ko'p ma'lumot bor. Uni funksiyaga oddiygina bersak nima bo'ladi?</p>
+<p><strong>Yomon amaliyot (Nusxa olish - Pass by Value):</strong></p>
+<pre><code class="language-cpp">void malumotChiqar(Ishtirokchi t) { // Funksiya butun boshli strukturaning nusxasini oladi!
+    cout &lt;&lt; t.ism &lt;&lt; &quot;ning natijasi: &quot; &lt;&lt; t.masalalarSoni &lt;&lt; endl;
+}
+</code></pre>
+<p>Bu yerda har safar funksiya chaqirilganda kompyuter <code>Ishtirokchi</code> ning to'liq dublikatini yaratadi. Bu xotira va vaqtni bekorga sarflashdir.</p>
+<p><strong>Yaxshi amaliyot (Havola orqali berish - Pass by Reference):</strong></p>
+<pre><code class="language-cpp">// '&amp;' belgisi nusxa emas, originalga yo'l ko'rsatishini bildiradi.
+// 'const' esa funksiya ichida xato qilib ma'lumotni o'zgartirib qo'ymaslik uchun himoya!
+void malumotChiqar(const Ishtirokchi&amp; t) { 
+    cout &lt;&lt; t.ism &lt;&lt; &quot;ning natijasi: &quot; &lt;&lt; t.masalalarSoni &lt;&lt; endl;
+}
+
+// Agar ma'lumotni O'ZGARTIRISH kerak bo'lsa, 'const' qo'yilmaydi:
+void bonusQosh(Ishtirokchi&amp; t, int bonus) {
+    t.masalalarSoni += bonus; // Original ma'lumot o'zgaradi!
+}
+</code></pre>
+<blockquote>
+<p><strong>🏆 Oltin qoida:</strong> Strukturalarni funksiyaga uzatayotganda doimo havola (<code>&amp;</code>) orqali uzating. Agar funksiya ichida o'zgartirish kerak bo'lmasa, uni <code>const</code> bilan himoyalang.</p>
+</blockquote>
+<hr />
+<h2>4. <code>enum</code> (Sanaq tiplar) va kod xavfsizligi</h2>
+<p>Dasturlashda ko‘pincha shunday holatlar bo‘ladiki, bizdagi o‘zgaruvchi faqat ma'lum bir chegaralangan qiymatlarni qabul qilishi kerak. Ishtirokchilarning musobaqadagi joriy holatini (statusini) saqlashimiz kerak bo'lsin.</p>
+<p>Ularning holatlari:
+1. Ro'yxatdan o'tgan (lekin hali musobaqa boshlanmagan)
+2. Qatnashmoqda (ayni paytda masala yechyapti)
+3. Tugatdi (vaqti tugadi yoki o'zi topshirdi)
+4. Chetlatildi (qoida buzganligi uchun)</p>
+<h3>4.1. "Sehrli raqamlar" (Magic Numbers) muammosi</h3>
+<p>Buni kodda qanday ifodalaymiz? Tajribasiz dasturchilar odatda oddiy butun sonlardan (<code>int</code>) foydalanishadi:</p>
+<pre><code class="language-cpp">int holat = 1; // 1 - qatnashmoqda, degan ma'noni bildiradi
+</code></pre>
+<p>Bu yondashuvning juda katta xavfi bor:
+*   <strong>Tushunarsizlik:</strong> Oradan bir oy o'tib kodni o'qiyotganingizda yoki boshqa dasturchi ko'rganda <code>holat = 3</code> nima ekanligini qayerdan biladi? Buni dasturlashda <strong>"Sehrli raqamlar"</strong> deb ataladi.
+*   <strong>Xavfsizlik yo'qligi:</strong> Hech kim sizni <code>holat = 99;</code> deb yozishdan to'xtata olmaydi. Vaholanki, bizda 99 degan holat umuman yo'q!</p>
+<h3>4.2. Standart <code>enum</code> (Enumeration) sintaksisi</h3>
+<p>Bu muammoni hal qilish uchun C++ bizga inson tiliga yaqin bo'lgan <code>enum</code> (sanaq) tipini taklif qiladi. U raqamlarga ma'noli nomlar berish orqali kodni o'qishni juda osonlashtiradi.</p>
+<pre><code class="language-cpp">// Sanaq tipini yaratamiz
+enum Holat {
+    ROYXATDAN_OTGAN, // Avtomatik 0 qiymat oladi
+    QATNASHMOQDA,    // 1
+    TUGATDI,         // 2
+    CHETLATILDI      // 3
+};
+
+int main() {
+    Holat talabaHolati = QATNASHMOQDA;
+
+    if (talabaHolati == CHETLATILDI) {
+        cout &lt;&lt; &quot;Talaba musobaqadan chetlatilgan!&quot; &lt;&lt; endl;
+    }
+    return 0;
+}
+</code></pre>
+<p>Ko'rib turganingizdek, endi kod xuddi ochiq kitobdek o'qilyapti. Talabalarga tushuntirayotganda, buni xuddi svetoforga o'xshatish mumkin: svetoforda faqat Qizil, Sariq va Yashil bor, unga "Ko'k" rangni berib bo'lmaydi. <code>enum</code> ham xuddi shunday qat'iy chegaradir.</p>
+<h3>4.3. Zamonaviy yondashuv — <code>enum class</code> (C++11)</h3>
+<p>Standart <code>enum</code> yaxshi, lekin uning eski C tilidan qolib ketgan bitta nozik kamchiligi bor — nomlarning aralashib ketishi (Scope Leak) va oddiy sonlarga o'z-o'zidan aylanib qolishi.</p>
+<p>Masalan, agar sizda ikkita alohida <code>enum</code> bo'lsa va ularning ichida bir xil so'z ishtirok etsa, kompilyator xato beradi:</p>
+<pre><code class="language-cpp">enum Ulanish { KUTILMOQDA, ULANDI, UZILDI };
+enum Musobaqa { KUTILMOQDA, BOSHLANDI, TUGADI }; // XATO! &quot;KUTILMOQDA&quot; so'zi avval ishlatilgan!
+</code></pre>
+<p>Zamonaviy C++ (C++11 standartidan boshlab) bu muammoni <code>enum class</code> (Qat'iy tipli sanaq) orqali ajoyib tarzda hal qilgan.</p>
+<p><strong>Qanday yoziladi?</strong><br />
+Shunchaki <code>enum</code> so'zi yoniga <code>class</code> so'zini qo'shib qo'yamiz. Endi ularga murojaat qilish uchun har doim "Oila familiyasi"ni, ya'ni tip nomini ko'rsatish shart bo'ladi (<code>::</code> operatori yordamida).</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// Zamonaviy, xavfsiz yondashuv
+enum class Ulanish { KUTILMOQDA, ULANDI, UZILDI };
+enum class Musobaqa { KUTILMOQDA, BOSHLANDI, TUGADI }; // Endi xato bermaydi!
+
+int main() {
+    // Familiyasi bilan chaqiramiz
+    Musobaqa joriyHolat = Musobaqa::BOSHLANDI;
+
+    if (joriyHolat == Musobaqa::TUGADI) {
+        cout &lt;&lt; &quot;Musobaqa o'z nihoyasiga yetdi.&quot; &lt;&lt; endl;
+    }
+
+    // int x = Musobaqa::BOSHLANDI; // XATO! enum class o'z-o'zidan oddiy songa aylanmaydi. Bu xavfsizlikdir!
+
+    return 0;
+}
+</code></pre>
+<h3>4.4. Nega <code>enum class</code> dan foydalanishimiz shart?</h3>
+<p>Katta arxitekturali tizimlarni loyihalashtirayotganda kod xavfsizligi birinchi o'rinda turadi. <code>enum class</code> sizni ikkita narsadan asraydi:
+1. Ismlar to'qnashuvidan (har bir <code>enum</code> o'zining yopiq hududiga ega).
+2. Tasodifiy matematik hisob-kitoblardan (tasavvur qiling, <code>QATNASHMOQDA + TUGATDI</code> deb yozish mantiqsizlik, standart <code>enum</code> bunga ruxsat beradi, lekin <code>enum class</code> qat'iyan man qiladi).</p>
+<hr />
+<h2>5. <code>union</code> (Birlashma) — Xotirani ekstremal tejash</h2>
+<p><code>struct</code> da biz turli xil ma'lumotlarni bitta qutiga soldik va ularning har biri quti ichida <strong>o'zining alohida joyiga</strong> ega edi. Lekin ba'zan shunday vaziyatlar bo'ladiki, biz bitta obyektdagi bir nechta o'zgaruvchilardan <strong>faqat bittasini</strong> bir vaqtning o'zida ishlatamiz.</p>
+<h3>5.1. <code>union</code> nima? (Mantiqiy o'xshatish)</h3>
+<p>Tasavvur qiling, biz xotirasi juda cheklangan qurilmalar (masalan, Raspberry Pi yoki kichik IoT datchiklari) uchun tarmoq himoyasi dasturini yozyapmiz. Tarmoqdan kelayotgan ma'lumot (paket) uch xil ko'rinishda bo'lishi mumkin: yoki butun son (<code>int</code>), yoki kasr son (<code>float</code>), yoki 4 baytli oddiy matn (<code>char[4]</code>). Lekin hech qachon uchtasi birdaniga kelmaydi.</p>
+<p>Agar biz buni <code>struct</code> bilan qilsak:</p>
+<pre><code class="language-cpp">struct TarmoqPaketi {
+    int butunSon;    // 4 bayt
+    float kasrSon;   // 4 bayt
+    char matn[4];    // 4 bayt
+}; // Umumiy xotira: 12 bayt
+</code></pre>
+<p>Biz har bir paket uchun 12 bayt ajratamiz, garchi uning faqat 4 bayti ishlatilsa ham. Qolgan 8 bayt doim bo'sh turadi. Bu xotirani isrof qilishdir!</p>
+<p>Aynan shu muammoni <code>union</code> hal qiladi. <code>union</code> — bu barcha a'zolari <strong>bitta xotira manzilini</strong> ulashadigan maxsus ma'lumot tipidir.</p>
+<h3>5.2. <code>union</code> sintaksisi va ishlashi</h3>
+<p>Keling, yuqoridagi misolni <code>union</code> ga o'zgartiramiz:</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+union SensorMalumoti {
+    int butunSon;
+    float kasrSon;
+    char matn[4];
+};
+
+int main() {
+    SensorMalumoti datchik;
+
+    // union hajmi uning eng katta a'zosiga teng bo'ladi (bu yerda 4 bayt)
+    cout &lt;&lt; &quot;Xotira hajmi: &quot; &lt;&lt; sizeof(datchik) &lt;&lt; &quot; bayt.&quot; &lt;&lt; endl;
+
+    // 1. Butun son yozamiz
+    datchik.butunSon = 404;
+    cout &lt;&lt; &quot;Son: &quot; &lt;&lt; datchik.butunSon &lt;&lt; endl;
+
+    // 2. Endi kasr son yozamiz (DIQQAT: Oldingi butun son ustidan yoziladi!)
+    datchik.kasrSon = 3.14f;
+    cout &lt;&lt; &quot;Kasr son: &quot; &lt;&lt; datchik.kasrSon &lt;&lt; endl;
+
+    return 0;
+}
+</code></pre>
+<blockquote>
+<p><strong>⚠️ Asosiy qoida:</strong> <code>union</code> ichida o'nlab o'zgaruvchilar bo'lishi mumkin, lekin ulardan <strong>faqat bittasi</strong> faol bo'la oladi. Siz bitta o'zgaruvchiga qiymat yozishingiz bilan, qolganlarining qiymati buziladi (ustidan yozib yuboriladi).</p>
+</blockquote>
+<hr />
+<h2>6. C++ "kapoti ostida" — Xotira taqsimoti (Alignment va Padding)</h2>
+<p>Tasavvur qiling, bizda shunday struktura bor:</p>
+<pre><code class="language-cpp">struct TestNatijasi {
+    char baho;      // 1 bayt (A, B, C...)
+    double ball;    // 8 bayt (masalan, 95.5)
+    int urinishlar; // 4 bayt 
+};
+</code></pre>
+<p>Matematik jihatdan hisoblasak, bu struktura xotiradan qancha joy olishi kerak?
+<strong>1 + 8 + 4 = 13 bayt.</strong> Lekin C++ da <code>sizeof(TestNatijasi)</code> deb yozib ko'rsangiz, natija <strong>24 bayt</strong> chiqishini ko'rasiz! Nega axir? Qolgan 11 bayt qayerdan keldi?</p>
+<h3>6.1. Protsessorning "dangasaligi" (Alignment)</h3>
+<p>Gap shundaki, kompyuter protsessori xotiradan ma'lumotni baytma-bayt (1 baytdan) o'qimaydi. Bu juda sekin bo'lardi. U xotirani bloklarga bo'lib (masalan, 4 yoki 8 baytlik bo'laklarda) o'qiydi.</p>
+<p>Agar 8 baytlik <code>double</code> tipidagi o'zgaruvchi xotiraning yarmidan boshlanib, ikkinchi blokiga o'tib ketsa, protsessor uni o'qish uchun xotiraga ikki marta murojaat qilishiga to'g'ri keladi. Bunga yo'l qo'ymaslik uchun, C++ kompilyatori o'zgaruvchilarni <strong>xotira chegaralariga tekislaydi (Alignment)</strong>.</p>
+<h3>6.2. Bo'shliqlarni to'ldirish (Padding)</h3>
+<p>Tekislash uchun kompilyator o'zgaruvchilar orasiga bo'sh, hech qanday ma'noga ega bo'lmagan "axlat" baytlarni qo'shib chiqadi. Buni <strong>Padding (To'ldirish)</strong> deyiladi.</p>
+<p>Yuqoridagi misolda kompyuter nima qildi:
+1. <code>char baho</code> (1 bayt) yozildi.
+2. Keyin 8 baytlik <code>double</code> keldi. Lekin u 8 ga karrali manzildan boshlanishi kerak! Shuning uchun kompilyator <code>char</code> dan keyin <strong>7 bayt bo'sh joy (padding)</strong> tashladi.
+3. Keyin <code>double</code> ni yozdi (8 bayt).
+4. Oxirida <code>int urinishlar</code> (4 bayt) yozildi. Butun struktura hajmi eng katta elementga (8 ga) karrali bo'lishi uchun oxiriga yana <strong>4 bayt bo'sh joy</strong> qo'shildi.<br />
+<strong>Jami:</strong> 1 + 7 (bo'sh) + 8 + 4 + 4 (bo'sh) = <strong>24 bayt</strong>.</p>
+<h3>6.3. Qanday qilib xotirani tejash mumkin?</h3>
+<p>Juda oddiy <strong>"Oltin qoida"</strong> mavjud: <strong>Struktura ichidagi o'zgaruvchilarni hajmi bo'yicha kattasidan kichigiga qarab (yoki bir xil hajmdagilarni yonma-yon) joylashtiring!</strong></p>
+<p>Keling, strukturani qayta yozamiz:</p>
+<pre><code class="language-cpp">struct OptimizatsiyaQilinganNatija {
+    double ball;    // 8 bayt
+    int urinishlar; // 4 bayt
+    char baho;      // 1 bayt
+};
+</code></pre>
+<p>Kompilyator buni qanday saqlaydi:
+1. <code>double</code> (8 bayt) yozildi.
+2. <code>int</code> (4 bayt) yozildi.
+3. <code>char</code> (1 bayt) yozildi.
+4. Oxirida struktura hajmini 8 ga karrali qilish uchun faqatgina <strong>3 bayt bo'sh joy</strong> qo'shildi.<br />
+<strong>Jami:</strong> 8 + 4 + 1 + 3 (bo'sh) = <strong>16 bayt</strong>.</p>
+<blockquote>
+<p><strong>🏆 Natija:</strong> Bitta tuzilmadan 8 bayt tejadik. Agar platformamizda millionta shunday yozuv bo'lsa, bu shunchaki qatorlarning o'rnini almashtirish orqali <strong>8 Megabayt</strong> tezkor xotirani tejash deganidir!</p>
+</blockquote><h1>3-bob. Obyektga yo‘naltirilgan dasturlash tushunchasi. Konstruktor va destruktor.</h1>
+<h2>1. Obyektga Yo'naltirilgan Dasturlash (OOP) falsafasi</h2>
+<h3>1.1. OOP nima va u nima uchun kerak?</h3>
+<p>Dasturlashni o'rganishni boshlaganingizda, odatda kodni yuqoridan pastga qarab qadamma-qadam bajariladigan buyruqlar ketma-ketligi sifatida yozasiz. Bunga <strong>Protsedurali dasturlash</strong> deyiladi. </p>
+<p>Aynan loyihalar kattalashgani sari ma'lumotlar va funksiyalarni alohida boshqarish qiyinlashib ketadi. Shu muammoni hal qilish uchun <strong>Obyektga Yo'naltirilgan Dasturlash (OOP)</strong> yuzaga kelgan. OOP — bu shunchaki yangi kod yozish usuli emas, balki muammoga butunlay yangicha qarash falsafasidir.</p>
+<p><strong>Protsedurali dasturlashdan asosiy farqi:</strong>
+*   <strong>Protsedurali dasturlashda:</strong> "Dastur nima ish qilishi kerak?" degan savol birinchi o'rinda turadi.
+*   <strong>OOP da:</strong> "Dastur qanday obyektlar ustida ishlaydi va ular bir-biri bilan qanday aloqa qiladi?" degan savol muhimroq.</p>
+<h3>1.2. Sinf (Class) va Obyekt (Object) tushunchalari</h3>
+<p><strong>Sinf (Class) — bu Qolip (Chizma)</strong><br />
+Sinf bu — xuddi biror mahsulotning chizmasi yoki qolipi. U xotiradan joy egallamaydi.</p>
+<p><strong>Obyekt (Object) — bu nusxa (haqiqiy mahsulot)</strong><br />
+Obyekt — bu sinf asosida yaratilgan haqiqiy nusxa. U kompyuter xotirasidan aniq joy egallaydi.</p>
+<pre><code class="language-cpp">class Person {
+    // sinf komponentlari
+};
+
+int main() {
+    Person person; // Obyekt yaratish
+}
+</code></pre>
+<h3>1.3. Sinf a'zolari: atributlar va metodlar</h3>
+<p>Keling, talabalar ro'yxatini yurituvchi dastur misolida ko'rib chiqamiz.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+// 1. Sinf (Qolip) yaratish
+class Talaba {
+public: // Ruxsat berish modifikatori
+
+    // Atributlar (Obyektning xususiyatlari)
+    string ism;
+    int yosh;
+    double ball;
+
+    // Metodlar (Obyektning xatti-harakatlari)
+    void salomlashish() {
+        cout &lt;&lt; &quot;Salom, mening ismim &quot; &lt;&lt; ism &lt;&lt; &quot; va men &quot; &lt;&lt; yosh &lt;&lt; &quot; yoshdaman.&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    // 2. Obyekt yaratish
+    Talaba talaba1; 
+    talaba1.ism = &quot;Aziz&quot;;
+    talaba1.yosh = 20;
+    talaba1.ball = 85.5;
+
+    Talaba talaba2;
+    talaba2.ism = &quot;Malika&quot;;
+    talaba2.yosh = 19;
+
+    talaba1.salomlashish();
+    talaba2.salomlashish();
+
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Salom, mening ismim Aziz va men 20 yoshdaman.
+Salom, mening ismim Malika va men 19 yoshdaman.
+</code></pre>
+<hr />
+<h2>2. Obyektning hayot sikli: Konstruktor va Destruktor</h2>
+<h3>2.1. Konstruktor nima?</h3>
+<p><strong>Konstruktor</strong> — bu obyekt yaratilayotgan vaqtda avtomatik ravishda ishga tushadigan maxsus funksiyadir.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Xususiyat</th>
+<th style="text-align: left;">Konstruktor</th>
+<th style="text-align: left;">Oddiy funksiya (Metod)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Nomi</strong></td>
+<td style="text-align: left;">Klass nomi bilan bir xil</td>
+<td style="text-align: left;">Ixtiyoriy nom</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Qaytaruvchi turi</strong></td>
+<td style="text-align: left;">Yo'q (hatto void ham emas)</td>
+<td style="text-align: left;">Albatta bo'lishi shart</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Chaqirilishi</strong></td>
+<td style="text-align: left;">Avtomatik (yaratilganda)</td>
+<td style="text-align: left;">Qo'lda (<code>obj.func()</code>)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-cpp">class Robot {
+public:
+    string name;
+
+    Robot() {
+        name = &quot;Noma'lum Robot&quot;;
+        cout &lt;&lt; &quot;Konstruktor ishladi! Robot yaratildi.&quot; &lt;&lt; endl;
+    }
+};
+</code></pre>
+<h3>2.2. Default (standart) konstruktor</h3>
+<p>Agar siz klass ichida umuman konstruktor yozmasangiz, kompilyator siz uchun bo'sh konstruktor yaratib beradi. Ammo bitta bo'lsa ham parametrli konstruktor yozsangiz, kompilyator yordam berishni to'xtatadi.</p>
+<blockquote>
+<p><strong>💡 Maslahat:</strong> Agar parametrli konstruktor yozsangiz-u, lekin obyektni bo'sh yaratmoqchi bo'lsangiz (<code>Telefon t2;</code>), xatolik yuz beradi. Buning oldini olish uchun bo'sh konstruktorni ham o'zingiz yozishingiz kerak.</p>
+</blockquote>
+<h3>2.3. Initializer list (initsializatsiya ro'yxati)</h3>
+<p>C++ da har doim Initializer list usuli tavsiya etiladi, chunki u tezroq va <code>const</code> o'zgaruvchilar uchun yagona yo'ldir.</p>
+<pre><code class="language-cpp">// Tavsiya etilgan usul:
+Student(string n, int a) : name(n), age(a) {
+    // Tanasi bo'sh qolishi mumkin
+}
+</code></pre>
+<h3>2.4. <code>this</code> ko'rsatkichi</h3>
+<p><code>this</code> — obyektning o'z-o'ziga murojaat qilish usuli.</p>
+<pre><code class="language-cpp">Talaba(string ism, int yosh) {
+    this-&gt;ism = ism;   // this-&gt;ism bu obyektning atributi
+    this-&gt;yosh = yosh;
+}
+</code></pre>
+<h3>2.5. Destruktor (obyektning o'lishi)</h3>
+<p><strong>Destruktor</strong> — obyekt xotiradan o'chib ketayotganda ishlaydigan eng oxirgi funksiyadir. Uning nomi <code>~</code> belgisi bilan boshlanadi.</p>
+<pre><code class="language-cpp">~Mashina() {
+    cout &lt;&lt; &quot;[-] &quot; &lt;&lt; rusumi &lt;&lt; &quot; obyekti o'chirildi.&quot; &lt;&lt; endl;
+}
+</code></pre><h1>4-bob. Inkapsulyatsiya (Encapsulation) prinsipi. getter va setter funksiyalari.</h1>
+<h2>1. Inkapsulyatsiya (Encapsulation)</h2>
+<h3>1.1. Encapsulation tamoyili nima va nima uchun <code>private</code> tavsiya etiladi?</h3>
+<p>Dasturlashda <strong>Encapsulation</strong> — bu ma'lumotlarni va u ma'lumotlar bilan ishlovchi funksiyalarni bitta "qobiqqa" (klassga) o'rash hamda ularni tashqi aralashuvdan himoya qilishdir.</p>
+<h3>Nima uchun <code>private</code> qilish kerak? (Hayotiy misol)</h3>
+<p>Tasavvur qiling, sizda <strong>"Hamyon"</strong> degan klass bor. Unda <code>int pul_miqdori</code> degan o'zgaruvchi bor.</p>
+<ul>
+<li>Agar u <code>public</code> bo'lsa, istalgan odam (dasturning istalgan qismi) hamyoningizni ochib, ichidagi pulni o'zgartirishi mumkin.</li>
+<li>Agar u <code>private</code> bo'lsa, unga hech kim to'g'ridan-to'g'ri tega olmaydi. Pul qo'shish yoki olish uchun faqat siz ruxsat bergan "tugmalar" (metodlar) orqali ishlashga majbur bo'ladi.</li>
+</ul>
+<h3><code>private</code> saqlashning 3 ta asosiy sababi:</h3>
+<ol>
+<li><strong>Nazorat (Control):</strong> Foydalanuvchi ma'lumotni noto'g'ri o'zgartirib qo'ymasligi uchun.</li>
+<li><strong>Xavfsizlik (Security):</strong> Klassning ichki ishlash mexanizmini yashirasiz.</li>
+<li><strong>O'zgartirish osonligi (Flexibility):</strong> Klass ichidagi o'zgaruvchi nomini o'zgartirsangiz ham, tashqi dunyo bunga bog'liq bo'lmaydi.</li>
+</ol>
+<pre><code class="language-cpp">class BankHisobi {
+private:
+    double balans; // Tashqaridan ko'rinmaydi
+
+public:
+    double getBalans() {
+        return balans;
+    }
+};
+</code></pre>
+<hr />
+<h2>2. Getter va Setter funksiyalari</h2>
+<p><strong>Getter</strong> — bu <code>private</code> o'zgaruvchining qiymatini <strong>faqat o'qish</strong> uchun xizmat qiladigan funksiya.
+<strong>Setter</strong> — bu <code>private</code> o'zgaruvchining qiymatini <strong>o'zgartirish</strong> uchun xizmat qiladigan funksiya.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Shaxs {
+private:
+    string ism; // Maxfiy o'zgaruvchi
+
+public:
+    // SETTER
+    void setIsm(string n) {
+        ism = n;
+    }
+
+    // GETTER
+    string getIsm() {
+        return ism;
+    }
+};
+
+int main() {
+    Shaxs odam;
+    odam.setIsm(&quot;Ali&quot;); 
+    cout &lt;&lt; &quot;Ismi: &quot; &lt;&lt; odam.getIsm(); 
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Ismi: Ali
+</code></pre>
+<blockquote>
+<p><strong>💡 Maslahat:</strong> Setter funksiyasi ichida biz <strong>nazorat</strong> o'rnata olamiz. Masalan, ism bo'sh bo'lmasligini tekshirishimiz mumkin.</p>
+</blockquote>
+<h3>2.1. Ma'lumotlarni tekshirish (Validation)</h3>
+<p>Tasavvur qiling, bizda <code>User</code> klassi bor va uning yoshi hech qachon manfiy bo'lishi mumkin emas:</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class User {
+private:
+    int yosh;
+
+public:
+    void setYosh(int y) {
+        if (y &gt;= 0 &amp;&amp; y &lt;= 150) { 
+            yosh = y;
+            cout &lt;&lt; &quot;Yosh muvaffaqiyatli saqlandi.&quot; &lt;&lt; endl;
+        } else {
+            cout &lt;&lt; &quot;XATO: Noto'g'ri yosh kiritildi!&quot; &lt;&lt; endl;
+        }
+    }
+
+    int getYosh() {
+        return yosh;
+    }
+};
+
+int main() {
+    User prof;
+    prof.setYosh(-5);  
+    prof.setYosh(35);  
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>XATO: Noto'g'ri yosh kiritildi!
+Yosh muvaffaqiyatli saqlandi.
+</code></pre>
+<hr />
+<h2>3. <code>this</code> ko'rsatkichi (pointer)</h2>
+<h3>3.1. <code>this</code> nima?</h3>
+<p><code>this</code> — bu <strong>hozirgi vaqtda ishlayotgan obyektning xotiradagi manzili</strong>.</p>
+<blockquote>
+<p><strong>💡 Eslatma:</strong> <code>this</code> — bu obyektning o'z-o'ziga ishora qilishi. U har doim klassning <strong>metodlari ichidagina</strong> mavjud bo'ladi.</p>
+</blockquote>
+<h3>3.2. Ismlar to'qnashuvi (Naming Conflict)</h3>
+<p>Agar parametr nomi va atribut nomi bir xil bo'lsa, <code>this-&gt;</code> orqali ularni ajratamiz.</p>
+<pre><code class="language-cpp">class Talaba {
+public:
+    string ism;
+
+    void setIsm(string ism) {
+        // this-&gt;ism — bu klassning a'zosi
+        // ism — bu funksiyaga kelgan parametr
+        this-&gt;ism = ism; 
+    }
+};
+</code></pre>
+<h3>3.3. Method Chaining — Metodlar zanjiri</h3>
+<p>Bu usul metodlarni xuddi zanjirdek bir-biriga ulab yuborish imkonini beradi.</p>
+<p><strong>Zanjirli usul:</strong></p>
+<pre><code class="language-cpp">myRobot.setName(&quot;Titan&quot;).setVersion(2.0).setPower(100);
+</code></pre>
+<p>Buning uchun funksiya oxirida <code>return *this;</code> (mening o'zimni qaytar) deb yozish kerak.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Robot {
+private:
+    string name;
+    int power;
+
+public:
+    Robot&amp; setName(string name) {
+        this-&gt;name = name;
+        return *this; 
+    }
+
+    Robot&amp; setPower(int power) {
+        this-&gt;power = power;
+        return *this; 
+    }
+
+    void info() {
+        cout &lt;&lt; name &lt;&lt; &quot; quvvati: &quot; &lt;&lt; power &lt;&lt; &quot;%&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Robot bot;
+    bot.setName(&quot;Optimus&quot;).setPower(95).info();
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Optimus quvvati: 95%
+</code></pre><h1>5-bob. Nomlar fazosi (Namespace). Loyiha arxitekturasi (.h va .cpp).</h1>
+<p>C++ dasturlash tilida loyiha kattalashgan sayin, barcha kodni bitta faylga yozish usuli o'z samaradorligini yo'qota boshlaydi. Kodni mantiqiy bo'laklarga — <strong>modullarga</strong> ajratish zamonaviy dasturlashning eng muhim tamoyillaridan biridir. </p>
+<p>Bu jarayon C++ da asosan <strong>sarlavha fayllari (.h)</strong> va <strong>manba fayllari (.cpp)</strong> orqali amalga oshiriladi. Shuningdek, turli modullar bir-biri bilan to'qnashmasligi uchun <strong>nomlar fazosi (namespace)</strong> mexanizmi qo'llaniladi. Ushbu bobda biz kodni modullarga ajratish, loyiha arxitekturasi va nomlar fazosi tushunchalarini batafsil ko'rib chiqamiz.</p>
+<hr />
+<h2>1. Nima uchun kodni bo'lish kerak?</h2>
+<h3>1.1. Muammo: hamma narsa bitta faylda</h3>
+<p>Tasavvur qiling, sizda katta bir kutubxona bor. Agar hamma kitoblar bitta katta zalda aralash yotgan bo'lsa, kerakli kitobni topish azobga aylanadi. Dasturlashda ham xuddi shunday: agar barcha kodlarni faqat bitta <code>main.cpp</code> faylga yozsak, loyiha kattalashgan sayin uni boshqarish deyarli imkonsiz bo'lib qoladi.</p>
+<p><strong>Bitta faylda ishlashning kamchiliklari:</strong>
+*   <strong>O'qish qiyinligi:</strong> Minglab qatorlik faylda kerakli funksiyani topish qiyin.
+*   <strong>Jamoaviy ishlash:</strong> Bir nechta dasturchi bitta faylda bir vaqtda ishlasa, doimo to'qnashuvlar (merge conflict) yuzaga keladi.
+*   <strong>Kompilyatsiya sekinligi:</strong> Bitta belgini o'zgartirsangiz ham, butun loyiha qaytadan kompilyatsiya qilinadi.</p>
+<h3>1.2. Modullarga ajratish nima?</h3>
+<p><strong>Modullarga ajratish (Modularization)</strong> — bu dasturni mantiqiy bo'laklarga (fayllarga) bo'lib chiqishdir. Har bir modul o'ziga tegishli vazifani bajaradi.</p>
+<p><strong>Afzalliklari:</strong>
+*   <strong>Tartib va tuzilma:</strong> Har bir fayl aniq bir vazifaga javob beradi.
+*   <strong>Qayta foydalanish:</strong> Yozilgan modulni boshqa loyihalarda ishlatish mumkin.
+*   <strong>Tez kompilyatsiya:</strong> Faqat o'zgartirilgan fayl qayta kompilyatsiya qilinadi.</p>
+<h3>1.3. C++ da modullashtirish tizimi</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fayl turi</th>
+<th style="text-align: left;">Kengaytmasi</th>
+<th style="text-align: left;">O'xshatma</th>
+<th style="text-align: left;">Vazifasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Sarlavha (Header)</strong></td>
+<td style="text-align: left;"><code>.h</code> yoki <code>.hpp</code></td>
+<td style="text-align: left;">Mundarija</td>
+<td style="text-align: left;"><strong>Deklaratsiya</strong> — nima borligini e'lon qilish</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Manba (Source)</strong></td>
+<td style="text-align: left;"><code>.cpp</code></td>
+<td style="text-align: left;">Kitob matni</td>
+<td style="text-align: left;"><strong>Realizatsiya</strong> — qanday ishlashini yozish</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Sarlavha va manba fayllari</h2>
+<h3>2.1. Sarlavha fayli (.h) — “Nima bor?”</h3>
+<p>Sarlavha faylida quyidagilar yoziladi:
+*   Funksiya prototiplari.
+*   Sinf deklaratsiyalari.
+*   Konstantalar va makroslar.</p>
+<blockquote>
+<p><strong>⚠️ Diqqat:</strong> Sarlavha faylida odatda funksiya tanasi (mantiqi) yozilmaydi.</p>
+</blockquote>
+<h3>2.2. Manba fayli (.cpp) — “Qanday ishlaydi?”</h3>
+<p>Manba faylida sarlavha faylida va'da berilgan funksiyalarning <strong>ichki mantiqi</strong> yoziladi.</p>
+<h3>2.3. Amaliy misol: Matematik amallar moduli</h3>
+<p><strong>1. <code>math_utils.h</code> — Deklaratsiya:</strong></p>
+<pre><code class="language-cpp">#pragma once  // Header guard
+
+int qoshish(int a, int b);
+int ayirish(int a, int b);
+</code></pre>
+<p><strong>2. <code>math_utils.cpp</code> — Realizatsiya:</strong></p>
+<pre><code class="language-cpp">#include &quot;math_utils.h&quot;
+
+int qoshish(int a, int b) {
+    return a + b;
+}
+
+int ayirish(int a, int b) {
+    return a - b;
+}
+</code></pre>
+<p><strong>3. <code>main.cpp</code> — Foydalanish:</strong></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &quot;math_utils.h&quot;
+
+int main() {
+    std::cout &lt;&lt; &quot;Yig'indi: &quot; &lt;&lt; qoshish(10, 5) &lt;&lt; std::endl;
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Yig'indi: 15
+</code></pre>
+<hr />
+<h2>3. Header Guard — Sarlavha himoyasi</h2>
+<h3>3.1. Muammo: takroriy ulash</h3>
+<p>Agar bitta sarlavha fayli bir nechta joyda ulanganda, kompilyator uni qayta-qayta o'qiydi va "nomlar takrorlandi" degan xato beradi.</p>
+<h3>3.2. Zamonaviy usul: <code>#pragma once</code></h3>
+<p><code>#pragma once</code> — kompilyatorga “ushbu faylni butun loyiha davomida faqat bir marta o'qi” deb buyruq beradi.</p>
+<pre><code class="language-cpp">#pragma once
+// Kodlar bu yerda...
+</code></pre>
+<blockquote>
+<p><strong>💡 Maslahat:</strong> Bugungi kunda <code>#pragma once</code> standart amaliyotga aylangan va barcha zamonaviy loyihalarda foydalaniladi.</p>
+</blockquote>
+<hr />
+<h2>4. Sinflarni modullarga ajratish</h2>
+<h3>4.1. Sinf deklaratsiyasi (.h)</h3>
+<pre><code class="language-cpp">#pragma once
+#include &lt;string&gt;
+
+class Talaba {
+private:
+    std::string ism;
+public:
+    Talaba(std::string ism_k);
+    void malumotniChiqar();
+};
+</code></pre>
+<h3>4.2. Sinf realizatsiyasi (.cpp)</h3>
+<p>Metodlar oldidan <code>SinfNomi::</code> (Scope resolution) qo'shish shart.</p>
+<pre><code class="language-cpp">#include &quot;Talaba.h&quot;
+#include &lt;iostream&gt;
+
+Talaba::Talaba(std::string ism_k) : ism(ism_k) {}
+
+void Talaba::malumotniChiqar() {
+    std::cout &lt;&lt; &quot;Talaba: &quot; &lt;&lt; ism &lt;&lt; std::endl;
+}
+</code></pre>
+<hr />
+<h2>5. Nomlar fazosi (Namespace)</h2>
+<h3>5.1. Muammo: nomlar to'qnashuvi</h3>
+<p>Turli kutubxonalarda bir xil nomli funksiyalar bo'lishi mumkin. Masalan, <code>Square::calculate()</code> va <code>Circle::calculate()</code>.</p>
+<h3>5.2. Namespace yaratish</h3>
+<pre><code class="language-cpp">namespace Geometriya {
+    double yuzaniHisobla(double a) { return a * a; }
+}
+
+// Foydalanish:
+double yuzi = Geometriya::yuzaniHisobla(5.0);
+</code></pre>
+<h3>5.3. <code>using</code> direktivasi</h3>
+<ul>
+<li><code>using namespace std;</code> — Butun boshli guruhni ochish (H faylda ishlatish taqiqlanadi!).</li>
+<li><code>using std::cout;</code> — Faqat kerakli elementni ochish.</li>
+<li><code>std::cout</code> — To'liq nom bilan murojaat qilish (eng xavfsiz yo'l).</li>
+</ul>
+<hr />
+<h2>6. Loyiha fayllari tuzilishi</h2>
+<p>Professional loyiha tuzilmasi odatda quyidagicha bo'ladi:</p>
+<pre><code>Loyiha/
+├── include/          # Sarlavha fayllari (.h)
+├── src/              # Manba fayllari (.cpp)
+└── main.cpp          # Kirish nuqtasi
+</code></pre>
+<hr />
+<h2>7. Xulosa va tavsiyalar</h2>
+<h3>7.1. Eng ko'p yo'l qo'yiladigan xatolar</h3>
+<ol>
+<li><strong>Nuqtali vergul:</strong> Sinf deklaratsiyasidan keyin <code>};</code> ni unutish.</li>
+<li><strong><code>::</code> operatori:</strong> <code>.cpp</code> faylida <code>SinfNomi::</code> ni tashlab ketish.</li>
+<li><strong><code>.h</code> faylda <code>using namespace std;</code>:</strong> Bu boshqa fayllarda kutilmagan nomlar to'qnashuviga olib keladi.</li>
+</ol>
+<h3>7.2. Mustaqil mashq</h3>
+<p><code>Kitob</code> sinfini modullarga ajrating (<code>Kitob.h</code>, <code>Kitob.cpp</code>). Barchasini <code>Kutubxona</code> namespace ichiga joylashtiring va <code>main.cpp</code> da foydalanib ko'ring.</p><h1>6-bob. Operatorlarni qayta yuklash (Operator Overloading)</h1>
+<p>C++ dasturlash tilida kompilyator faqat asosiy tiplar (<code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>) ustida qanday amal bajarishni "biladi". Masalan, <code>5 + 10</code> deganda u protsessorga "qo'shish" buyrug'ini berishni tushunadi. </p>
+<p>Lekin siz yaratgan sinf (class) yoki struktura (struct) — bu murakkab tuzilma bo'lib, kompilyator ikki "Talaba" ni yoki ikki "Koordinata" ni qo'shish deganda nima qilish kerakligini avtomat ravishda bilmaydi. <strong>Operatorlarni qayta yuklash (Operator Overloading)</strong> — bu kompilyatorga "Mening sinfim uchun <code>+</code> belgisi ishlatilganda aynan mana shu mantiqiy funksiyani ishga tushir" deb o'rgatish mexanizmidir.</p>
+<hr />
+<h2>1. Operatorlarni qayta yuklash tushunchasi</h2>
+<h3>1.1. Muammo: sinflar ustida amallar</h3>
+<p>Oddiy sonlar ustida amallar bajarish juda oson:</p>
+<pre><code class="language-cpp">int a = 10, b = 5;
+int c = a + b;     // 15 — kompilyator buni tushunadi
+bool d = (a == b); // false — buni ham tushunadi
+</code></pre>
+<p>Lekin o'zimiz yaratgan sinf bilan shunday qilsak, kompilyator xato beradi:</p>
+<pre><code class="language-cpp">class Point {
+public:
+    int x, y;
+    Point(int xVal, int yVal) : x(xVal), y(yVal) {}
+};
+
+int main() {
+    Point p1(10, 20);
+    Point p2(5, 15);
+
+    // Point p3 = p1 + p2;  // ❌ XATO! Kompilyator buni tushunmaydi
+}
+</code></pre>
+<h3>1.2. Yechim: operatorni qayta yuklash</h3>
+<p><strong>Operatorlarni qayta yuklash</strong> — bu mavjud operatorlarga (<code>+</code>, <code>-</code>, <code>==</code>, <code>&lt;&lt;</code> va boshqalar) o'z sinflarimiz uchun yangi ma'no berish imkoniyatidir.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class Point {
+public:
+    int x, y;
+
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    // + operatorini qayta yuklash
+    Point operator+(const Point&amp; obj) {
+        Point yangiNuqta;
+        yangiNuqta.x = this-&gt;x + obj.x;
+        yangiNuqta.y = this-&gt;y + obj.y;
+        return yangiNuqta;
+    }
+
+    void chopEtish() {
+        std::cout &lt;&lt; &quot;(&quot; &lt;&lt; x &lt;&lt; &quot;, &quot; &lt;&lt; y &lt;&lt; &quot;)&quot; &lt;&lt; std::endl;
+    }
+};
+
+int main() {
+    Point p1(10, 20);
+    Point p2(5, 15);
+
+    Point p3 = p1 + p2;  // ✅ Endi ishlaydi!
+
+    std::cout &lt;&lt; &quot;Natija: &quot;;
+    p3.chopEtish();  
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Natija: (15, 35)
+</code></pre>
+<h3>1.3. Orqa fonda nima sodir bo'ladi?</h3>
+<p><code>p3 = p1 + p2;</code> yozganimizda, kompilyator orqa fonda quyidagi funksiyani chaqiradi:
+<code>p3 = p1.operator+(p2);</code></p>
+<p>Bu yerda:
+*   <code>p1</code> — funksiyani chaqirayotgan obyekt (<code>this</code> orqali).
+*   <code>+</code> — funksiya nomi (<code>operator+</code>).
+*   <code>p2</code> — argument sifatida berilayotgan obyekt.</p>
+<hr />
+<h2>2. Sintaksis va asosiy qoidalar</h2>
+<h3>2.1. Umumiy sintaksis</h3>
+<pre><code class="language-cpp">Qaytaruvchi_Tur operatorBelgi (Argumentlar) {
+    // Amallar mantiqi
+}
+</code></pre>
+<h3>2.2. Qayta yuklanishi mumkin bo'lgan operatorlar</h3>
+<p>C++ da faqat tilda mavjud bo'lgan operatorlarni qayta yuklash mumkin.</p>
+<p><strong>Qayta yuklanishi MUMKIN bo'lganlar:</strong>
+<code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> <code>^</code> <code>&amp;</code> <code>|</code> <code>~</code> <code>!</code> <code>=</code> <code>&lt;</code> <code>&gt;</code> <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code> <code>^=</code> <code>&amp;=</code> <code>|=</code> <code>&lt;&lt;</code> <code>&gt;&gt;</code> <code>&lt;&lt;=</code> <code>&gt;&gt;=</code> <code>==</code> <code>!=</code> <code>&lt;=</code> <code>&gt;=</code> <code>&amp;&amp;</code> <code>||</code> <code>++</code> <code>--</code> <code>[]</code> <code>()</code> <code>-&gt;</code> <code>new</code> <code>delete</code></p>
+<p><strong>Qayta yuklanishi MUMKIN BO'LMAGANlar:</strong>
+<code>::</code> (scope resolution), <code>.</code> (a'zo murojaat), <code>.*</code> (a'zo ko'rsatkich murojaat), <code>?:</code> (shartli operator), <code>sizeof</code>, <code>typeid</code></p>
+<blockquote>
+<p><strong>⚠️ Muhim qoida:</strong>
+1. Yangi belgilar (<code>@</code>, <code>$</code>) qo'shib bo'lmaydi.
+2. Operandlar sonini o'zgartirib bo'lmaydi (<code>+</code> har doim 2 ta operandli).
+3. Ustuvorlik tartibini (priority) o'zgartirib bo'lmaydi.</p>
+</blockquote>
+<hr />
+<h2>3. Member vs Global funksiya</h2>
+<h3>3.1. Qachon global funksiya kerak?</h3>
+<p>Agar operatorning <strong>chap tomoni</strong> sizning sinfingiz bo'lmasa, global funksiya kerak bo'ladi. Masalan, <code>10 + p1</code> holatida <code>10</code> (int) ichida <code>operator+</code> yo'q.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class Point {
+private:
+    int x, y;
+public:
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    void show() { std::cout &lt;&lt; &quot;(&quot; &lt;&lt; x &lt;&lt; &quot;, &quot; &lt;&lt; y &lt;&lt; &quot;)\n&quot;; }
+
+    // Friend e'loni (private maydonlarga kirish uchun)
+    friend Point operator+(int son, const Point&amp; obj);
+};
+
+// GLOBAL FUNCTION: int + Point
+Point operator+(int son, const Point&amp; obj) {
+    return Point(son + obj.x, son + obj.y);
+}
+
+int main() {
+    Point p1(5, 5);
+    Point p2 = 10 + p1;
+    p2.show();
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>(15, 15)
+</code></pre>
+<hr />
+<h2>4. <code>&lt;&lt;</code> va <code>&gt;&gt;</code> operatorlari (Oqimlar)</h2>
+<p>O'zimiz yaratgan obyektni <code>cout</code> orqali chiqarish uchun <code>&lt;&lt;</code> operatorini doimo <strong>global</strong> funksiya sifatida yuklaymiz.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class Point {
+private:
+    int x, y;
+public:
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Point&amp; obj);
+};
+
+std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Point&amp; obj) {
+    os &lt;&lt; &quot;Point(&quot; &lt;&lt; obj.x &lt;&lt; &quot;, &quot; &lt;&lt; obj.y &lt;&lt; &quot;)&quot;;
+    return os; // Zanjir (chain) uchun
+}
+
+int main() {
+    Point p1(10, 20);
+    std::cout &lt;&lt; &quot;Natija: &quot; &lt;&lt; p1 &lt;&lt; std::endl;
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Natija: Point(10, 20)
+</code></pre>
+<hr />
+<h2>5. O'zlashtirish operatori (<code>=</code>) va Nusxalash</h2>
+<h3>5.1. Muammo: Shallow Copy (Yuzaki nusxa)</h3>
+<p>Dinamik xotira (<code>new</code>) ishlatilganda, standart <code>=</code> operatori faqat ko'rsatkichni nusxalaydi. Bu ikki obyekt bitta joyga ishora qilishiga va xatolarga olib keladi.</p>
+<h3>5.2. Yechim: Deep Copy (Chuqur nusxa)</h3>
+<pre><code class="language-cpp">class Massiv {
+    int* data;
+    int hajm;
+public:
+    Massiv(int n) : hajm(n) { data = new int[n]; }
+    ~Massiv() { delete[] data; }
+
+    // O'zlashtirish operatori (Deep Copy)
+    Massiv&amp; operator=(const Massiv&amp; boshqa) {
+        if (this == &amp;boshqa) return *this; // O'ziga o'zini tekshirish
+
+        delete[] data; // Eski xotirani o'chirish
+        hajm = boshqa.hajm;
+        data = new int[hajm]; // Yangi xotira
+        for (int i = 0; i &lt; hajm; i++) data[i] = boshqa.data[i];
+
+        return *this;
+    }
+};
+</code></pre>
+<hr />
+<h2>6. Inkrement va dekrement (<code>++</code>, <code>--</code>)</h2>
+<p>Prefiks va postfiks turlarini ajratish uchun postfiksga bo'sh <code>int</code> parametri qo'shiladi.</p>
+<pre><code class="language-cpp">class Counter {
+    int qiymat;
+public:
+    Counter(int v = 0) : qiymat(v) {}
+
+    // PREFIKS: ++c
+    Counter&amp; operator++() {
+        ++qiymat;
+        return *this;
+    }
+
+    // POSTFIKS: c++
+    Counter operator++(int) {
+        Counter eski = *this;
+        ++qiymat;
+        return eski;
+    }
+};
+</code></pre>
+<hr />
+<h2>7. Amaliy loyiha — Kasrlar (Fraction) sinfi</h2>
+<p>Matematik kasrlar (<code>1/2</code>, <code>3/4</code>) bilan ishlovchi to'liq sinf namunasi:</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Fraction {
+    int surat, maxraj;
+
+    void qisqartir() {
+        int a = abs(surat), b = abs(maxraj);
+        while (b) { int t = b; b = a % b; a = t; }
+        surat /= a; maxraj /= a;
+    }
+
+public:
+    Fraction(int s = 0, int m = 1) : surat(s), maxraj(m) {
+        if (maxraj == 0) throw invalid_argument(&quot;Maxraj 0!&quot;);
+        qisqartir();
+    }
+
+    Fraction operator+(const Fraction&amp; f) const {
+        return Fraction(surat * f.maxraj + f.surat * maxraj, maxraj * f.maxraj);
+    }
+
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Fraction&amp; f) {
+        os &lt;&lt; f.surat &lt;&lt; &quot;/&quot; &lt;&lt; f.maxraj;
+        return os;
+    }
+};
+
+int main() {
+    Fraction a(1, 2), b(1, 3);
+    cout &lt;&lt; a &lt;&lt; &quot; + &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; (a + b) &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>1/2 + 1/3 = 5/6
+</code></pre>
+<hr />
+<h2>8. Xulosa jadvali</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Operator</th>
+<th style="text-align: left;">Qaytarish turi</th>
+<th style="text-align: left;">Joylashuvi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>+</code>, <code>-</code>, <code>*</code></td>
+<td style="text-align: left;">Yangi obyekt</td>
+<td style="text-align: left;">Member / Global</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>+=</code>, <code>-=</code></td>
+<td style="text-align: left;"><code>SinfNomi&amp;</code></td>
+<td style="text-align: left;">Member</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>==</code>, <code>!=</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;">Member</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>=</code>, <code>[]</code>, <code>()</code></td>
+<td style="text-align: left;">Referens/Obyekt</td>
+<td style="text-align: left;">Faqat Member</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td>
+<td style="text-align: left;">Oqim referensi</td>
+<td style="text-align: left;">Faqat Global</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>🏆 Oltin qoida:</strong> Operatorlarni qayta yuklayotganda mantiqni o'zgartirmang. <code>+</code> har doim mantiqan qo'shish amalini bajarishi kerak.</p>
+</blockquote><h1>7-bob. Class ichidagi static o‘zgaruvchi va metodlar. const metodlar va o‘zgarmas obyektlar.</h1>
+<p>Ushbu bobda C++ tilining <code>static</code> va <code>const</code> kalit so'zlari batafsil ko'rib chiqiladi. <code>static</code> a'zolar barcha obyektlarga umumiy bo'lgan resurslarni saqlash uchun xizmat qiladi, <code>const</code> esa ma'lumotlarning o'zgarmasligini kafolatlaydi va kutilmagan xatolarning oldini oladi.</p>
+<hr />
+<h2>1. Static tushunchasi — nima va nima uchun?</h2>
+<h3>1.1. Muammo: har bir obyektning o'z nusxasi</h3>
+<p>Odatda, har bir obyekt o'zining alohida maydonlariga ega bo'ladi. Ammo ba'zan barcha obyektlarga umumiy bo'lgan bitta o'zgaruvchi kerak bo'ladi.</p>
+<p><strong>Hayotiy misol:</strong> Universitetdagi talabalar sonini saqlash uchun har bir <code>Talaba</code> obyektida alohida hisoblagich tutish mantiqsiz. Bu ma'lumot sinfning o'ziga tegishli — demak, u <strong>static</strong> bo'lishi lozim.</p>
+<h3>1.2. Static o'zgaruvchi xotirada qayerda joylashadi?</h3>
+<p>C++ dasturi xotirani uchta hududga ajratadi:
+*   <strong>Stack:</strong> lokal o'zgaruvchilar saqlanadi; funksiya tugashi bilan yo'qoladi.
+*   <strong>Heap:</strong> <code>new</code> orqali ajratilgan dinamik xotira; dasturchi tomonidan boshqariladi.
+*   <strong>Data Segment:</strong> <code>static</code> o'zgaruvchilar aynan shu yerda joylashadi; dastur boshidan oxirigacha yashaydi.</p>
+<blockquote>
+<p><strong>💡 Eslatma:</strong> Static o'zgaruvchi barcha obyektlar uchun <strong>yagona manzilda</strong> saqlanadi va dastur tugaguncha mavjud bo'ladi.</p>
+</blockquote>
+<h3>1.3. Static qachon ishlatiladi?</h3>
+<ol>
+<li><strong>Umumiy holat boshqaruvi:</strong> yaratilgan obyektlar soni, umumiy resurslar.</li>
+<li><strong>Singleton namunasi:</strong> dastur davomida faqat bitta nusxada mavjud bo'ladigan sinf.</li>
+<li><strong>Yordamchi funksiyalar:</strong> obyektsiz chaqiriladigan matematik yoki utilit metodlar.</li>
+<li><strong>Sinf darajasidagi konstantalar:</strong> <code>static const</code> yoki <code>static constexpr</code> qiymatlar.</li>
+</ol>
+<hr />
+<h2>2. Static o'zgaruvchilar</h2>
+<h3>2.1. E'lon va ta'rif qoidasi</h3>
+<p>Static o'zgaruvchi <strong>sinf ichida e'lon</strong> qilinadi, lekin <strong>sinf tashqarisida ta'rif</strong> beriladi:</p>
+<pre><code class="language-cpp">class Talaba {
+    static int jami;        // e'lon (sinf ichida)
+public:
+    Talaba()  { ++jami; }
+    ~Talaba() { --jami; }
+    static int getJami() { return jami; }
+};
+
+int Talaba::jami = 0;       // ta'rif (sinf tashqarisida)
+</code></pre>
+<blockquote>
+<p><strong>⚠️ Muhim qoida:</strong> Ta'rif sinf ichida yozilsa, o'zgaruvchi ko'p marta yaratiladi (agar sarlavha fayli bir nechta joyda ulanganda) va kompilyatsiya xatosi beradi.</p>
+</blockquote>
+<h3>2.2. Amaliy misol: obyekt hisoblagich</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Talaba {
+    string ism;
+    static int jami;
+public:
+    Talaba(const string&amp; i) : ism(i) { ++jami; }
+    ~Talaba() { --jami; }
+    static int getJami() { return jami; }
+};
+
+int Talaba::jami = 0;
+
+int main() {
+    { 
+        Talaba a(&quot;Alisher&quot;), b(&quot;Malika&quot;), c(&quot;Jasur&quot;);
+        cout &lt;&lt; &quot;Jami: &quot; &lt;&lt; Talaba::getJami() &lt;&lt; endl; 
+    } 
+    cout &lt;&lt; &quot;Blokdan keyin: &quot; &lt;&lt; Talaba::getJami() &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Jami: 3
+Blokdan keyin: 0
+</code></pre>
+<h3>2.3. Static o'zgaruvchi qoidalari</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Qoida</th>
+<th style="text-align: left;">Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Sinf ichida faqat e'lon</strong></td>
+<td style="text-align: left;"><code>static int x;</code> — xotira hali ajratilmagan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sinf tashqarisida ta'rif</strong></td>
+<td style="text-align: left;"><code>int ClassName::x = 0;</code> — bu majburiy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dastur davomida yashaydi</strong></td>
+<td style="text-align: left;">Hech qachon yo'q qilinmaydi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>::</code> orqali kirish</strong></td>
+<td style="text-align: left;"><code>ClassName::variable</code> yoki <code>obj.variable</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>this</code> ko'rsatkichi yo'q</strong></td>
+<td style="text-align: left;">Hech qanday obyektga bog'liq emas</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Static metodlar</h2>
+<h3>3.1. Static metod nima?</h3>
+<p>Static metodlar sinfning o'ziga tegishli bo'lib, hech qanday konkret obyektga bog'lanmaydi. Ularni sinf nomi orqali chaqirish mumkin.</p>
+<p><strong>Asosiy cheklovlari:</strong>
+*   <strong><code>this</code> ko'rsatkichi yo'q.</strong>
+*   <strong>Oddiy a'zolarga kira olmaydi</strong> (chunki ular obyektga bog'liq).
+*   <strong>Faqat static a'zolar bilan ishlaydi.</strong></p>
+<h3>3.2. Amaliy misol: Singleton namunasi</h3>
+<p><strong>Singleton</strong> — dastur davomida faqat bitta nusxada mavjud bo'ladigan sinf (masalan: konfiguratsiya).</p>
+<pre><code class="language-cpp">class Konfig {
+    Konfig() = default; // Private konstruktor
+    static Konfig* misol;
+public:
+    static Konfig* getInstance() {
+        if (!misol) misol = new Konfig();
+        return misol;
+    }
+};
+
+Konfig* Konfig::misol = nullptr;
+</code></pre>
+<hr />
+<h2>4. const metodlar</h2>
+<h3>4.1. const metod nima?</h3>
+<p><code>const</code> metod — bu sinf obyektini <strong>o'zgartirmasligini kafolat beruvchi</strong> metod.</p>
+<pre><code class="language-cpp">class Raqam {
+    int qiymat;
+public:
+    int get() const { return qiymat; }   // OK: o'qiydi
+    void set(int v) { qiymat = v; }      // ERROR if called on const object
+};
+</code></pre>
+<h3>4.2. const metodda nima mumkin, nima emas?</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Amal</th>
+<th style="text-align: left;">Holati</th>
+<th style="text-align: left;">Sababi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A'zoni o'qish</strong></td>
+<td style="text-align: left;">✅ Mumkin</td>
+<td style="text-align: left;">O'zgartirmaydi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A'zoni o'zgartirish</strong></td>
+<td style="text-align: left;">❌ Taqiqlangan</td>
+<td style="text-align: left;">const kafolatini buzadi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Static a'zoni o'zgartirish</strong></td>
+<td style="text-align: left;">✅ Mumkin</td>
+<td style="text-align: left;">Ular <code>this</code>ga bog'liq emas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>mutable a'zoni o'zgartirish</strong></td>
+<td style="text-align: left;">✅ Mumkin</td>
+<td style="text-align: left;"><code>mutable</code> — maxsus istisno</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. O'zgarmas (const) obyektlar</h2>
+<h3>5.1. const obyekt nima?</h3>
+<p><code>const</code> bilan yaratilgan obyektni umuman o'zgartirib bo'lmaydi. Bunday obyektda faqat <code>const</code> metodlarni chaqirish mumkin.</p>
+<pre><code class="language-cpp">const Tortburchak t(4.0, 6.0);
+cout &lt;&lt; t.yuza();        // ✅ yuza() — const
+// t.kattalashtir(2);    // ❌ XATO!
+</code></pre>
+<h3>5.2. const referens parametrlar</h3>
+<p>Professional C++ kodda katta obyektlar <strong>const referens</strong> orqali uzatiladi:
+<code>void chiqar(const Tortburchak&amp; t);</code></p>
+<blockquote>
+<p><strong>🏆 Oltin qoida:</strong> <code>const referens</code> = <strong>Tezlik</strong> (nusxa yo'q) + <strong>Xavfsizlik</strong> (o'zgartirish mumkin emas).</p>
+</blockquote>
+<hr />
+<h2>6. mutable kalit so'zi</h2>
+<p><code>mutable</code> — <code>const</code> metod ichida ham o'zgarishiga ruxsat beriladigan maxsus kalit so'z. Odatda <strong>kesh (cache)</strong> yoki <strong>statistika</strong> uchun ishlatiladi.</p>
+<p><strong>Amaliy misol:</strong></p>
+<pre><code class="language-cpp">class Doira {
+    double radius;
+    mutable double kesh = 0.0;
+    mutable bool hisoblangan = false;
+public:
+    double yuza() const {
+        if (!hisoblangan) {
+            kesh = 3.14159 * radius * radius;
+            hisoblangan = true;
+        }
+        return kesh;
+    }
+};
+</code></pre>
+<hr />
+<h2>7. static const va constexpr</h2>
+<p>Sinf darajasidagi konstantalarni e'lon qilishning eng yaxshi usuli:</p>
+<pre><code class="language-cpp">class Matematik {
+public:
+    static const int MAKSIMUM = 1000;
+    static constexpr double PI = 3.14159;
+};
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Xususiyat</th>
+<th style="text-align: left;">static const</th>
+<th style="text-align: left;">static constexpr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Hisoblash vaqti</strong></td>
+<td style="text-align: left;">Runtime yoki Compile-time</td>
+<td style="text-align: left;">Faqat Compile-time</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tavsiya</strong></td>
+<td style="text-align: left;">Eski kodlar uchun</td>
+<td style="text-align: left;">✅ Zamonaviy C++ uchun</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Mashqlar</h2>
+<ol>
+<li><strong>📝 Mashq 1 (Oson):</strong> <code>jami_nusxalar</code> static o'zgaruvchisiga ega <code>Hisoblagich</code> sinfini yarating. Konstruktor va destruktor orqali uning qiymatini boshqaring.</li>
+<li><strong>📝 Mashq 2 (O'rta):</strong> <code>const</code> metodlar bilan 2D matritsa sinfini yozing.</li>
+<li><strong>📝 Mashq 3 (Qiyin):</strong> <code>static</code> va <code>mutable</code> ni birgalikda qo'llab, veb-sahifa yuklovchi va natijani keshga saqlovchi mexanizmni amalga oshiring.</li>
+</ol><h1>8-bob. Merosxo‘rlik tushunchasi. Kodni qayta ishlatish (Reusability).</h1>
+<p>C++ dasturlash tilida <strong>merosxo'rlik (inheritance)</strong> — bu bir klassning boshqa klassning xususiyatlari va metodlarini o'zlashtirishi imkonini beradigan mexanizm hisoblanadi. Bu OOP (Object Oriented Programming) ning asosiy tamoyillaridan biri bo'lib, u <strong>kodni qayta ishlatish (code reuse)</strong> va klasslar o'rtasida mantiqiy ierarxiya yaratish imkonini beradi.</p>
+<p>Oddiy qilib aytganda, yangi klass yaratishda hamma narsani boshidan yozish shart emas. Agar oldindan yaratilgan klass sizga kerakli funksionallikni allaqachon bajarayotgan bo'lsa, yangi klass o'sha klassdan <strong>meros olishi</strong> mumkin.</p>
+<p>Bu jarayonda ikki asosiy tushuncha mavjud:
+*   <strong>Base class (bazaviy klass)</strong> — xususiyatlari meros qilib olinadigan "ota" klass.
+*   <strong>Derived class (hosila klass)</strong> — bazaviy klassdan meros oladigan "farzand" klass.</p>
+<hr />
+<h2>1. Merosxo'rlik nima uchun kerak?</h2>
+<h3>1.1. U dasturlashdagi qanday asosiy muammolarni hal qiladi?</h3>
+<ol>
+<li><strong>Kodni qayta ishlatish (Code Reusability):</strong> Har bir obyekt uchun bir xil kodni qayta-qayta yozavermaslik uchun, umumiy xususiyatlar bitta asosiy sinfga jamlanadi. Boshqa sinflar esa shu kodni shunchaki meros qilib oladi.</li>
+<li><strong>Kod takrorlanishining oldini olish (DRY):</strong> Faqat asosiy sinfdagi kodni o'zgartirish kifoya qiladi, bu esa butun tizim bo'ylab xatolar (bug) kelib chiqish ehtimolini kamaytiradi.</li>
+<li><strong>Mantiqiy ierarxiya:</strong> Dastur arxitekturasini real hayotdagi obyektlar munosabatiga moslashtirishga yordam beradi. Masalan, "Mashina - bu Transport vositasi" (<strong>is-a</strong> munosabati).</li>
+</ol>
+<h3>1.2. Asosiy sinf va Hosila sinf</h3>
+<p>OOP da sinflar iyerarxiyasi daraxtsimon tuzilmani tashkil qiladi:</p>
+<ul>
+<li><strong>Asosiy sinf (Base/Parent):</strong> Umumiy bo'lgan xususiyatlar va metodlarni o'zida jamlagan "shablon". U o'zining "farzandlarini" bilmaydi.</li>
+<li><strong>Hosila sinf (Derived/Child):</strong> Ota sinfning barcha ruxsat etilgan a'zolarini tayyor holda oladi va o'zining o'ziga xos yangi xususiyatlarini qo'shadi.</li>
+</ul>
+<hr />
+<h2>2. C++ da merosxo'rlik sintaksisi</h2>
+<p>C++ da merosxo'rlik quyidagi ko'rinishda yoziladi:</p>
+<pre><code class="language-cpp">class HosilaKlass : ruxsat_darajasi OtaKlass {
+    // Qo'shimcha a'zolar
+};
+</code></pre>
+<h3>2.1. Amaliy misol</h3>
+<p>Tasavvur qiling, sizda <code>Inson</code> va <code>Talaba</code> sinflari bor. Har bir talaba baribir inson hisoblanadi.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// Asosiy (Base) sinf
+class Inson {
+public:
+    string ism;
+    int yosh;
+
+    void malumotKorsat() {
+        cout &lt;&lt; &quot;Ismi: &quot; &lt;&lt; ism &lt;&lt; &quot;, Yoshi: &quot; &lt;&lt; yosh &lt;&lt; endl;
+    }
+};
+
+// Hosila (Derived) sinf - Inson sinfidan meros olyapti
+class Talaba : public Inson {
+public:
+    string universitetNomi;
+
+    void oqishJoyi() {
+        cout &lt;&lt; ism &lt;&lt; &quot; &quot; &lt;&lt; universitetNomi &lt;&lt; &quot; da o'qiydi.&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Talaba talaba1;
+    // 'ism' va 'yosh' Inson sinfidan meros bo'lib o'tdi
+    talaba1.ism = &quot;Aziz&quot;; 
+    talaba1.yosh = 20;
+    talaba1.universitetNomi = &quot;TATU&quot;;
+
+    talaba1.malumotKorsat(); 
+    talaba1.oqishJoyi();     
+
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Ismi: Aziz, Yoshi: 20
+Aziz TATU da o'qiydi.
+</code></pre>
+<hr />
+<h2>3. Ruxsat berish darajalari va meros olish turlari</h2>
+<h3>3.1. Sinf a'zolarining ruxsat darajalari</h3>
+<p>Asosiy sinf ichida ma'lumotlar 3 xil darajada bo'lishi mumkin:
+*   <strong>public:</strong> Hamma joydan murojaat qilish mumkin.
+*   <strong>private:</strong> Faqat o'sha sinf ichidan murojaat qilinadi. Hosila sinf bunga <strong>to'g'ridan-to'g'ri</strong> kira olmaydi.
+*   <strong>protected:</strong> Tashqaridan (main dan) yopiq, lekin <strong>hosila sinflar ichidan</strong> ochiq bo'ladi.</p>
+<h3>3.2. Meros olish turlari (Inheritance Mode)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ota sinfdagi a'zo</th>
+<th style="text-align: left;">public meros bo'lganda</th>
+<th style="text-align: left;">protected meros bo'lganda</th>
+<th style="text-align: left;">private meros bo'lganda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>public</strong></td>
+<td style="text-align: left;">public bo'lib qoladi</td>
+<td style="text-align: left;">protected ga aylanadi</td>
+<td style="text-align: left;">private ga aylanadi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>protected</strong></td>
+<td style="text-align: left;">protected bo'lib qoladi</td>
+<td style="text-align: left;">protected bo'lib qoladi</td>
+<td style="text-align: left;">private ga aylanadi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>private</strong></td>
+<td style="text-align: left;">Murojaat qilib bo'lmaydi</td>
+<td style="text-align: left;">Murojaat qilib bo'lmaydi</td>
+<td style="text-align: left;">Murojaat qilib bo'lmaydi</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>💡 Eslatma:</strong> Amaliyotda 95% hollarda <strong>public</strong> meros olish turidan foydalaniladi.</p>
+</blockquote>
+<h3>3.3. Amaliy kod misoli (<code>protected</code> qanday ishlaydi?)</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Shaxs {
+private:
+    string maxfiyParol; // Hosila sinf bunga to'g'ridan-to'g'ri kira OLMAYDI
+protected:
+    int yosh; // Hosila sinf kira oladi, lekin main() kira olmaydi
+public:
+    string ism;
+    void parolOrnat(string p) { maxfiyParol = p; }
+};
+
+class Oqituvchi : public Shaxs {
+public:
+    void malumotKirit() {
+        ism = &quot;Alisher&quot;;   // OK (public)
+        yosh = 35;         // OK (protected)
+        // maxfiyParol = &quot;123&quot;; // XATO! (private)
+        parolOrnat(&quot;12345&quot;); // OK (public metod orqali)
+    }
+    void korsatish() {
+        cout &lt;&lt; &quot;Ism: &quot; &lt;&lt; ism &lt;&lt; &quot;, Yosh: &quot; &lt;&lt; yosh &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Oqituvchi ustoz;
+    ustoz.ism = &quot;Vali&quot;; // OK
+    // ustoz.yosh = 40; // XATO! main() uchun protected a'zo yopiq.
+    ustoz.malumotKirit();
+    ustoz.korsatish();
+    return 0;
+}
+</code></pre>
+<hr />
+<h2>4. Konstruktor va Destruktorlarning ishlash ketma-ketligi</h2>
+<p>Merosxo'rlik zanjirida ob'yektning hayot tsikli qat'iy qonuniyat asosida ishlaydi.</p>
+<h3>4.1. Konstruktorlarning ishlash tartibi (Yuqoridan pastga)</h3>
+<p>Hosila sinfdan obyekt yaratilganda:
+1.  <strong>Asosiy sinf (Base)</strong> konstruktori ishga tushadi.
+2.  <strong>Hosila sinf (Derived)</strong> konstruktori ishlaydi.
+<em>Sababi: Hosila sinf tayyor bo'lishi uchun avval ota sinfdan kelgan qism poydevor sifatida tayyor bo'lishi kerak.</em></p>
+<h3>4.2. Destruktorlarning ishlash tartibi (Pastdan yuqoriga)</h3>
+<p>Obyekt xotiradan o'chirilayotganda:
+1.  <strong>Hosila sinf (Derived)</strong> destruktori ishlaydi.
+2.  <strong>Asosiy sinf (Base)</strong> destruktori ishlaydi.</p>
+<h3>4.3. Muhim qoida: parametrli konstruktorlar</h3>
+<p>Agar ota sinf parametrli konstruktorga ega bo'lsa, uni hosila sinfning <strong>initializer list</strong> qismida chaqirish shart:</p>
+<pre><code class="language-cpp">class Asosiy {
+public:
+    Asosiy(int x) { cout &lt;&lt; &quot;Asosiy: &quot; &lt;&lt; x &lt;&lt; endl; }
+};
+
+class Hosila : public Asosiy {
+public:
+    Hosila(int x, int y) : Asosiy(x) { 
+        cout &lt;&lt; &quot;Hosila: &quot; &lt;&lt; y &lt;&lt; endl; 
+    }
+};
+</code></pre>
+<hr />
+<h2>5. Metodlarni qayta aniqlash (Method Overriding)</h2>
+<p>Hosila sinf ota sinfdagi metodni xuddi o'sha nom bilan qaytadan yozishi <strong>Method Overriding</strong> deb ataladi.</p>
+<h3>5.1. Asosiy sinfdagi asl metodga murojaat</h3>
+<p>Override qilingan metoddan ota sinfning metodini chaqirish uchun <strong>Scope Resolution Operator (::)</strong> ishlatiladi.</p>
+<h3>5.2. Amaliy kod misoli</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Hayvon {
+public:
+    void ovozChiqarish() { cout &lt;&lt; &quot;Hayvon ovozi...&quot; &lt;&lt; endl; }
+};
+
+class Kuchuk : public Hayvon {
+public:
+    // Method Overriding
+    void ovozChiqarish() { cout &lt;&lt; &quot;Vov-vov!&quot; &lt;&lt; endl; }
+
+    void otaOvoziniChaqir() {
+        Hayvon::ovozChiqarish(); // Ota sinf metodini chaqirish
+    }
+};
+
+int main() {
+    Kuchuk oqtoy;
+    oqtoy.ovozChiqarish();      // &quot;Vov-vov!&quot;
+    oqtoy.otaOvoziniChaqir();   // &quot;Hayvon ovozi...&quot;
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Vov-vov!
+Hayvon ovozi...
+</code></pre>
+<h3>5.3. Muhim farq: Overloading va Overriding</h3>
+<ul>
+<li><strong>Overloading:</strong> Bitta sinf ichida nomi bir xil, lekin <strong>parametrlari har xil</strong> bo'lgan metodlar.</li>
+<li><strong>Overriding:</strong> Ota va farzand sinflar o'rtasida nomi va <strong>parametrlari aynan bir xil</strong> bo'lgan metodni qayta yozish.</li>
+</ul><h1>9-bob. Polimorfizm va Virtual funksiyalar.</h1>
+<p><strong>Polimorfizm</strong> termini yunoncha "poly" (ko‘p) va "morph" (shakl) so‘zlaridan tashkil topgan bo‘lib, "ko‘p shakllilik" ma’nosini anglatadi. Kompyuter fanlari va dasturlash metodologiyasida <strong>polimorfizm</strong> — bu turli tipli obyektlarga yagona interfeys orqali murojaat qilish imkoniyatidir.</p>
+<p>Ilmiy nuqtai nazardan polimorfizm dasturiy ta’minotni yanada yuqori darajada <strong>abstrakt</strong> (ya’ni batafsil narsalarni yashiradigan) qiladi. Boshqacha aytganda, dasturning asosiy qismi “bu nima qilishi kerak”ni biladi, lekin “buni qanday amalga oshirish kerak” degan batafsil ichki mexanizmni bilishga majbur emas.</p>
+<h3>1.1. Eng muhim qismi — ajratish (Decoupling)</h3>
+<p>Polimorfizm tizimning qolgan qismini <strong>obyektning aniq (konkret) realizatsiyasidan ajratib qo‘yadi</strong>.</p>
+<ul>
+<li>Dasturning bir qismi faqat <strong>umumiy shartnoma</strong> (interfeys) bilan ishlaydi.</li>
+<li>Har xil obyektlar o‘zining ichki “qanday qilish” usulini o‘zi hal qiladi.</li>
+<li>Natijada, siz biror joyni o‘zgartirsangiz, butun dastur buzilmaydi.</li>
+</ul>
+<blockquote>
+<p><strong>💡 Oddiy hayotiy misol:</strong>
+Avtomobil haydashni tasavvur qiling. Siz faqat “gaz pedalini bosish”ni bilasiz (bu - yagona interfeys). Pedal ostida benzinli, elektr yoki gibrid dvigatel bo‘lsa ham, sizga farqi yo‘q - pedal bir xil ishlaydi. Bu yerda <strong>polimorfizm</strong> dvigatelning ichki tuzilishini sizdan ajratib qo‘yadi.</p>
+</blockquote>
+<p><strong>Xulosa:</strong> Polimorfizm kodni “qattiq bog‘lanish”dan qutqarib, uni <strong>moslashuvchan va kengaytiriladigan</strong> qiladi.</p>
+<hr />
+<h2>2. Polimorfizmning dasturlashdagi o‘rni va ahamiyati</h2>
+<p>Polimorfizm quyidagi strategik afzalliklarni taqdim etadi:
+*   <strong>Kodning qayta ishlatilishi (Reusability):</strong> Umumiy interfeys yoziladi va u ko‘plab turli klasslar uchun xizmat qiladi.
+*   <strong>Ochiqlik/Yopiqlik tamoyili (Open/Closed Principle):</strong> Tizim yangi funksionallik qo‘shish uchun ochiq, lekin mavjud kodni o‘zgartirish uchun yopiq bo‘ladi.
+*   <strong>Murakkablikni boshqarish:</strong> Dasturchi "qanday bajarish" (implementation) haqida emas, balki "nima qilish" (interface) haqida qayg‘uradi.</p>
+<h3>2.1. Open/Closed Principle — batafsil tushuntirish</h3>
+<p>Bu tamoyil dasturlashdagi <strong>SOLID</strong> tamoyillarining ikkinchisi (O harfi) bo‘lib, zamonaviy dasturlashning eng muhim qoidalaridan biri hisoblanadi.</p>
+<blockquote>
+<p><strong>⚠️ Ta'rifi:</strong> Dasturiy ta’minotning har qanday komponenti (class, modul, funksiya va h.k.) yangi funksiyalarni qo‘shish uchun <strong>ochiq</strong> bo‘lishi kerak, lekin mavjud kodni o‘zgartirish uchun <strong>yopiq</strong> bo‘lishi kerak.</p>
+</blockquote>
+<hr />
+<h2>3. Polimorfizmning tasnifi (Taxonomiyasi)</h2>
+<p>C++ tilida polimorfizm asosan ikki yirik guruhga bo‘linadi:</p>
+<h3>3.1. Statik Polimorfizm (Compile-time Polymorphism)</h3>
+<p>Statik polimorfizmda qaysi funksiya chaqirilishi <strong>kompilyatsiya jarayonida</strong> aniqlanadi. Bu "Erta bog‘lanish" (<strong>Early Binding</strong>) deb ham ataladi.
+*   <strong>Funksiyalarni qayta yuklash (Function Overloading)</strong>
+*   <strong>Operatorlarni qayta yuklash (Operator Overloading)</strong>
+*   <strong>Parametrik Polimorfizm (Templates)</strong></p>
+<h3>3.2. Dinamik Polimorfizm (Run-time Polymorphism)</h3>
+<p>Dinamik polimorfizmda qaysi funksiya bajarilishi dastur <strong>ishlab turgan vaqtda (runtime)</strong> obyektning haqiqiy turiga qarab aniqlanadi. Bu "Kech bog‘lanish" (<strong>Late Binding</strong>) deb ataladi va asosan <strong>Virtual funksiyalar</strong> yordamida amalga oshiriladi.</p>
+<h3>3.3. Statik va Dinamik polimorfizmning qiyosiy tahlili</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Xususiyat</th>
+<th style="text-align: left;">Statik Polimorfizm</th>
+<th style="text-align: left;">Dinamik Polimorfizm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Bog'lanish vaqti</strong></td>
+<td style="text-align: left;">Kompilyatsiya vaqtida</td>
+<td style="text-align: left;">Dastur ijrosi (Runtime) vaqtida</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mexanizm</strong></td>
+<td style="text-align: left;">Overloading, Templates</td>
+<td style="text-align: left;">Virtual functions, Inheritance</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tezkorlik</strong></td>
+<td style="text-align: left;">Yuqori</td>
+<td style="text-align: left;">Bir oz pastroq (VTable lookup)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Xotira sarfi</strong></td>
+<td style="text-align: left;">Kamroq</td>
+<td style="text-align: left;">Ko'proq (VTable va VPTR)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Statik Polimorfizm (Kompilyatsiya vaqtidagi bog‘lanish)</h2>
+<h3>4.1. Funksiyalarni qayta yuklash (Function Overloading)</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Hisoblagich {
+public:
+    int qoshish(int a, int b) { return a + b; }
+    int qoshish(int a, int b, int c) { return a + b + c; }
+    double qoshish(double a, double b) { return a + b; }
+};
+</code></pre>
+<p>Kompilyator qaysi versiyani ishlatishni argumentlarga qarab <strong>oldindan</strong> bilib oladi.</p>
+<h3>4.2. Shablonlar (Templates)</h3>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+T maksimal(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+// Ishlatilishi:
+// maksimal(10, 20);   -&gt; int nusxasi yaratiladi
+// maksimal(5.5, 2.1); -&gt; double nusxasi yaratiladi
+</code></pre>
+<hr />
+<h2>5. Dinamik Polimorfizm va Vorislik (Inheritance)</h2>
+<p>Dinamik polimorfizm — bu dastur <strong>ishlab turgan vaqtda</strong> qaysi funksiya chaqirilishini aniqlashdir.</p>
+<blockquote>
+<p><strong>💡 Oltin qoida:</strong> Asosiy klass (Base class) turidagi ko'rsatkich orqali uning istalgan hosilaviy klass (Derived class) obyektiga murojaat qilish mumkin.
+<code>User* u = new Student(); // Bu mutlaqo to'g'ri kod!</code></p>
+</blockquote>
+<h3>5.1. Muammo: Nega bizga virtual funksiyalar kerak? (Erta bog'lanish muammosi)</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class User {
+public:
+    void info() { cout &lt;&lt; &quot;Bu tizim foydalanuvchisi.&quot; &lt;&lt; endl; }
+};
+
+class Student : public User {
+public:
+    void info() { cout &lt;&lt; &quot;Bu talaba. Bali: 4.5&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    User* userPtr;
+    Student s;
+    userPtr = &amp;s; 
+
+    userPtr-&gt;info(); // DIQQAT: &quot;Bu tizim foydalanuvchisi&quot; chiqadi!
+    return 0;
+}
+</code></pre>
+<p><strong>Nega?</strong> Kompilyator ko'rsatkichning ichida <strong>kim</strong> turganiga emas, uning <strong>turiga</strong> (User) qarab <code>info()</code>ni chaqiradi. Buni <strong>Early Binding</strong> deyiladi.</p>
+<hr />
+<h2>6. Virtual funksiyalar — Polimorfizmning asosi</h2>
+<p>Dasturimiz ko'rsatkich ishora qilib turgan <strong>haqiqiy obyektni</strong> tanishi uchun bizga <code>virtual</code> funksiyalar kerak.</p>
+<h3>6.1. Muammoning yechimi (Amaliy kod)</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class User {
+public:
+    virtual void info() { // Virtual kalit so'zi qo'shildi
+        cout &lt;&lt; &quot;Bu umumiy tizim foydalanuvchisi.&quot; &lt;&lt; endl;
+    }
+};
+
+class Student : public User {
+public:
+    void info() override { // override - tahrir qilinayotganini bildiradi
+        cout &lt;&lt; &quot;Bu talaba. Uning o'rtacha bali: 4.5&quot; &lt;&lt; endl;
+    }
+};
+
+class Teacher : public User {
+public:
+    void info() override {
+        cout &lt;&lt; &quot;Bu o'qituvchi. Fani: Ma'lumotlar tuzilmasi.&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    User* u1 = new Student();
+    User* u2 = new Teacher();
+
+    u1-&gt;info(); // Natija: Bu talaba...
+    u2-&gt;info(); // Natija: Bu o'qituvchi...
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Bu talaba. Uning o'rtacha bali: 4.5
+Bu o'qituvchi. Fani: Ma'lumotlar tuzilmasi.
+</code></pre>
+<hr />
+<h2>7. Ichki mexanizm: VTable va VPTR</h2>
+<h3>7.1. VTable (Virtual Table) nima?</h3>
+<p><strong>VTable</strong> — bu kompilyator tomonidan virtual funksiyalari bor har bir klass uchun yaratiladigan <strong>statik jadval</strong>. Unda virtual funksiyalarning xotiradagi manzillari saqlanadi.</p>
+<h3>7.2. VPTR (Virtual Pointer) nima?</h3>
+<p><strong>VPTR</strong> — bu obyekt ichiga kompilyator tomonidan yashirincha qo'shib qo'yiladigan <strong>ko'rsatkich</strong>. U obyekt tegishli bo'lgan <strong>VTable</strong>'ga ishora qilib turadi.</p>
+<blockquote>
+<p><strong>🔍 Jarayon:</strong> <code>u1-&gt;info()</code> chaqirilganda:
+1. Obyekt ichidagi <code>vptr</code> o'qiladi.
+2. <code>vptr</code> orqali <code>Student VTable</code> jadvaliga boriladi.
+3. Jadvaldan <code>info()</code>ning haqiqiy manzili olinadi va bajariladi.</p>
+</blockquote>
+<hr />
+<h2>8. Virtual Destruktorlar</h2>
+<p>Obyektni o'chirishda xotira "sizib chiqishi" (Memory Leak) oldini olish uchun virtual destruktorlar shart.</p>
+<h3>8.1. Muammo va Yechim</h3>
+<p>Agar ota klass destruktori <code>virtual</code> bo'lmasa, <code>delete u;</code> buyrug'i farzand klass destruktorini ishlatmaydi.</p>
+<pre><code class="language-cpp">class User {
+public:
+    virtual ~User() { // Har doim destruktorni virtual qiling!
+        cout &lt;&lt; &quot;User o'chirildi\n&quot;; 
+    }
+};
+</code></pre>
+<hr />
+<h2>9. Eng oddiy va amaliy misol: Shakllar (Shape)</h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;memory&gt;
+
+class Shakl {
+public:
+    virtual ~Shakl() = default;
+    virtual void chiz() const = 0; // Sof virtual funksiya
+    virtual double yuzaHisobla() const = 0;
+};
+
+class Doira : public Shakl {
+    double radius;
+public:
+    Doira(double r) : radius(r) {}
+    void chiz() const override { std::cout &lt;&lt; &quot;🟢 Doira chizildi\n&quot;; }
+    double yuzaHisobla() const override { return 3.14 * radius * radius; }
+};
+
+class Kvadrat : public Shakl {
+    double tomon;
+public:
+    Kvadrat(double t) : tomon(t) {}
+    void chiz() const override { std::cout &lt;&lt; &quot;🔲 Kvadrat chizildi\n&quot;; }
+    double yuzaHisobla() const override { return tomon * tomon; }
+};
+
+int main() {
+    std::vector&lt;std::unique_ptr&lt;Shakl&gt;&gt; shakllar;
+    shakllar.push_back(std::make_unique&lt;Doira&gt;(5.0));
+    shakllar.push_back(std::make_unique&lt;Kvadrat&gt;(4.0));
+
+    for (const auto&amp; s : shakllar) {
+        s-&gt;chiz();
+        std::cout &lt;&lt; &quot;Yuza: &quot; &lt;&lt; s-&gt;yuzaHisobla() &lt;&lt; &quot;\n&quot;;
+    }
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>🟢 Doira chizildi
+Yuza: 78.5
+🔲 Kvadrat chizildi
+Yuza: 16
+</code></pre><h1>10-bob. Abstrakt classlar va Interfeyslar orqali dastur dizaynini qurish.</h1>
+<blockquote>
+<p><strong>Abstrakt klasslar va Toza (Pure) virtual funksiyalar</strong> — bu OYDning (Obyektga Yo‘naltirilgan Dasturlash) "arxitektura" qismi hisoblanadi. Agar avvalgi mavzular kod yozish haqida bo'lsa, bu mavzu <strong>tizimni loyihalash</strong> haqida.</p>
+</blockquote>
+<hr />
+<h2>1. Abstraksiya falsafasi va ehtiyoj</h2>
+<h3>1.1. Abstraksiya nima? (Sodda tushuntirish)</h3>
+<p>Tasavvur qiling, siz universitet rektori sifatida buyruq beryapsiz: <em>"Barcha </em><em>foydalanuvchilar</em><em> tizimga kirishda o‘z parolini tasdiqlasin!"</em>.</p>
+<p>Bu yerda "Foydalanuvchi" (User) tushunchasi — bu <strong>abstraksiya</strong>.</p>
+<ul>
+<li>Haqiqiy hayotda siz ko‘chada shunchaki "Foydalanuvchi"ni uchratmaysiz.</li>
+<li>Siz yoki <strong>Talaba</strong>ni, yoki <strong>O‘qituvchi</strong>ni uchratasiz.</li>
+<li>"Foydalanuvchi" — bu umumiy g'oya, xolos. Uning vazifasi hamma uchun umumiy bo'lgan qoidalarni (masalan: ism, familiya, login) belgilab berishdir.</li>
+</ul>
+<h3>1.2. Nega bizga "noma'lum" klasslar kerak?</h3>
+<p>Sizda savol tug‘ilishi mumkin: <em>"Nega darrov Student klassini yozib qo‘ya qolmaymiz?"</em>.</p>
+<p><strong>Sababi:</strong> Agar bizda <code>User</code> degan umumiy tushuncha bo‘lmasa, biz har bir yangi turdagi odam (masalan, Admin, Mehmon, Kutubxonachi) uchun hamma narsani boshidan yozishimiz kerak bo‘ladi.</p>
+<p>Abstrakt klass bizga <strong>"Shartnoma"</strong> vazifasini o‘taydi. U aytadi: <em>"Agar sen ushbu universitet tizimida foydalanuvchi bo'lmoqchi bo'lsang, isming bo'lishi shart va albatta profil ma'lumotlarini ko'rsata olishing (info) shart!"</em>. Lekin u ma'lumotlar qanday ko'rinishda chiqishini o'zi belgilamaydi, buni farzandlariga qoldiradi.</p>
+<h3>1.3. Real hayotiy misol: Geometrik shakllar</h3>
+<p>Bu mavzuni tushunish uchun eng klassik misol — <strong>Shakl</strong> (Shape).</p>
+<ul>
+<li>Sizdan kimdir "Menga shakl chizib ber" deb so'rasa, siz to'xtab qolasiz. "Qanaqa shakl? Aylanami? Kvadratmi?".</li>
+<li>"Shakl" klassi o'z-o'zidan mavjud bo'la olmaydi. Siz shaklning yuzasini hisoblay olmaysiz, chunki uning formulasi yo'q.</li>
+<li>Lekin har qanday shaklning (aylana bo'ladimi, kvadratmi) <strong>yuzasi bo'lishi kerakligi</strong> aniq haqiqat.</li>
+</ul>
+<h3>1.4. Dasturlashdagi o‘rni</h3>
+<p>Abstrakt klasslar dastur arxitekturasini qurishda <strong>poydevor</strong> vazifasini bajaradi. Ular:
+1.  <strong>Standart o‘rnatadi:</strong> Hamma farzand klasslar bir xil metodlarga ega bo‘lishini ta’minlaydi.
+2.  <strong>Xatolikdan asraydi:</strong> Dasturchi adashib "umumiy foydalanuvchi" yaratib qo'ymasligini (chunki u hali kimligi aniq emas) ta'minlaydi.
+3.  <strong>Tizimni kengaytiradi:</strong> Keyinchalik yangi turdagi foydalanuvchi qo'shilsa, tizimning boshqa qismlarini o'zgartirish shart bo'lmaydi.</p>
+<blockquote>
+<p><strong>💡 Maslahat:</strong>
+Abstrakt klass — bu hali to‘liq bitmagan, lekin kelajakdagi barcha farzandlar amal qilishi kerak bo‘lgan <strong>yo‘riqnoma</strong>. U "Nima qilish kerak?" degan savolga javob beradi, lekin "Qanday qilishni?" farzandlarining o'ziga qo'yib beradi.</p>
+</blockquote>
+<hr />
+<h2>2. Toza virtual funksiyalar (Pure Virtual Functions)</h2>
+<p>Oddiy virtual funksiya va toza virtual funksiyaning farqi shundaki, toza virtual funksiyaning <strong>tanasi (body)</strong> bo‘lmaydi. U shunchaki: "Shunday funksiya bo‘lishi shart!" degan talabdir.</p>
+<h3>2.1. Sintaksis: Nega aynan <code>= 0</code>?</h3>
+<p>C++ yaratuvchisi Bjarne Stroustrup yangi kalit so‘z qo‘shib tilni murakkablashtirmaslik uchun, funksiyani nolga tenglab qo‘yish usulini tanlagan. Bu kompilyatorga: "Bu funksiyaning manzili hozircha yo‘q (nol)", deb aytishning bir yo‘li.</p>
+<p><strong>Umumiy sintaksis:</strong></p>
+<pre><code class="language-cpp">virtual qaytarish_turi funksiya_nomi(parametrlar) = 0;
+</code></pre>
+<h3>2.2. "Majburiyat" tushunchasi</h3>
+<p>Toza virtual funksiya — bu ota klassning o‘z farzandlariga qo‘ygan <strong>qat'iy talabi</strong>. Tasavvur qiling, <code>User</code> klassida <code>login()</code> degan funksiya bor.</p>
+<ul>
+<li><strong>Talaba</strong> login qilishi uchun ID-karta kerak.</li>
+<li><strong>O‘qituvchi</strong> login qilishi uchun esa Face-ID yoki maxsus token kerak.</li>
+<li><code>User</code> klassi hamma qanday login qilishini bilmaydi, shuning uchun u shunchaki: "Login funksiyasi bo‘lishi shart, uni har kim o‘zi uchun yozib olsin", deydi.</li>
+</ul>
+<h3>2.3. Amaliy kod: User klassi misolida</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// Bu klass endi &quot;Abstrakt&quot; hisoblanadi
+class User {
+public:
+    string name;
+
+    // Toza virtual funksiya (Pure virtual function)
+    virtual void login() = 0; 
+
+    void logout() { // Oddiy funksiya ham bo'lishi mumkin
+        cout &lt;&lt; name &lt;&lt; &quot; tizimdan chiqdi.&quot; &lt;&lt; endl;
+    }
+};
+
+class Student : public User {
+public:
+    void login() override {
+        cout &lt;&lt; &quot;Talaba ID-karta orqali tizimga kirdi.&quot; &lt;&lt; endl;
+    }
+};
+
+class Teacher : public User {
+public:
+    void login() override {
+        cout &lt;&lt; &quot;O'qituvchi login va parol orqali tizimga kirdi.&quot; &lt;&lt; endl;
+    }
+};
+</code></pre>
+<h3>2.4. Kompilyator nazorati</h3>
+<p>Toza virtual funksiyaning eng zo‘r tomoni — bu uning <strong>majburiyligidir</strong>. Agar siz <code>Student</code> klassini yaratib, lekin uning ichida <code>login()</code> funksiyasini yozishni (override qilishni) unutib qoldirsangiz, dastur <strong>ishga tushmaydi</strong>. Kompilyator sizga: <em>"Hoy, sen shartnomani buzyapsan! Student klassi login qila olmaydi!"</em> deb xato beradi.</p>
+<h3>2.5. Nega undan obyekt olib bo'lmaydi?</h3>
+<p>Agar siz <code>User u1;</code> deb yozmoqchi bo'lsangiz, C++ bunga ruxsat bermaydi.
+<strong>Mantiqan o'ylab ko'ring:</strong> Agar <code>u1.login()</code> deb chaqirsangiz, u nima qilishi kerak? Axir <code>User</code>ning ichida <code>login</code> funksiyasining kodi yo'q-ku! Shu sababli, toza virtual funksiyasi bor klassdan hech qachon obyekt yaratib bo'lmaydi.</p>
+<hr />
+<h2>3. Abstrakt klasslar (Abstract Classes)</h2>
+<p>Agar klassning ichida kamida bitta <strong>toza virtual funksiya</strong> (<code>= 0</code>) bo‘lsa, u avtomatik ravishda <strong>Abstrakt klass</strong> ga aylanadi. Bu shunchaki "yarim tayyor" klass bo‘lib, u mustaqil yashay olmaydi.</p>
+<h3>3.1. Abstrakt klassning asosiy xususiyatlari</h3>
+<p>Abstrakt klasslarning o‘ziga xos "oltin qoidalari" mavjud:
+*   <strong>Obyekt olib bo‘lmaydi:</strong> Siz <code>User u;</code> deb yozsangiz, kompilyator xato beradi. Chunki u "tugallanmagan" chizmadir.
+*   <strong>Ko‘rsatkich (Pointer) yaratish mumkin:</strong> Garchi obyekt olib bo‘lmasa-da, <code>User* uPtr;</code> deb yozish mumkin. Bu polimorfizmning asosi hisoblanadi.
+*   <strong>Oddiy a'zolarga ega bo‘lishi mumkin:</strong> Abstrakt klass faqat virtual funksiyalardan iborat bo‘lishi shart emas. Unda oddiy o‘zgaruvchilar (<code>string name</code>), konstruktorlar va oddiy metodlar bo‘lishi mumkin.</p>
+<h3>3.2. Abstrakt klass va Oddiy (Konkret) klass farqi</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Xususiyat</th>
+<th style="text-align: left;">Abstrakt Klass</th>
+<th style="text-align: left;">Oddiy (Konkret) Klass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Obyekt yaratish</strong></td>
+<td style="text-align: left;">Taqiqlangan</td>
+<td style="text-align: left;">Ruxsat etilgan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Toza virtual funksiya</strong></td>
+<td style="text-align: left;">Kamida bitta bo'lishi shart</td>
+<td style="text-align: left;">Bo'lmaydi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vorislik (Meros)</strong></td>
+<td style="text-align: left;">Asosan meros berish uchun</td>
+<td style="text-align: left;">Ham meros beradi, ham ishlatiladi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Maqsad</strong></td>
+<td style="text-align: left;">Umumiy qolip (shartnoma) yaratish</td>
+<td style="text-align: left;">To'liq funksionallikni ta'minlash</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3. Nega abstrakt klassda o'zgaruvchilar bo'lishi mumkin?</h3>
+<p>Tasavvur qiling, bizda <code>Student</code> va <code>Teacher</code> bor. Ularning ikkalasida ham <code>ism</code> va <code>yosh</code> degan ma'lumotlar bor. Biz bu ma'lumotlarni har birida alohida yozib o'tirmaslik uchun abstrakt <code>User</code> klassiga joylashtiramiz.</p>
+<blockquote>
+<p><strong>⚠️ Muhim eslatma:</strong>
+Abstrakt klass o'zining "farzandlari" uchun umumiy ma'lumotlarni saqlaydigan <strong>omborxona</strong> vazifasini ham bajaradi.</p>
+</blockquote>
+<h3>3.4. Abstrakt klass konstruktori</h3>
+<p>Savol tug‘iladi: <em>"Agar abstrakt klassdan obyekt olib bo‘lmasa, unga konstruktor nega kerak?"</em>
+Javob oddiy: Farzand klass (<code>Student</code>) yaratilayotgan vaqtda, u o‘zining ota klassidagi o‘zgaruvchilarni (masalan, <code>name</code>) initsializatsiya qilishi uchun ota klass konstruktori baribir chaqiriladi.</p>
+<pre><code class="language-cpp">class User {
+public:
+    string name;
+    User(string n) : name(n) {} // Konstruktor mavjud
+    virtual void login() = 0;   // Toza virtual funksiya
+};
+
+class Student : public User {
+public:
+    Student(string n) : User(n) {} // Otaning konstruktorini chaqirish
+
+    void login() override {
+        cout &lt;&lt; name &lt;&lt; &quot; talaba sifatida kirdi.&quot; &lt;&lt; endl;
+    }
+};
+</code></pre>
+<hr />
+<h2>4. Vorislik va majburiyatlar</h2>
+<p>Abstrakt klass bilan ishlashda vorislik (inheritance) shunchaki xususiyatlarni ko‘chirib olish emas, balki <strong>mas’uliyatni bo‘yinga olish</strong> hisoblanadi.</p>
+<h3>4.1. "Shartnomani imzolash" qoidasi</h3>
+<p>Dasturlash tilida aytganda: Agar biror klass abstrakt klassdan meros olsa, u ota klassdagi <strong>barcha</strong> toza virtual funksiyalarni qayta yozishi (implement/override qilishi) shart.</p>
+<p>Buni real hayotdagi litsenziya shartnomasiga o'xshatish mumkin. Agar siz "Universitet Foydalanuvchisi" bo'lmoqchi bo'lsangiz, tizim qo'ygan "Login qilish" va "Profilni ko'rsatish" talablarini bajarishingiz shart.</p>
+<h3>4.2. Majburiyat bajarilmasa nima bo'ladi?</h3>
+<p>Agar farzand klass ota klassdagi toza virtual funksiyani qayta yozmasa, u ham <strong>abstrakt klass</strong> bo'lib qolaveradi. Bu degani, o'sha farzand klassdan ham obyekt olib bo'lmaydi.</p>
+<pre><code class="language-cpp">class User { // Abstrakt
+public:
+    virtual void login() = 0;
+    virtual void showRole() = 0;
+};
+
+class Student : public User { 
+public:
+    void login() override { cout &lt;&lt; &quot;Talaba login qildi.&quot; &lt;&lt; endl; }
+    // DIQQAT: showRole() funksiyasi yozilmadi!
+};
+
+// ... main ichida ...
+// Student s; // ❌ Xatolik! Student ham abstrakt klass hisoblanadi.
+</code></pre>
+<hr />
+<h2>5. C++ da Interfeyslar (Interfaces)</h2>
+<p>C++ tilida boshqa tillardan (masalan, Java yoki C#) farqli o'laroq, <code>interface</code> degan maxsus kalit so'z mavjud emas. Biroq, biz <strong>Abstrakt klasslar</strong> yordamida interfeys tushunchasini mukammal darajada amalga oshira olamiz.</p>
+<h3>5.1. Interfeys nima? (Eng oliy darajadagi abstraksiya)</h3>
+<p>Interfeys — bu shunday klasski, unda:
+1.  Barcha funksiyalar <strong>toza virtual</strong> (<code>= 0</code>) bo'ladi.
+2.  Hech qanday o'zgaruvchi (field) bo'lmaydi (faqat metodlar).
+3.  Hech qanday funksiyaning tanasi (body) bo'lmaydi.</p>
+<p>Interfeys — bu shunchaki <strong>"Xulq-atvor qolipi"</strong>. U obyektning "kim" ekanligini emas, balki "nima qila olishini" belgilaydi.</p>
+<h3>5.2. Nega C++ da interfeys kalit so'zi yo'q?</h3>
+<p>C++ yaratuvchilari tilni ortiqcha murakkablashtirmaslikka qaror qilishgan. Abstrakt klasslar mexanizmi shunchalik kuchliki, u interfeys vazifasini ham bemalol bajara oladi. Shuning uchun C++ dasturchilari interfeys klasslarining nomini ko'pincha <strong>"I"</strong> harfi bilan boshlashadi (masalan, <code>IPayment</code>, <code>IDatabase</code>).</p>
+<h3>5.3. Amaliy misol: To'lov tizimi (IPayment)</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// INTERFEYS
+class IPayment {
+public:
+    virtual void pay(double amount) = 0; 
+    virtual string getStatus() = 0;      
+    virtual ~IPayment() {}               // Virtual destruktor shart!
+};
+
+class PaymeProvider : public IPayment {
+public:
+    void pay(double amount) override {
+        cout &lt;&lt; amount &lt;&lt; &quot; so'm Payme orqali to'landi.&quot; &lt;&lt; endl;
+    }
+    string getStatus() override { return &quot;Payme: To'lov muvaffaqiyatli.&quot;; }
+};
+
+class ClickProvider : public IPayment {
+public:
+    void pay(double amount) override {
+        cout &lt;&lt; amount &lt;&lt; &quot; so'm Click orqali o'tkazildi.&quot; &lt;&lt; endl;
+    }
+    string getStatus() override { return &quot;Click: SMS tasdiqlash kutilmoqda.&quot;; }
+};
+</code></pre>
+<hr />
+<h2>6. Amaliy loyiha — "Universitet xizmatlari”</h2>
+<p>Ushbu bobda biz o‘rgangan barcha nazariy bilimlarimizni bitta butun tizimga jamlaymiz.</p>
+<h3>6.1. Arxitektura: <code>BaseService</code> abstrakt klassi</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+// ABSTRAKT KLASS
+class BaseService {
+protected:
+    string serviceName;
+public:
+    BaseService(string name) : serviceName(name) {}
+
+    virtual void executeAction() = 0; 
+    virtual void showStatus() = 0;
+
+    virtual ~BaseService() {
+        cout &lt;&lt; serviceName &lt;&lt; &quot; xizmati yopildi.&quot; &lt;&lt; endl;
+    }
+
+    string getName() { return serviceName; }
+};
+</code></pre>
+<h3>6.2. Xizmatlarni amalga oshirish (Realizatsiya)</h3>
+<pre><code class="language-cpp">class LibraryService : public BaseService {
+public:
+    LibraryService() : BaseService(&quot;Kutubxona&quot;) {}
+    void executeAction() override { cout &lt;&lt; &quot;[Kutubxona]: Kitob ijaraga berildi.&quot; &lt;&lt; endl; }
+    void showStatus() override { cout &lt;&lt; &quot;[Status]: Kutubxonada 5000 ta kitob mavjud.&quot; &lt;&lt; endl; }
+};
+
+class CafeteriaService : public BaseService {
+public:
+    CafeteriaService() : BaseService(&quot;Oshxona&quot;) {}
+    void executeAction() override { cout &lt;&lt; &quot;[Oshxona]: Talaba tushlik sotib oldi.&quot; &lt;&lt; endl; }
+    void showStatus() override { cout &lt;&lt; &quot;[Status]: Oshxona ochiq. Menyu: Palov, Sho'rva.&quot; &lt;&lt; endl; }
+};
+</code></pre>
+<h3>6.3. Polimorfizmning kuchi: Xizmatlarni boshqarish</h3>
+<pre><code class="language-cpp">int main() {
+    vector&lt;BaseService*&gt; universityServices;
+    universityServices.push_back(new LibraryService());
+    universityServices.push_back(new CafeteriaService());
+
+    cout &lt;&lt; &quot;--- Universitet xizmatlari ishga tushdi ---&quot; &lt;&lt; endl;
+
+    for (BaseService* service : universityServices) {
+        cout &lt;&lt; &quot;\nXizmat nomi: &quot; &lt;&lt; service-&gt;getName() &lt;&lt; endl;
+        service-&gt;showStatus();   
+        service-&gt;executeAction();
+    }
+
+    cout &lt;&lt; &quot;\n--- Xizmatlarni tozalash ---&quot; &lt;&lt; endl;
+    for (BaseService* service : universityServices) {
+        delete service;
+    }
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>--- Universitet xizmatlari ishga tushdi ---
+
+Xizmat nomi: Kutubxona
+[Status]: Kutubxonada 5000 ta kitob mavjud.
+[Kutubxona]: Kitob ijaraga berildi.
+
+Xizmat nomi: Oshxona
+[Status]: Oshxona ochiq. Menyu: Palov, Sho'rva.
+[Oshxona]: Talaba tushlik sotib oldi.
+
+--- Xizmatlarni tozalash ---
+Kutubxona xizmati yopildi.
+Oshxona xizmati yopildi.
+</code></pre>
+<blockquote>
+<p><strong>📝 Topshiriq:</strong>
+Yuqoridagi kodga <code>ITSupportService</code> klassini qo'shing. U ham <code>BaseService</code>dan meros olsin va o'zining "Kompyuterlarni sozlash" funksiyasini bajarsin.</p>
+</blockquote><h1>11-bob. Funksiya va Class shablonlari (Templates)</h1>
+<p>C++ dasturlash tilida <strong>shablonlar (templates)</strong> — bu bir xil mantiqiy algoritmni turli ma'lumot turlari bilan ishlatish imkonini beradigan kuchli mexanizmdir. Shablonlar yordamida dasturchi bir marta umumiy kod yozadi va kompilyator kerakli tiplarga moslashtirilgan nusxalarni avtomatik ravishda yaratib beradi. Shablonlar zamonaviy C++ ning eng muhim xususiyatlaridan biri bo'lib, STL (Standard Template Library) to'liq shablonlar asosida qurilgan.</p>
+<hr />
+<h2>1. Shablonlarga kirish</h2>
+<h3>1.1. Muammo: nima uchun shablonlar kerak?</h3>
+<p>Dasturlash jarayonida ko'pincha bir xil mantiqiy amalni turli ma'lumot turlari uchun bajarish zaruriyati tug'iladi. Masalan, ikkita sonning kattasini topish funksiyasi <code>int</code>, <code>double</code>, <code>float</code> turlari uchun bir xil ishlaydi - faqat tur nomi farq qiladi.</p>
+<p>Shablonlar bo'lmagan holatda dasturchi har bir tur uchun alohida funksiya yozishga majbur bo'ladi (Kodni takrorlash):</p>
+<pre><code class="language-cpp">// int uchun
+int maksimal(int a, int b) { return (a &gt; b) ? a : b; }
+
+// double uchun
+double maksimal(double a, double b) { return (a &gt; b) ? a : b; }
+</code></pre>
+<p>Bu yondashuv <strong>DRY (Don't Repeat Yourself)</strong> tamoyiliga zid bo'lib, xatolik ehtimolini oshiradi va kengaytirishni qiyinlashtiradi.</p>
+<h3>1.2. Shablon tushunchasi va <code>template &lt;typename T&gt;</code> sintaksisi</h3>
+<p>Shablon yordamida dasturchi algoritmni <strong>ma'lumot turidan mustaqil (type-independent)</strong> holda bir marta yozadi.</p>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+T maksimal(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+</code></pre>
+<p>Bu yerda:
+*   <code>template</code> — kompilyatorga "bu shablon" ekanligini bildiruvchi kalit so'z.
+*   <code>&lt;typename T&gt;</code> — <code>T</code> bu <strong>tip parametri</strong> (type parameter). U har qanday ma'lumot turini ifodalash uchun xizmat qiladigan "joy egallash belgisi" (placeholder) dir.</p>
+<blockquote>
+<p><strong>💡 Maslahat:</strong>
+<code>typename</code> va <code>class</code> kalit so'zlari shablon parametri e'lonida <strong>mutlaqo bir xil</strong> ma'noni anglatadi. Zamonaviy uslubda <code>typename</code> ishlatish ko'proq tavsiya etiladi.</p>
+</blockquote>
+<hr />
+<h2>2. Funksiya shablonlari (Function Templates)</h2>
+<h3>2.1. Funksiya shablonining ishlash mexanizmi</h3>
+<p>Funksiya shabloni — bu kompilyatorga berilgan "retsept" dir. Kompilyator dastur kodida shu shablon qaysi turlar bilan chaqirilganini tekshiradi va har bir tur uchun alohida funksiya nusxasini generatsiya qiladi. Bu jarayon <strong>shablon instantsiyalash (template instantiation)</strong> deb ataladi.</p>
+<h3>2.2. Birinchi misol: <code>swap</code>, <code>max</code>, <code>min</code> funksiyalari</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+void almashtiruv(T &amp;a, T &amp;b) {
+    T vaqtinchalik = a;
+    a = b;
+    b = vaqtinchalik;
+}
+
+int main() {
+    int x = 5, y = 10;
+    almashtiruv(x, y);  // T = int
+    cout &lt;&lt; &quot;Keyin: x=&quot; &lt;&lt; x &lt;&lt; &quot;, y=&quot; &lt;&lt; y &lt;&lt; endl;
+
+    double d1 = 3.14, d2 = 2.71;
+    almashtiruv(d1, d2); // T = double
+    cout &lt;&lt; &quot;Kattasi: &quot; &lt;&lt; (d1 &gt; d2 ? d1 : d2) &lt;&lt; endl;
+
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Keyin: x=10, y=5
+Kattasi: 3.14
+</code></pre>
+<h3>2.3. Argument deduction — kompilyator T tipini qanday aniqlaydi?</h3>
+<p>Kompilyator funksiyaga berilgan argumentlar turidan <code>T</code> ning haqiqiy turini <strong>avtomatik ravishda aniqlash</strong> (Template Argument Deduction) qobiliyatiga ega.</p>
+<blockquote>
+<p><strong>⚠️ Diqqat:</strong> Agar bir funksiyada ikki parametr bo'lsa va ularning turlari har xil bo'lsa (masalan, <code>int</code> va <code>double</code>), kompilyator <code>T</code> ni aniqlay olmay xato beradi. Bunday holda <strong>aniq tip ko'rsatish</strong> kerak: <code>qoshish&lt;double&gt;(5, 2.5)</code>.</p>
+</blockquote>
+<h3>2.4. Bir nechta shablon parametrlari</h3>
+<pre><code class="language-cpp">template &lt;typename T, typename U&gt;
+void chiqar(T birinchi, U ikkinchi) {
+    cout &lt;&lt; birinchi &lt;&lt; &quot; va &quot; &lt;&lt; ikkinchi &lt;&lt; endl;
+}
+</code></pre>
+<hr />
+<h2>3. Class shablonlari (Class Templates)</h2>
+<p>Class shabloni kompilyatorga butun boshli sinfni (o'zgaruvchilar va metodlari bilan) umumlashtirishga imkon beradi.</p>
+<h3>3.1. Birinchi misol: <code>Quti&lt;T&gt;</code> — universal saqlash sinfi</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+class Quti {
+    T qiymat;
+public:
+    Quti(T q) : qiymat(q) {}
+    T ochish() const { return qiymat; }
+    void yangilash(T yangi) { qiymat = yangi; }
+};
+
+int main() {
+    Quti&lt;int&gt; butunSonQuti(42);
+    Quti&lt;string&gt; matnQuti(&quot;Salom Dunyo&quot;);
+
+    cout &lt;&lt; &quot;Son: &quot; &lt;&lt; butunSonQuti.ochish() &lt;&lt; endl;
+    cout &lt;&lt; &quot;Matn: &quot; &lt;&lt; matnQuti.ochish() &lt;&lt; endl;
+
+    return 0;
+}
+</code></pre>
+<h3>3.2. Non-type (qiymat) shablon parametrlari</h3>
+<p>Shablon parametri faqat tip emas, balki aniq <strong>qiymat</strong> (konstanta) ham bo'lishi mumkin.</p>
+<pre><code class="language-cpp">template &lt;typename T, int Hajm&gt;
+class StatikMassiv {
+    T elementlar[Hajm]; 
+    int joriy = 0;
+public:
+    void qoshish(T el) { if (joriy &lt; Hajm) elementlar[joriy++] = el; }
+};
+
+// Ishlatilishi:
+// StatikMassiv&lt;int, 5&gt; sonlar;
+</code></pre>
+<hr />
+<h2>4. Shablonlarni ixtisoslashtirish (Template Specialization)</h2>
+<p>Ba'zan ma'lum bir tur uchun (masalan, <code>const char*</code> satrlari uchun) umumiy mantiq to'g'ri kelmasligi mumkin. Bunda <strong>ixtisoslashtirilgan versiya</strong> yoziladi.</p>
+<pre><code class="language-cpp">// Umumiy shablon
+template &lt;typename T&gt;
+class Printer {
+public:
+    static void chop(T v) { cout &lt;&lt; &quot;[Umumiy] &quot; &lt;&lt; v &lt;&lt; endl; }
+};
+
+// bool uchun to'liq ixtisoslashtirish
+template &lt;&gt;
+class Printer&lt;bool&gt; {
+public:
+    static void chop(bool v) { cout &lt;&lt; &quot;[Bool] &quot; &lt;&lt; (v ? &quot;TRUE&quot; : &quot;FALSE&quot;) &lt;&lt; endl; }
+};
+</code></pre>
+<hr />
+<h2>5. Shablonlar bilan ishlashda muhim qoidalar</h2>
+<h3>5.1. Shablonlar va header fayllar (.h)</h3>
+<blockquote>
+<p><strong>⚠️ Muhim qoida:</strong>
+Oddiy sinflardan farqli o'laroq, <strong>shablon kodi to'liq header (.h) faylda yozilishi kerak.</strong> Chunki kompilyator shablonni instantsiyalash uchun uning to'liq ta'rifini ko'rishi shart. Agar realizatsiyani <code>.cpp</code> faylda qoldirsangiz, linker xatosi (undefined reference) yuz beradi.</p>
+</blockquote>
+<h3>5.2. <code>static</code> a'zolar shablon klasslarda</h3>
+<p>Shablon sinfda <code>static</code> a'zo e'lon qilinsa, <strong>har bir instantsiya (masalan, int va double) o'zining alohida static nusxasiga</strong> ega bo'ladi.</p>
+<hr />
+<h2>6. STL (Standard Template Library)</h2>
+<p><strong>STL</strong> — C++ standart kutubxonasining asosiy qismi bo'lib, u <strong>to'liq shablonlar asosida</strong> qurilgan.
+*   <strong>Konteynerlar:</strong> <code>vector&lt;T&gt;</code>, <code>list&lt;T&gt;</code>, <code>map&lt;K,V&gt;</code>
+*   <strong>Algoritmlar:</strong> <code>sort()</code>, <code>find()</code>, <code>count()</code></p>
+<hr />
+<h2>7. Amaliy loyiha: <code>Stack&lt;T&gt;</code> (Universal Stek)</h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;typename T, int MaxHajm = 100&gt;
+class Stack {
+    T elementlar[MaxHajm];
+    int tepa = -1;
+public:
+    bool boshmi() const { return tepa == -1; }
+    void push(const T&amp; el) { if (tepa &lt; MaxHajm-1) elementlar[++tepa] = el; }
+    void pop() { if (!boshmi()) tepa--; }
+    T top() const { return boshmi() ? T() : elementlar[tepa]; }
+};
+
+int main() {
+    Stack&lt;int, 5&gt; sonStek;
+    sonStek.push(10); sonStek.push(20);
+    cout &lt;&lt; &quot;Tepa: &quot; &lt;&lt; sonStek.top() &lt;&lt; endl; // 20
+    return 0;
+}
+</code></pre>
+<hr />
+<h2>8. Xulosa va tavsiyalar</h2>
+<h3>8.1. Funksiya vs Class shablonlari</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Xususiyat</th>
+<th style="text-align: left;">Funksiya shabloni</th>
+<th style="text-align: left;">Class shabloni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Maqsad</strong></td>
+<td style="text-align: left;">Bitta funksiyani umumlashtirish</td>
+<td style="text-align: left;">Butun sinfni umumlashtirish</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tip aniqlash</strong></td>
+<td style="text-align: left;">Avtomatik (Argument deduction)</td>
+<td style="text-align: left;">Aniq ko'rsatish kerak (C++17 gacha)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ixtisoslashtirish</strong></td>
+<td style="text-align: left;">To'liq ixtisoslash</td>
+<td style="text-align: left;">Ham to'liq, ham qisman</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2. Mustaqil mashqlar</h3>
+<ol>
+<li><strong>📝 Mashq (Oson):</strong> <code>minimum</code> va <code>maximum</code> shablonlarini yozing.</li>
+<li><strong>📝 Mashq (O'rta):</strong> <code>Massiv&lt;T, N&gt;</code> shablon sinfini yarating. Unda <code>qoshish()</code>, <code>hajm()</code> va <code>chiqar()</code> metodlari bo'lsin.</li>
+<li><strong>📝 Mashq (Murakkab):</strong> <code>Dictionary&lt;K, V&gt;</code> shablon sinfini yarating (kalit-qiymat to'plami).</li>
+</ol><h1>12-bob. Xatoliklar bilan ishlash. try, catch, throw.</h1>
+<p>C++ dasturlash tilida <strong>xatoliklar bilan ishlash (exception handling)</strong> — bu dastur ijrosi davomida kutilmagan holatlar yuzaga kelganida dasturning to'xtab qolishi yoki noto'g'ri natija berishining oldini olish uchun mo'ljallangan mexanizmdir. Bu mexanizm <code>try</code>, <code>catch</code> va <code>throw</code> kalit so'zlari orqali amalga oshiriladi.</p>
+<hr />
+<h2>1. Xatoliklar bilan ishlashga kirish</h2>
+<h3>1.1. Muammo: dasturda xatoliklar nima uchun yuzaga keladi?</h3>
+<p>Xatoliklarning eng ko'p uchraydigan turlari:
+*   <strong>Foydalanuvchi xatoligi:</strong> Noto'g'ri ma'lumot kiritish (masalan, yosh o'rniga harf kiritish).
+*   <strong>Mantiqiy xatolik:</strong> Nolga bo'lish, massiv chegarasidan chiqish.
+*   <strong>Resurs xatoligi:</strong> Fayl topilmasligi, xotira yetishmasligi.</p>
+<h3>1.2. Exception mexanizmi — zamonaviy yechim</h3>
+<p>C++ ning exception (istisno) mexanizmi uchta kalit so'zga asoslanadi:
+*   <strong><code>throw</code></strong> — xatolik sodir bo'lganda istisno "otish" (tashlash).
+*   <strong><code>try</code></strong> — xatolik yuzaga kelishi mumkin bo'lgan kodni "kuzatish".
+*   <strong><code>catch</code></strong> — otilgan istisnoni "ushlash" va qayta ishlash.</p>
+<blockquote>
+<p><strong>💡 Eslatma:</strong>
+Bu mexanizmning eng muhim afzalligi — <strong>asosiy dastur mantiqini xatolarni qayta ishlash mantiqidan ajratib qo'yishi</strong>dir.</p>
+</blockquote>
+<hr />
+<h2>2. <code>try</code>, <code>catch</code>, <code>throw</code> operatorlari</h2>
+<h3>2.1. Asosiy sintaksis</h3>
+<pre><code class="language-cpp">try {
+    // Xato yuzaga kelishi mumkin bo'lgan kod
+    if (xato_sharti) throw qiymat; 
+}
+catch (tur o'zgaruvchi) {
+    // Istisnoni qayta ishlash
+}
+</code></pre>
+<h3>2.2. Birinchi to'liq amaliy misol</h3>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+double xavfsizBolish(int a, int b) {
+    if (b == 0) throw string(&quot;Xato: Nolga bo'lib bo'lmaydi!&quot;);
+    return (double)a / b;
+}
+
+int main() {
+    try {
+        int x = 10, y = 0;
+        cout &lt;&lt; xavfsizBolish(x, y) &lt;&lt; endl;
+    }
+    catch (const string &amp;xabar) {
+        cout &lt;&lt; &quot;[XATO] &quot; &lt;&lt; xabar &lt;&lt; endl;
+    }
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>[XATO] Xato: Nolga bo'lib bo'lmaydi!
+</code></pre>
+<hr />
+<h2>3. Exception mexanizmining chuqurroq jihatlari</h2>
+<h3>3.1. Stack Unwinding (Stek bo'shatilishi)</h3>
+<p>Istisno otilganda, dastur <code>throw</code> nuqtasidan <code>catch</code> blokigacha bo'lgan barcha lokal o'zgaruvchilarning <strong>destruktorlarini avtomatik chaqiradi</strong>.</p>
+<pre><code class="language-cpp">class Resurs {
+public:
+    Resurs(string n) { cout &lt;&lt; &quot;Yaratildi: &quot; &lt;&lt; n &lt;&lt; endl; }
+    ~Resurs() { cout &lt;&lt; &quot;O'chirildi: &quot; &lt;&lt; n &lt;&lt; endl; }
+};
+</code></pre>
+<blockquote>
+<p><strong>🏆 Oltin qoida:</strong>
+Stack Unwinding resurslarning (xotira, fayllar) to'g'ri bo'shatilishini ta'minlaydi. Shu sababli, har doim <strong>RAII</strong> printsipiga amal qiling.</p>
+</blockquote>
+<hr />
+<h2>4. Standart xatolik turlari (<code>&lt;stdexcept&gt;</code>)</h2>
+<p>C++ standart kutubxonasi tayyor xatolik ierarxiyasini taqdim etadi:</p>
+<ul>
+<li><strong><code>std::logic_error</code></strong>: <code>invalid_argument</code>, <code>out_of_range</code>, <code>length_error</code>.</li>
+<li><strong><code>std::runtime_error</code></strong>: <code>overflow_error</code>, <code>underflow_error</code>.</li>
+</ul>
+<h3>4.1. Polimorf ushlash</h3>
+<p>Barcha standart istisnolar <code>std::exception</code> dan meros olgani uchun, ularni bitta <code>catch</code> bloki bilan ushlash mumkin:</p>
+<pre><code class="language-cpp">catch (const std::exception &amp;e) {
+    cout &lt;&lt; &quot;Xato: &quot; &lt;&lt; e.what() &lt;&lt; endl;
+}
+</code></pre>
+<hr />
+<h2>5. Custom (maxsus) xatolik sinflari</h2>
+<p>O'z loyihangizga xos xatolik turlarini yaratish uchun <code>std::exception</code> dan meros olish tavsiya etiladi.</p>
+<pre><code class="language-cpp">#include &lt;exception&gt;
+
+class BankXatosi : public std::exception {
+    const char* what() const noexcept override {
+        return &quot;Bank amaliyotida xatolik: Balans yetarli emas!&quot;;
+    }
+};
+</code></pre>
+<hr />
+<h2>6. Eng yaxshi amaliyotlar</h2>
+<ol>
+<li><strong><code>noexcept</code></strong>: Hech qanday istisno otmaydigan funksiyalarni <code>noexcept</code> bilan belgilang.</li>
+<li><strong>Referens bilan ushlash</strong>: Istisnolarni doimo <strong>const reference</strong> (<code>const &amp;</code>) bilan ushlang (<strong>Object Slicing</strong> muammosini oldini olish uchun).</li>
+<li><strong>Destruktorda throw</strong>: Destruktor ichida hech qachon <code>throw</code> ishlatmang!</li>
+</ol>
+<hr />
+<h2>7. Xulosa va tavsiyalar</h2>
+<h3>7.1. Qiyosiy jadval</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Xususiyat</th>
+<th style="text-align: left;">Qaytarish kodlari (return)</th>
+<th style="text-align: left;">Exception mexanizmi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>O'qilishi</strong></td>
+<td style="text-align: left;">Past (har joyda if)</td>
+<td style="text-align: left;">Yuqori (kod toza)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Xavfsizlik</strong></td>
+<td style="text-align: left;">Xatoni unutish oson</td>
+<td style="text-align: left;">Ushlanmasa dastur to'xtaydi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Konstruktor</strong></td>
+<td style="text-align: left;">Ishlamaydi</td>
+<td style="text-align: left;">Mukammal ishlaydi</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2. Mustaqil mashqlar</h3>
+<ol>
+<li><strong>📝 Mashq (Oson):</strong> Foydalanuvchi nolga bo'lishga urinsa <code>invalid_argument</code> otuvchi dastur yozing.</li>
+<li><strong>📝 Mashq (O'rta):</strong> <code>Massiv</code> sinfida <code>operator[]</code> uchun <code>out_of_range</code> istisnosini qo'shing.</li>
+<li><strong>📝 Mashq (Qiyin):</strong> Bank tizimi uchun <code>BalansYetarliEmas</code> maxsus xatolik sinfini yarating.</li>
+</ol><h1>13-bob. Ketma-ket konteynerlar: std::vector, std::list, std::deque</h1>
+<p>C++ standart kutubxonasining eng muhim qismlaridan biri — <strong>STL (Standard Template Library)</strong> konteynerlaridir. Konteynerlar ma'lumotlarni xotirada saqlash va boshqarish uchun mo'ljallangan shablon sinflaridir. </p>
+<p>Ushbu bobda biz uchta asosiy <strong>ketma-ket konteyner</strong> — <code>std::vector</code>, <code>std::list</code> va <code>std::deque</code> ning ichki tuzilishini, xotiradagi joylashuvini va ishlash tezligi farqlarini batafsil ko'rib chiqamiz.</p>
+<hr />
+<h2>1. Ketma-ket konteynerlarga kirish</h2>
+<h3>1.1. Konteyner nima?</h3>
+<p>Dasturlashda <strong>konteyner</strong> — bu bir nechta ma'lumotlarni bitta obyekt ichida tartibli saqlash imkonini beradigan ma'lumotlar tuzilmasidir.</p>
+<h3>1.2. Uchta asosiy ketma-ket konteyner</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Konteyner</th>
+<th style="text-align: left;">Ichki tuzilishi</th>
+<th style="text-align: left;">Asosiy xususiyati</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>std::vector</code></strong></td>
+<td style="text-align: left;">Dinamik massiv</td>
+<td style="text-align: left;">Tez murojaat, oxirga tez qo'shish</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>std::list</code></strong></td>
+<td style="text-align: left;">Ikki tomonlama bog'langan ro'yxat</td>
+<td style="text-align: left;">Istalgan joyga tez qo'shish/o'chirish</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>std::deque</code></strong></td>
+<td style="text-align: left;">Blokli dinamik massiv</td>
+<td style="text-align: left;">Ikkala uchdan tez qo'shish</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>💡 Maslahat:</strong>
+Odatdagi holatlarda <code>vector</code> (90% hollarda eng to'g'ri tanlov) dan boshlang. Agar boshiga tez-tez qo'shish kerak bo'lsa <code>deque</code>, o'rtaga tez-tez qo'shish kerak bo'lsa <code>list</code> ni tanlang.</p>
+</blockquote>
+<hr />
+<h2>2. <code>std::vector</code> — Dinamik massiv</h2>
+<p><code>std::vector</code> — bu hajmini dastur ishlash vaqtida avtomatik o'zgartira oladigan dinamik massivdir.</p>
+<h3>2.1. Xotirada joylashuvi: uzluksiz xotira bloki</h3>
+<p><code>vector</code> ning barcha elementlari xotirada <strong>uzluksiz (contiguous)</strong> joylashadi.</p>
+<pre><code class="language-text">Uzluksiz xotira bloki
+┌────┬────┬────┬────┬────┬────┬────┐
+│ 10 │ 20 │ 30 │ 40 │ 50 │    │    │
+└────┴────┴────┴────┴────┴────┴────┘
+↑                        ↑         ↑
+begin()                  size=5   capacity=7
+</code></pre>
+<h3>2.2. <code>size()</code> va <code>capacity()</code> farqi</h3>
+<ul>
+<li><strong><code>size()</code></strong> — vektor ichida hozirda mavjud elementlar soni.</li>
+<li><strong><code>capacity()</code></strong> — qo'shimcha xotira ajratmasdan sig'adigan elementlar soni.</li>
+</ul>
+<blockquote>
+<p><strong>⚠️ Muhim qoida:</strong>
+Qachonki <code>size == capacity</code> bo'lganda yangi element qo'shilsa, <strong>Reallocation</strong> (xotirani qayta ajratish) sodir bo'ladi. Bu jarayonda barcha elementlar yangi joyga ko'chiriladi, bu esa vaqt talab qiladi.</p>
+</blockquote>
+<hr />
+<h2>3. <code>std::list</code> — Bog'langan ro'yxat</h2>
+<p><code>std::list</code> elementlari xotirada tarqoq joylashadi va bir-biri bilan ko'rsatkichlar orqali bog'lanadi.</p>
+<h3>3.1. Xotira modeli</h3>
+<pre><code class="language-text">┌─────────┐    ┌─────────┐    ┌─────────┐
+│ prev: ∅ │    │ prev: ──┼───→│ prev: ──┼───→
+│ data: 10│←───┼─next    │←───┼─next    │
+│ next: ──┼───→│ data: 20│    │ data: 30│
+└─────────┘    └─────────┘    └─────────┘
+ (0x1A00)       (0x2F40)       (0x8B20)
+</code></pre>
+<p><strong>Afzalligi:</strong> O'rtaga yoki boshiga element qo'shish O(1) vaqt oladi.
+<strong>Kamchiligi:</strong> Elementga indeks orqali murojaat qilib bo'lmaydi (<code>v[i]</code> ishlamaydi).</p>
+<hr />
+<h2>4. <code>std::deque</code> — Ikki tomonlama navbat</h2>
+<p><code>std::deque</code> (Double-Ended Queue) ikkala uchidan O(1) vaqtda qo'shish/o'chirish imkonini beradi.</p>
+<h3>4.1. Blokli tuzilma</h3>
+<pre><code class="language-text">Markaziy xarita (Map)
+┌─────┬─────┬─────┐
+│ ptr │ ptr │ ptr │
+└──┼──┴──┼──┴──┼──┘
+   ↓     ↓     ↓
+┌────┐ ┌────┐ ┌────┐
+│ 10 │ │ 30 │ │ 50 │
+│ 20 │ │ 40 │ │    │
+└────┘ └────┘ └────┘
+</code></pre>
+<hr />
+<h2>5. Ishlash tezligi farqlari (Big-O)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Operatsiya</th>
+<th style="text-align: left;">vector</th>
+<th style="text-align: left;">list</th>
+<th style="text-align: left;">deque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tasodifiy murojaat <code>[i]</code></strong></td>
+<td style="text-align: left;">O(1)</td>
+<td style="text-align: left;">O(n)</td>
+<td style="text-align: left;">O(1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Boshiga qo'shish</strong></td>
+<td style="text-align: left;">O(n)</td>
+<td style="text-align: left;">O(1)</td>
+<td style="text-align: left;">O(1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Oxirga qo'shish</strong></td>
+<td style="text-align: left;">O(1)*</td>
+<td style="text-align: left;">O(1)</td>
+<td style="text-align: left;">O(1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Kesh samadorligi</strong></td>
+<td style="text-align: left;">Eng yaxshi</td>
+<td style="text-align: left;">Eng yomon</td>
+<td style="text-align: left;">Yaxshi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Amaliy loyiha — Talabalar ro'yxati</h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;list&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+
+struct Talaba {
+    string ism;
+    double gpa;
+};
+
+int main() {
+    // VECTOR: GPA bo'yicha saralash uchun qulay
+    vector&lt;Talaba&gt; v = {{&quot;Ali&quot;, 3.8}, {&quot;Vali&quot;, 3.5}, {&quot;Sami&quot;, 4.0}};
+    sort(v.begin(), v.end(), [](const Talaba &amp;a, const Talaba &amp;b) {
+        return a.gpa &gt; b.gpa;
+    });
+
+    // LIST: O'rtaga tez qo'shish uchun qulay
+    list&lt;Talaba&gt; l = {{&quot;Ali&quot;, 3.8}, {&quot;Vali&quot;, 3.5}};
+    l.push_front({&quot;Nodira&quot;, 3.9});
+
+    cout &lt;&lt; &quot;Vektor birinchi: &quot; &lt;&lt; v[0].ism &lt;&lt; endl;
+    cout &lt;&lt; &quot;List birinchi: &quot; &lt;&lt; l.front().ism &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>Vektor birinchi: Sami
+List birinchi: Nodira
+</code></pre>
+<hr />
+<h2>7. Xulosa va topshiriqlar</h2>
+<ol>
+<li><strong>📝 Mashq (Oson):</strong> <code>vector&lt;int&gt;</code> yarating, 10 ta son qo'shing va saralang.</li>
+<li><strong>📝 Mashq (O'rta):</strong> <code>list&lt;string&gt;</code> yordamida "Undo" tarixi tizimini yarating.</li>
+<li><strong>📝 Mashq (Qiyin):</strong> <code>deque&lt;int&gt;</code> yordamida harakatlanuvchi oyna (sliding window) maksimalini toping.</li>
+</ol><h1>14-bob. Assotsiativ konteynerlar: std::map, std::set, std::pair.</h1>
+<p>C++ standart kutubxonasida <strong>assotsiativ konteynerlar</strong> — bu ma'lumotlarni <strong>kalit (key)</strong> asosida tartiblab saqlaydigan va juda tez qidirish imkonini beradigan ma'lumotlar tuzilmalaridir. Ketma-ket konteynerlardan (<code>vector</code>, <code>list</code>) farqli o'laroq, assotsiativ konteynerlarda elementlar qo'shilish tartibida emas, balki <strong>kalit bo'yicha avtomatik tartiblangan</strong> holda saqlanadi.</p>
+<hr />
+<h2>1. Assotsiativ konteynerlarga kirish</h2>
+<h3>1.1. Ketma-ket va assotsiativ konteynerlar farqi</h3>
+<p>Ketma-ket konteynerlarda elementlar <strong>dasturchi qo'shgan tartibda</strong> saqlanadi. Assotsiativ konteynerlarda esa elementlar <strong>kalit qiymati bo'yicha avtomatik tartiblanadi</strong>.</p>
+<p>Buni hayotiy misolga o'xshatish mumkin: ketma-ket konteyner — bu kitoblarni javonga qo'ygan tartibda saqlaydigan javon. Assotsiativ konteyner esa — kutubxona katalogi: kitoblar muallif ismi yoki mavzu bo'yicha avtomatik tartiblanadi.</p>
+<h3>1.2. Assotsiativ konteynerlar tasnifi</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Guruh</th>
+<th style="text-align: left;">Konteynerlar</th>
+<th style="text-align: left;">Ichki tuzilishi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tartiblangan (Ordered)</strong></td>
+<td style="text-align: left;"><code>set</code>, <code>map</code>, <code>multiset</code>, <code>multimap</code></td>
+<td style="text-align: left;"><strong>Red-Black Tree</strong> (O(log n))</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tartiblanmagan (Unordered)</strong></td>
+<td style="text-align: left;"><code>unordered_set</code>, <code>unordered_map</code></td>
+<td style="text-align: left;"><strong>Hash Table</strong> (O(1) o'rtacha)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. <code>std::pair</code> — Juftlik tuzilmasi</h2>
+<p><code>std::pair</code> — bu ikki xil turdagi qiymatni bitta obyektda saqlash uchun mo'ljallangan qurilish blokidir.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::pair&lt;std::string, int&gt; talaba(&quot;Ali&quot;, 20);
+    std::cout &lt;&lt; talaba.first &lt;&lt; &quot; yoshi: &quot; &lt;&lt; talaba.second &lt;&lt; std::endl;
+    return 0;
+}
+</code></pre>
+<hr />
+<h2>3. <code>std::set</code> — Noyob elementlar to'plami</h2>
+<p><code>std::set</code> elementlarni <strong>tartiblangan va takrorlanmas</strong> holda saqlaydi.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;set&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::set&lt;std::string&gt; kurslar = {&quot;Fizika&quot;, &quot;Matematika&quot;, &quot;Dasturlash&quot;, &quot;Fizika&quot;};
+
+    // &quot;Fizika&quot; faqat bir marta saqlanadi va alifbo tartibida chiqadi
+    for (const auto&amp; k : kurslar) {
+        std::cout &lt;&lt; &quot; - &quot; &lt;&lt; k &lt;&lt; std::endl;
+    }
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code> - Dasturlash
+ - Fizika
+ - Matematika
+</code></pre>
+<hr />
+<h2>4. <code>std::map</code> — Kalit-qiymat lug'ati</h2>
+<p><code>std::map</code> ma'lumotlarni <strong>kalit-qiymat juftliklari</strong> sifatida saqlaydi. Kalitlar noyob bo'lishi shart.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::map&lt;std::string, std::string&gt; telefonlar;
+    telefonlar[&quot;Ali&quot;] = &quot;+998901234567&quot;;
+    telefonlar[&quot;Vali&quot;] = &quot;+998907654321&quot;;
+
+    std::cout &lt;&lt; &quot;Ali ning raqami: &quot; &lt;&lt; telefonlar[&quot;Ali&quot;] &lt;&lt; std::endl;
+    return 0;
+}
+</code></pre>
+<blockquote>
+<p><strong>⚠️ Muhim qoida:</strong>
+<code>map</code>da <code>operator[]</code> kalit mavjud bo'lmasa, <strong>yangi element yaratadi</strong> va unga default qiymat beradi. Faqat tekshirish uchun <code>find()</code> yoki <code>count()</code> metodlaridan foydalaning.</p>
+</blockquote>
+<hr />
+<h2>5. Qidiruv va Saralash algoritmlari</h2>
+<h3>5.1. <code>std::sort()</code></h3>
+<p>Faqat <strong>Random Access Iterator</strong> ni qo'llab-quvvatlaydigan konteynerlar (<code>vector</code>, <code>deque</code>) uchun ishlaydi. Vaqt murakkabligi: <strong>O(n log n)</strong>.</p>
+<h3>5.2. <code>std::binary_search()</code></h3>
+<p>Faqat <strong>tartiblangan</strong> konteynerlarda ishlaydi. Vaqt murakkabligi: <strong>O(log n)</strong>.</p>
+<h3>5.3. Konteynerning o'z <code>find()</code> metodi</h3>
+<p><code>set</code> va <code>map</code> da qidirish uchun doimo ularning o'z <code>find()</code> metodidan foydalaning (O(log n)), chunki u umumiy <code>std::find()</code> (O(n)) dan ancha tezroq.</p>
+<hr />
+<h2>6. Amaliy loyiha — Telefon daftarchasi</h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::map&lt;std::string, std::string&gt; daftar;
+
+    daftar[&quot;Politsiya&quot;] = &quot;102&quot;;
+    daftar[&quot;Tez yordam&quot;] = &quot;103&quot;;
+    daftar[&quot;Yong'in xavfsizligi&quot;] = &quot;101&quot;;
+
+    std::cout &lt;&lt; &quot;=== Shoshilinch raqamlar ===&quot; &lt;&lt; std::endl;
+    for (const auto&amp; [nomi, raqam] : daftar) {
+        std::cout &lt;&lt; nomi &lt;&lt; &quot;: &quot; &lt;&lt; raqam &lt;&lt; std::endl;
+    }
+
+    return 0;
+}
+</code></pre>
+<p><strong>🖥 Natija:</strong></p>
+<pre><code>=== Shoshilinch raqamlar ===
+Politsiya: 102
+Tez yordam: 103
+Yong'in xavfsizligi: 101
+</code></pre>
+<hr />
+<h2>7. Xulosa va topshiriqlar</h2>
+<ol>
+<li><strong>📝 Mashq (Oson):</strong> <code>std::set&lt;int&gt;</code> yarating, unga takroriy sonlar qo'shing va noyob elementlar sonini chiqaring.</li>
+<li><strong>📝 Mashq (O'rta):</strong> <code>std::map&lt;string, int&gt;</code> yordamida lug'at yarating va elementlarni kalit bo'yicha qidiring.</li>
+<li><strong>📝 Mashq (Qiyin):</strong> Matndagi so'zlarning uchrash sonini hisoblovchi dastur yozing.</li>
+</ol><h1>15-bob. C++ da zamonaviy GUI yaratish. Qt va Windows Forms.</h1>
+<p>C++ dasturlash tilida <strong>grafik foydalanuvchi interfeysi (GUI)</strong> yaratish — bu dasturiy ta'minotni foydalanuvchilarga qulay va vizual tarzda taqdim etishning asosiy usullaridan biridir. Ushbu bobda biz C++ da GUI yaratishning ikki asosiy texnologiyasi — <strong>Qt freymvorki</strong> va <strong>Windows Forms (C++/CLI)</strong> ni ko'rib chiqamiz.</p>
+<hr />
+<h2>1. GUI dasturlashga kirish</h2>
+<h3>1.1. GUI nima?</h3>
+<p><strong>GUI (Graphical User Interface)</strong> — bu foydalanuvchi dastur bilan oynalar, tugmalar va menyular orqali muloqot qiladigan interfeys turi. </p>
+<h3>1.2. C++ da GUI yaratish vositalari</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Vosita</th>
+<th style="text-align: left;">Platforma</th>
+<th style="text-align: left;">Xususiyati</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Qt</strong></td>
+<td style="text-align: left;">Windows, Mac, Linux, Mobile</td>
+<td style="text-align: left;">Eng mashhur, kross-platform</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>wxWidgets</strong></td>
+<td style="text-align: left;">Windows, Mac, Linux</td>
+<td style="text-align: left;">Native ko'rinish</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Windows Forms</strong></td>
+<td style="text-align: left;">Faqat Windows</td>
+<td style="text-align: left;">.NET platformasi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Qt freymvorkiga kirish</h2>
+<p>Qt — bu dunyodagi eng kuchli kross-platform freymvorklardan biri bo'lib, bitta kod bazasi bilan barcha operatsion tizimlar uchun ilova yaratish imkonini beradi.</p>
+<h3>2.1. Signal va Slot mexanizmi — Qt ning yuragi</h3>
+<p>Bu mexanizm ob'yektlar o'rtasidagi aloqani boshqaradi:
+*   <strong>Signal</strong> — biror hodisa sodir bo'lganda (masalan, tugma bosilganda) chiqariladigan xabar.
+*   <strong>Slot</strong> — signalga javoban chaqiriladigan funksiya.</p>
+<pre><code class="language-cpp">// Zamonaviy sintaksis (C++11)
+connect(button, &amp;QPushButton::clicked, this, &amp;MainWindow::handleButtonClick);
+</code></pre>
+<h3>2.2. Birinchi Qt dasturi</h3>
+<pre><code class="language-cpp">#include &lt;QApplication&gt;
+#include &lt;QLabel&gt;
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+
+    QLabel label(&quot;Salom, Qt!&quot;);
+    label.resize(200, 100);
+    label.show();
+
+    return app.exec(); // Hodisalar davrini (Event Loop) boshlash
+}
+</code></pre>
+<hr />
+<h2>3. Qt Widgets — Asosiy elementlar</h2>
+<ul>
+<li><strong><code>QPushButton</code></strong>: Oddiy tugma.</li>
+<li><strong><code>QLineEdit</code></strong>: Bir qatorli matn kiritish maydoni.</li>
+<li><strong><code>QLabel</code></strong>: Matn yoki rasm ko'rsatish yorlig'i.</li>
+<li><strong><code>QTableWidget</code></strong>: Ma'lumotlarni jadval ko'rinishida ko'rsatish.</li>
+</ul>
+<hr />
+<h2>4. Layout (Joylashtirish) tizimlari</h2>
+<p>Oyna o'lchami o'zgarganda elementlar buzilib ketmasligi uchun <strong>Layout</strong>lardan foydalaniladi:
+*   <strong><code>QVBoxLayout</code></strong>: Vertikal joylashtirish.
+*   <strong><code>QHBoxLayout</code></strong>: Gorizontal joylashtirish.
+*   <strong><code>QGridLayout</code></strong>: To'r (setka) ko'rinishida joylashtirish.</p>
+<hr />
+<h2>5. Xotira boshqaruvi: Parent-Child ierarxiyasi</h2>
+<p>Qt da ob'yektga "ota" (parent) berilsa, ota o'chirilganda uning barcha "bolalari" ham avtomatik o'chiriladi. Bu xotira sizib chiqishini (memory leak) oldini oladi.</p>
+<pre><code class="language-cpp">QPushButton *btn = new QPushButton(&quot;Bos&quot;, parentWidget); // btn avtomatik boshqariladi
+</code></pre>
+<hr />
+<h2>6. Windows Forms (C++/CLI)</h2>
+<p>Bu freymvork faqat Windows platformasida .NET texnologiyasi orqali ishlaydi.</p>
+<pre><code class="language-cpp">// C++/CLI orqali tugma yaratish
+Button^ tugma = gcnew Button();
+tugma-&gt;Text = L&quot;Bosing&quot;;
+</code></pre>
+<hr />
+<h2>7. Amaliy loyiha — Talabalar boshqaruv tizimi</h2>
+<p>Ushbu bobning amaliy qismida biz <code>QTableWidget</code> yordamida talabalar ro'yxatini qo'shish, o'chirish va qidirish imkonini beruvchi to'liq ilova yaratishni o'rganamiz. (To'liq kod master faylning texnik qismida keltirilgan).</p>
+<hr />
+<h2>8. Xulosa va tavsiyalar</h2>
+<h3>8.1. Eng ko'p yo'l qo'yiladigan xatolar</h3>
+<ol>
+<li><strong><code>Q_OBJECT</code></strong>: Signal-slot ishlamayotgan bo'lsa, sinf ichida ushbu makros borligini tekshiring.</li>
+<li><strong>Bloklash</strong>: Og'ir hisob-kitoblarni asosiy oqimda (UI thread) bajarmang, aks holda interfeys "muzlab" qoladi.</li>
+</ol>
+<h3>8.2. Mustaqil mashqlar</h3>
+<ol>
+<li><strong>📝 Mashq (Oson):</strong> Foydalanuvchi ismini so'rab, unga salom beruvchi oyna yarating.</li>
+<li><strong>📝 Mashq (O'rta):</strong> Oddiy kalkulyator (qo'shish va ayirish) ilovasini yarating.</li>
+<li><strong>📝 Mashq (Qiyin):</strong> Ma'lumotlarni JSON faylga saqlaydigan vazifalar ro'yxati (To-Do List) ilovasini yarating.</li>
+</ol><h1>Xulosa</h1>
+<p>Ushbu kitob orqali biz C++ dasturlash tilining eng muhim va professional dasturchi bilishi shart bo‘lgan mavzularini ko‘rib chiqdik. Biz shunchaki kod yozishni emas, balki <strong>tizimli fikrlashni</strong>, obyektlar orqali muammolarni hal qilishni va zamonaviy kutubxonalar bilan ishlashni o‘rgandik.</p>
+<p>Dasturlash — bu doimiy o‘rganish jarayoni. Ushbu kitobda berilgan bilimlar siz uchun poydevor vazifasini o‘taydi. Keyingi qadam sifatida sizga real loyihalar ustida ishlashni, ochiq manbali (open-source) dasturlarda ishtirok etishni va doimiy ravishda yangi standartlarni (C++20, C++23) kuzatib borishni tavsiya qilamiz.</p>
+<p>Esingizda bo‘lsin, eng yaxshi dasturchi — bu ko‘p kod yozadigan emas, balki muammoni eng sodda va samarali yo‘l bilan hal qila oladigan insondir.</p>
+<h1>Foydalanilgan adabiyotlar va manbalar</h1>
+<ol>
+<li><strong>Stroustrup, B.</strong> (2013). <em>The C++ Programming Language</em> (4th Edition). Addison-Wesley.</li>
+<li><strong>Lippman, S. B., Lajoie, J., &amp; Moo, B. E.</strong> (2012). <em>C++ Primer</em> (5th Edition). Addison-Wesley.</li>
+<li><strong>Meyers, S.</strong> (2014). <em>Effective Modern C++</em>. O'Reilly Media.</li>
+<li><strong>C++ Reference Documentation</strong> — <a href="https://cppreference.com">cppreference.com</a></li>
+<li><strong>Standard C++ Foundation</strong> — <a href="https://isocpp.org">isocpp.org</a></li>
+<li><strong>Qt Documentation</strong> — <a href="https://doc.qt.io">doc.qt.io</a></li>
+<li><strong>Notion</strong> platformasidagi mualliflik dars materiallari.</li>
+</ol>
+    </div>
+</div>
+
+</body>
+</html>

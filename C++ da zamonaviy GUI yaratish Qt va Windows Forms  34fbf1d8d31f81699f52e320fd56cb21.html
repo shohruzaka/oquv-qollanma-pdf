@@ -1,0 +1,1379 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>C++ da zamonaviy GUI yaratish. Qt va Windows Forms (C++/CLI)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="34fbf1d8-d31f-8169-9f52-e320fd56cb21" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/construction-crane_green.svg"/></div><h1 class="page-title" dir="auto">C++ da zamonaviy GUI yaratish. Qt va Windows Forms (C++/CLI)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="d9e62b64-3d0a-4e8e-a138-503b3fb42261" class="">C++ dasturlash tilida <strong>grafik foydalanuvchi interfeysi (GUI)</strong> yaratish — bu dasturiy ta&#x27;minotni foydalanuvchilarga qulay va vizual tarzda taqdim etishning asosiy usullaridan biridir. Zamonaviy operatsion tizimlar, mobil ilovalar va veb-xizmatlar — barchasi GUI orqali ishlaydi. Ushbu qo&#x27;llanmada biz C++ da GUI yaratishning ikki asosiy texnologiyasi — <strong>Qt freymvorki</strong> (asosiy fokus) va <strong>Windows Forms (C++/CLI)</strong> ni batafsil ko&#x27;rib chiqamiz.</p></div><div style="display:contents" dir="auto"><hr id="66ec088a-2c08-4ac2-b91b-332cc309f3fa"/></div><div style="display:contents" dir="auto"><h1 id="886fa299-081c-4c53-8f0f-e16e4f3d9bf6" class="">1-bob. GUI dasturlashga kirish</h1></div><div style="display:contents" dir="auto"><h2 id="3ad16337-96f9-4f1c-baf7-67661ac56004" class="">1.1. GUI nima? CLI vs GUI farqi</h2></div><div style="display:contents" dir="auto"><p id="4b01d11b-f86c-427d-9932-7d58bfcc25d9" class=""><strong>GUI (Graphical User Interface)</strong> — bu foydalanuvchi dastur bilan oynalar, tugmalar, menyular va boshqa vizual elementlar orqali muloqot qiladigan interfeys turi. <strong>CLI (Command Line Interface)</strong> dan farqli o&#x27;laroq, GUI da foydalanuvchi buyruqlarni yoddan yozishi shart emas — u sichqoncha bilan tugmalarni bosadi, menyulardan tanlaydi va ma&#x27;lumotlarni maxsus maydonlarga kiritadi.</p></div><div style="display:contents" dir="auto"><p id="5dff4c8f-d22c-4147-9da6-b2e38482f2dc" class="">Har ikki interfeys turining o&#x27;z afzalliklari bor. CLI tez ishlaydi, avtomatlashtirish uchun qulay va kam resurs talab qiladi. GUI esa intuitiv, o&#x27;rganish oson va vizual ma&#x27;lumotlarni ko&#x27;rsatishda juda samarali. Zamonaviy dasturlashda ko&#x27;pchilik foydalanuvchilarga mo&#x27;ljallangan ilovalar GUI asosida quriladi.</p></div><div style="display:contents" dir="auto"><h2 id="1cadd951-8c6e-46e2-a740-31d8fa9aae93" class="">1.2. C++ da GUI yaratish vositalari</h2></div><div style="display:contents" dir="auto"><p id="46daf770-eaa1-419f-be92-f1b9c65dadf5" class="">C++ tilida GUI yaratish uchun bir nechta freymvork va kutubxonalar mavjud:</p></div><div style="display:contents" dir="ltr"><table id="1f6c7fd8-c8a3-450c-aea0-1d55451a1837" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="81805f34-693e-4b0f-8f62-777c5ad046ea"><td id="HZ~K" class=""><strong>Vosita</strong></td><td id="r&lt;nw" class=""><strong>Platforma</strong></td><td id="c&gt;Ep" class=""><strong>Xususiyati</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="14fe2fe0-d5b7-4578-8c4a-4dcbef35fc1b"><td id="HZ~K" class=""><strong>Qt</strong></td><td id="r&lt;nw" class="">Windows, macOS, Linux, Mobile</td><td id="c&gt;Ep" class="">Eng mashhur, kross-platform, boy ekotizim</td></tr></div><div style="display:contents" dir="ltr"><tr id="a96d315c-1903-479c-8437-4b05c6acf653"><td id="HZ~K" class=""><strong>wxWidgets</strong></td><td id="r&lt;nw" class="">Windows, macOS, Linux</td><td id="c&gt;Ep" class="">Native ko&#x27;rinish, bepul</td></tr></div><div style="display:contents" dir="ltr"><tr id="9c29509a-2d8a-4f6b-bcce-d83872477188"><td id="HZ~K" class=""><strong>GTK+</strong></td><td id="r&lt;nw" class="">Linux (asosan), Windows</td><td id="c&gt;Ep" class="">GNOME ish stoli asosi</td></tr></div><div style="display:contents" dir="ltr"><tr id="c2ee4fcb-5943-4ec0-93c4-1498c275b706"><td id="HZ~K" class=""><strong>FLTK</strong></td><td id="r&lt;nw" class="">Windows, macOS, Linux</td><td id="c&gt;Ep" class="">Juda yengil va tez</td></tr></div><div style="display:contents" dir="ltr"><tr id="7a0792f2-d013-4a1d-9066-022eb086976d"><td id="HZ~K" class=""><strong>Windows Forms (C++/CLI)</strong></td><td id="r&lt;nw" class="">Faqat Windows</td><td id="c&gt;Ep" class="">.NET platformasi, faqat Microsoft</td></tr></div><div style="display:contents" dir="ltr"><tr id="47bd7d68-0e02-437e-8941-ec627cd0f82f"><td id="HZ~K" class=""><strong>Dear ImGui</strong></td><td id="r&lt;nw" class="">Barcha platformalar</td><td id="c&gt;Ep" class="">O&#x27;yin va vositalar uchun (Immediate Mode)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="e1b36362-f135-4805-a91f-19c5675e3006" class="">1.3. Nima uchun Qt eng mashhur tanlov?</h2></div><div style="display:contents" dir="auto"><p id="61118d58-7d95-4fcd-a4df-d625b171aed1" class="">Qt bir nechta muhim sabablarga ko&#x27;ra C++ GUI dasturlashda <strong>standart de-fakto</strong> hisoblanadi:</p></div><div style="display:contents" dir="auto"><ul id="254ade07-da89-426b-8714-8b3d3cbaa50a" class="bulleted-list"><li style="list-style-type:disc"><strong>Kross-platform:</strong> Bitta kod bazasi bilan Windows, macOS, Linux, Android va iOS uchun ilova yaratish mumkin.</li></ul></div><div style="display:contents" dir="auto"><ul id="0ec2f03f-b124-4811-be74-2930c15acf20" class="bulleted-list"><li style="list-style-type:disc"><strong>Boy ekotizim:</strong> GUI dan tashqari tarmoq, ma&#x27;lumotlar bazasi, multimedia, 3D grafika va boshqa modullar mavjud.</li></ul></div><div style="display:contents" dir="auto"><ul id="b7da6d75-38bd-4872-8b65-faaa4667d731" class="bulleted-list"><li style="list-style-type:disc"><strong>Signal-Slot mexanizmi:</strong> Ob&#x27;yektlar o&#x27;rtasidagi aloqani boshqarishning elegant va xavfsiz usuli.</li></ul></div><div style="display:contents" dir="auto"><ul id="3ef8436a-08ee-493a-8ada-f27e5cc18c95" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt Creator IDE:</strong> Kuchli integratsiyalashgan dasturlash muhiti vizual interfeys dizayni bilan birga keladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="797e9880-cc59-4034-a7ca-f0cfcda7a6c3" class="bulleted-list"><li style="list-style-type:disc"><strong>Katta jamoa:</strong> Dunyodagi minglab kompaniyalar (Mercedes, LG, Bosch, AMD) Qt dan foydalanadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="ac9d7774-24b0-46b2-92a6-35cd62e2fe04" class="bulleted-list"><li style="list-style-type:disc"><strong>Ikki litsenziya:</strong> Ochiq kodli (GPLv3/LGPLv3) va tijorat litsenziyasi mavjud.</li></ul></div><div style="display:contents" dir="auto"><h2 id="31ba55f7-be6b-48a4-8e4e-b79665de8230" class="">1.4. Windows Forms (C++/CLI) qisqacha tavsifi</h2></div><div style="display:contents" dir="auto"><p id="e6d53936-7238-4141-b62b-05056c09cd8d" class="">Windows Forms — Microsoft ning .NET platformasi uchun mo&#x27;ljallangan GUI freymvorki. C++/CLI (Common Language Infrastructure) orqali ishlatiladi. U faqat Windows da ishlaydi va zamonaviy loyihalarda kamroq qo&#x27;llaniladi. Biz uni 10-bobda qisqacha ko&#x27;rib chiqamiz.</p></div><div style="display:contents" dir="auto"><hr id="aab272fb-15b4-4b22-9267-e3ada504543f"/></div><div style="display:contents" dir="auto"><h1 id="1ecec358-4a41-4226-8cdb-9301940c799a" class="">2-bob. Qt freymvorkiga kirish</h1></div><div style="display:contents" dir="auto"><h2 id="bc7ac5fb-a7b0-4639-a58b-15256f9df4d4" class="">2.1. Qt nima?</h2></div><div style="display:contents" dir="auto"><p id="ba517081-7743-4a3c-b052-616c843c790a" class=""><strong>Qt</strong> (&quot;kyut&quot; deb o&#x27;qiladi) — bu 1991-yilda Norvegiyada Haavard Nord va Eirik Chambe-Eng tomonidan yaratilgan kross-platform dasturlash freymvorkidir. Hozirda Qt Group (Finlyandiya) tomonidan rivojlantirilmoqda.</p></div><div style="display:contents" dir="auto"><p id="59ac31ba-15a7-4cc7-9aa3-387b13c868fb" class="">Qt ning ikki asosiy versiyasi:</p></div><div style="display:contents" dir="auto"><ul id="0b98f7de-2c40-4b38-952f-563768032141" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt 5</strong> — uzoq vaqt davomida standart bo&#x27;lgan barqaror versiya.</li></ul></div><div style="display:contents" dir="auto"><ul id="5ed78523-aa6c-43fc-bb61-1fa479179a4d" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt 6</strong> — zamonaviy versiya (C++17 talab qiladi), yangilangan arxitektura va yaxshilangan ishlash tezligi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="ded0163b-9ca2-4ecc-896d-81b4726eb784" class="">2.2. Qt ning asosiy xususiyatlari</h2></div><div style="display:contents" dir="auto"><p id="24d93c81-c608-410f-9798-0a92fd3deca0" class=""><strong>Kross-platform:</strong> Qt da yozilgan dastur turli operatsion tizimlarda qayta kompilyatsiya qilinib ishga tushiriladi. Bitta kod bazasi — ko&#x27;p platforma.</p></div><div style="display:contents" dir="auto"><p id="1806fdbd-6574-457d-ab2e-588329bff8a0" class=""><strong>Signal-Slot mexanizmi:</strong> Qt ning eng muhim innovatsiyasi. Ob&#x27;yektlar o&#x27;rtasidagi aloqani boshqarishning xavfsiz va moslashuvchan usuli. Masalan, tugma bosilganda (<code>signal</code>) ma&#x27;lum bir funksiya (<code>slot</code>) avtomatik chaqiriladi.</p></div><div style="display:contents" dir="auto"><p id="daa8a8d0-cfe2-4b61-9280-183b18e1c8b6" class=""><strong>Meta-Object System:</strong> Qt o&#x27;zining meta-ob&#x27;yekt tizimiga ega. Bu tizim C++ tiliga runtime da tip ma&#x27;lumotlarini olish (reflection), signal-slot mexanizmi va dinamik xususiyatlar kabi imkoniyatlarni qo&#x27;shadi.</p></div><div style="display:contents" dir="auto"><h2 id="716c9bb5-094d-4973-948c-e9f70ae2d70a" class="">2.3. Qt modullarining tuzilishi</h2></div><div style="display:contents" dir="auto"><p id="8b72d78b-43b4-4397-aa14-b2e704b3b767" class="">Qt juda ko&#x27;p modullardan iborat. Eng muhimlari:</p></div><div style="display:contents" dir="auto"><ul id="6da40048-354e-47eb-9088-05dcb54df963" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt Core</strong> — asosiy sinflar (<code>QObject</code>, <code>QString</code>, <code>QList</code>, hodisalar davri).</li></ul></div><div style="display:contents" dir="auto"><ul id="3e1ef449-6270-46c0-a67b-f59864ea3a7c" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt Widgets</strong> — klassik GUI elementlari (tugma, matn maydoni, jadval).</li></ul></div><div style="display:contents" dir="auto"><ul id="98572e69-149d-47ff-a61a-a6eaf6afd3ae" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt GUI</strong> — past darajadagi grafika (rendering, shriftlar, rasmlar).</li></ul></div><div style="display:contents" dir="auto"><ul id="be7ff0c0-889b-4368-998a-63a9d5691f30" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt Network</strong> — tarmoq bilan ishlash (HTTP, TCP, UDP).</li></ul></div><div style="display:contents" dir="auto"><ul id="5059a0ba-9668-48a8-bae8-c35a4c3f0fed" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt SQL</strong> — ma&#x27;lumotlar bazasi bilan ishlash.</li></ul></div><div style="display:contents" dir="auto"><ul id="228b5019-8a98-4f42-9508-a16a43615527" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt Multimedia</strong> — audio va video.</li></ul></div><div style="display:contents" dir="auto"><ul id="d31dacb0-dfef-4f55-bc68-9b5b0bea9baa" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt Quick/QML</strong> — deklarativ UI yaratish tili (zamonaviy mobil ilovalar uchun).</li></ul></div><div style="display:contents" dir="auto"><h2 id="aa7bd45c-11e6-4ec8-b96d-7017c906296d" class="">2.4. Qt o&#x27;rnatish</h2></div><div style="display:contents" dir="auto"><p id="dc511508-fa4b-476a-9606-70d320d7e9a4" class="">Qt ni o&#x27;rnatish uchun rasmiy saytdan (<a href="http://qt.io">qt.io</a>) <strong>Qt Online Installer</strong> ni yuklab olish kerak. U o&#x27;z ichiga oladi:</p></div><div style="display:contents" dir="auto"><ul id="0c3f89de-e235-4510-beef-e428129d1b7c" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt Creator</strong> — integratsiyalashgan dasturlash muhiti (IDE).</li></ul></div><div style="display:contents" dir="auto"><ul id="bb06df1a-eb6e-452e-a7e2-b5e91c29a980" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt kutubxonalari</strong> — kerakli versiya va modullar.</li></ul></div><div style="display:contents" dir="auto"><ul id="836b4e83-31ed-40a8-880e-cc48cc51d776" class="bulleted-list"><li style="list-style-type:disc"><strong>qmake yoki CMake</strong> — loyihani qurish (build) tizimlari.</li></ul></div><div style="display:contents" dir="auto"><ul id="9b98c00e-6818-4a6a-8f4a-6f0e16701ae6" class="bulleted-list"><li style="list-style-type:disc"><strong>Qt Designer</strong> — vizual interfeys yaratish vositasi.</li></ul></div><div style="display:contents" dir="auto"><p id="4a27b2e1-c45f-4cce-94df-25ec8ab1d5c7" class="">Qt Creator da yangi loyiha yaratish:</p></div><div style="display:contents" dir="auto"><ol type="1" id="8f2fdb5a-7b9e-4c61-b687-60de7898993e" class="numbered-list" start="1"><li><code>File → New Project → Application (Qt) → Qt Widgets Application</code></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="5a5bebc1-8c7e-417b-b6d4-94f576057f51" class="numbered-list" start="2"><li>Loyiha nomi va joylashuvini tanlash.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="fbed5e54-5b17-4608-8f7d-9ced96947279" class="numbered-list" start="3"><li>Build tizimini tanlash (qmake yoki CMake).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2fbbcaa3-092b-4e46-8e4d-f8f85b3c4127" class="numbered-list" start="4"><li>Kit (kompilyator) ni tanlash.</li></ol></div><div style="display:contents" dir="auto"><h2 id="fba9f322-8a23-4148-b6d7-9f79d35870d3" class="">2.5. Birinchi Qt loyiha — &quot;Salom Dunyo&quot;</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="c49dfdc2-6766-421d-bd33-0796d1c44d2e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;QApplication&gt;
+#include &lt;QLabel&gt;
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);  // Qt dasturini yaratish
+
+    QLabel label(&quot;Salom, Dunyo!&quot;);  // Matn yorlig&#x27;i
+    label.setStyleSheet(&quot;font-size: 24px; padding: 20px;&quot;);
+    label.show();  // Oynani ko&#x27;rsatish
+
+    return app.exec();  // Hodisalar davrini boshlash
+}</code></pre></div><div style="display:contents" dir="auto"><p id="69ea9e45-a6a0-4251-9c19-ed8363df95d4" class="">Bu dastur ekranda &quot;Salom, Dunyo!&quot; yozuvi bor kichik oyna ochadi. <code>app.exec()</code> hodisalar davrini (event loop) ishga tushiradi — bu oynani ochiq holda ushlab turadi va foydalanuvchi harakatlarini kuzatadi.</p></div><div style="display:contents" dir="auto"><hr id="c6f3db18-9626-4112-98c2-6a28868d5247"/></div><div style="display:contents" dir="auto"><h1 id="9a1d95ab-5815-47f9-bef7-c4442af167e4" class="">3-bob. Qt Core — asosiy tushunchalar</h1></div><div style="display:contents" dir="auto"><h2 id="92f657c0-8f81-4fc4-bfd8-3faaeb5d2ec3" class="">3.1. <code>QObject</code> — barcha Qt ob&#x27;yektlarning otasi</h2></div><div style="display:contents" dir="auto"><p id="20c1daf1-e9c1-491a-bc49-89e3b9444463" class=""><code>QObject</code> — Qt ning eng asosiy sinfi. Deyarli barcha Qt sinflari undan meros oladi. U quyidagi imkoniyatlarni beradi:</p></div><div style="display:contents" dir="auto"><ul id="e78a69b6-32e6-40ed-9a30-0e9846620ac2" class="bulleted-list"><li style="list-style-type:disc">Signal-Slot mexanizmi.</li></ul></div><div style="display:contents" dir="auto"><ul id="0ea00978-ca52-4f17-b40a-1bde8de1822e" class="bulleted-list"><li style="list-style-type:disc">Parent-Child (ota-bola) ierarxiyasi va avtomatik xotira boshqaruvi.</li></ul></div><div style="display:contents" dir="auto"><ul id="1612a7c7-b8af-4159-9d7f-60a52f4f4f81" class="bulleted-list"><li style="list-style-type:disc">Ob&#x27;yekt nomi va dinamik xususiyatlar.</li></ul></div><div style="display:contents" dir="auto"><ul id="04410d93-4f4b-4e72-acd9-22e82df318a4" class="bulleted-list"><li style="list-style-type:disc">Hodisalar (events) bilan ishlash.</li></ul></div><div style="display:contents" dir="auto"><h2 id="ba362fe0-38d4-4aa6-b0bf-6693e5663b90" class="">3.2. Signal va Slot mexanizmi — Qt ning yuragi</h2></div><div style="display:contents" dir="auto"><p id="84bc996e-e841-4856-a668-f1e66852cdd7" class="">Signal-Slot mexanizmi Qt ning eng muhim xususiyatidir. U ob&#x27;yektlar o&#x27;rtasidagi aloqani boshqaradi:</p></div><div style="display:contents" dir="auto"><ul id="5bdae581-9138-444f-bdbb-3229c7c10688" class="bulleted-list"><li style="list-style-type:disc"><strong>Signal</strong> — ob&#x27;yektda biror hodisa sodir bo&#x27;lganda chiqariladigan xabar. Masalan, tugma bosildi (<code>clicked</code>), matn o&#x27;zgardi (<code>textChanged</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="e14a7ced-9368-4b50-9c20-82450e88990a" class="bulleted-list"><li style="list-style-type:disc"><strong>Slot</strong> — signalga javoban chaqiriladigan funksiya. U oddiy C++ funksiyasiga o&#x27;xshaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="5c00f132-1757-4344-aee9-36c1cbdc9810" class="bulleted-list"><li style="list-style-type:disc"><code><strong>connect()</strong></code> — signal va slotni bir-biriga bog&#x27;laydi.</li></ul></div><div style="display:contents" dir="auto"><p id="b378ad52-5f7f-4f7b-82f8-4535385fb526" class="">Bu mexanizmni hayotiy misolga o&#x27;xshatish mumkin: signal — bu qo&#x27;ng&#x27;iroq tugmasi, slot — eshikni ochadigan harakat. Tugma bosilganda (signal) eshik ochildi (slot).</p></div><div style="display:contents" dir="auto"><h2 id="e2f357ec-58c9-406f-863e-8fcad3bc8e09" class="">3.3. <code>connect()</code> funksiyasining sintaksislari</h2></div><div style="display:contents" dir="auto"><p id="dd7c09a0-8cb0-48e2-9869-fdd2dc5a1adb" class=""><strong>Zamonaviy sintaksis (C++11, tavsiya etiladi):</strong></p></div><div style="display:contents" dir="auto"><pre id="7f1ab4ce-8f2f-4238-9ad8-dea4b0de7e90" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">connect(sender, &amp;SenderClass::signalName,
+        receiver, &amp;ReceiverClass::slotName);
+
+// Misol:
+connect(button, &amp;QPushButton::clicked,
+        this, &amp;MainWindow::buttonBosildi);</code></pre></div><div style="display:contents" dir="auto"><p id="ff9b5e79-306f-4af2-ace5-5a2bfc7eff52" class=""><strong>Lambda bilan (eng moslashuvchan):</strong></p></div><div style="display:contents" dir="auto"><pre id="167f216d-e622-4314-8afc-1aa349f17ec6" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">connect(button, &amp;QPushButton::clicked, [=]() {
+    qDebug() &lt;&lt; &quot;Tugma bosildi!&quot;;
+    label-&gt;setText(&quot;Bosildi!&quot;);
+});</code></pre></div><div style="display:contents" dir="auto"><p id="952431d8-8be8-4941-b7b1-1d3e533115ed" class=""><strong>Eski sintaksis (SIGNAL/SLOT makroslari):</strong></p></div><div style="display:contents" dir="auto"><pre id="eee2cffb-687a-434b-8db8-024ac1d3adbe" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Eski usul — tavsiya etilmaydi (kompilyatsiya vaqtida tekshirilmaydi)
+connect(button, SIGNAL(clicked()), this, SLOT(buttonBosildi()));</code></pre></div><div style="display:contents" dir="auto"><p id="c08007d1-31dc-4f76-a29b-5d59062405ff" class="">Zamonaviy sintaksis (funksiya ko&#x27;rsatkichi yoki lambda) afzalroq, chunki xatolar <strong>kompilyatsiya vaqtida</strong> aniqlanadi. Eski makros usulida esa xatolar faqat dastur ishlash vaqtida (runtime) aniqlanadi.</p></div><div style="display:contents" dir="auto"><h2 id="0eeb1f5b-915f-4547-a1e5-95353be33bfd" class="">3.4. <code>Q_OBJECT</code> makrosi va MOC</h2></div><div style="display:contents" dir="auto"><p id="750c456f-d0fe-4439-945d-c6e40202280a" class="">Signal va slotlardan foydalanish uchun sinf deklaratsiyasida <code>Q_OBJECT</code> makrosini yozish <strong>shart</strong>:</p></div><div style="display:contents" dir="auto"><pre id="3c9a2a39-53ab-4579-9488-bb5940bae0ac" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class MeningOynam : public QMainWindow {
+    Q_OBJECT  // Bu makrosiz signal-slot ISHLAMAYDI!
+
+public:
+    MeningOynam(QWidget *parent = nullptr);
+
+signals:
+    void malumotniBerish(const QString &amp;xabar);  // Signal
+
+private slots:
+    void tugmaBosildi();  // Slot
+};</code></pre></div><div style="display:contents" dir="auto"><p id="e2a22f99-fdb4-4790-9b36-6f8e38429c88" class=""><strong>MOC (Meta-Object Compiler)</strong> — Qt ning maxsus kompilyatori. U <code>Q_OBJECT</code> makrosini o&#x27;z ichiga olgan sinflarni qayta ishlab, signal-slot mexanizmi uchun zarur qo&#x27;shimcha kodni avtomatik generatsiya qiladi. Bu jarayon oddiy C++ kompilyatsiyasidan oldin bajariladi.</p></div><div style="display:contents" dir="auto"><h2 id="3f51abd8-5f1f-479d-963d-c6d84b4a6a6e" class="">3.5. Qt ning o&#x27;z ma&#x27;lumot turlari</h2></div><div style="display:contents" dir="auto"><p id="5cb1ef78-2905-4830-9d86-d9b8ea6289f8" class="">Qt o&#x27;zining konteyner va ma&#x27;lumot turlariga ega. Ular STL turlari bilan bir qatorda ishlatilishi mumkin:</p></div><div style="display:contents" dir="auto"><pre id="531e4354-69d0-4975-b737-117afe4a3cad" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QString — Unicode matnlar uchun
+QString ism = &quot;Salom&quot;;
+QString natija = QString(&quot;Baho: %1 ball&quot;).arg(95);
+
+// QList — dinamik ro&#x27;yxat (vector ga o&#x27;xshash)
+QList&lt;int&gt; sonlar = {10, 20, 30};
+sonlar.append(40);
+
+// QMap — kalit-qiymat lug&#x27;ati
+QMap&lt;QString, int&gt; yoshlar;
+yoshlar[&quot;Ali&quot;] = 20;
+yoshlar[&quot;Vali&quot;] = 22;
+
+// QStringList — satrlar ro&#x27;yxati
+QStringList mevalar = {&quot;Olma&quot;, &quot;Banan&quot;, &quot;Anor&quot;};</code></pre></div><div style="display:contents" dir="auto"><h2 id="14636782-277b-41a2-b069-ada29bc1e2de" class="">3.6. Xotira boshqaruvi: Parent-Child ierarxiyasi</h2></div><div style="display:contents" dir="auto"><p id="68032374-6e10-439a-8bd1-8afdf206b78e" class="">Qt da xotira boshqaruvining eng muhim xususiyati — <strong>Parent-Child ierarxiyasi</strong>. Agar ob&#x27;yektga &quot;ota&quot; (parent) berilsa, ota ob&#x27;yekt yo&#x27;q qilinganda uning barcha &quot;bolalari&quot; ham <strong>avtomatik yo&#x27;q qilinadi</strong>:</p></div><div style="display:contents" dir="auto"><pre id="6b8fce2a-7558-4e44-ba62-b53fcd732bd9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">QWidget *oyna = new QWidget;           // Ota
+QPushButton *tugma = new QPushButton(&quot;Bos&quot;, oyna);  // Bola
+QLabel *yorliq = new QLabel(&quot;Matn&quot;, oyna);           // Bola
+
+delete oyna;  // tugma va yorliq ham avtomatik o&#x27;chiriladi!</code></pre></div><div style="display:contents" dir="auto"><p id="6ab75670-fd53-4cdb-994a-b97b32cd2839" class="">Bu mexanizm tufayli Qt dasturlarida xotira sizishi (memory leak) xavfi ancha kam bo&#x27;ladi. <code>QWidget</code> lar doim parent bilan yaratiladi va faqat eng yuqori darajadagi oynani o&#x27;chirish kifoya.</p></div><div style="display:contents" dir="auto"><h2 id="a62bfdda-83a9-48c8-a474-d96d2fa7a1ef" class="">3.7. Event Loop — hodisalar davri</h2></div><div style="display:contents" dir="auto"><p id="080b28b9-4f03-41bc-9d3d-9436379e7d24" class=""><code>QApplication::exec()</code> <strong>hodisalar davrini (event loop)</strong> ishga tushiradi. Bu doimiy sikl bo&#x27;lib, u quyidagi ishlarni bajaradi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="a1756b5c-5a79-4bfd-b41e-7cb78beafdf1" class="numbered-list" start="1"><li>Foydalanuvchi harakatlarini kuzatadi (sichqoncha, klaviatura).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="52bb99a4-0ace-4a9a-9e76-89f5830693d9" class="numbered-list" start="2"><li>Taymerlar va tarmoq hodisalarini boshqaradi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="413b978f-c095-4cb0-95d6-512209bca067" class="numbered-list" start="3"><li>Oynalarni qayta chizadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="078e151d-34cf-4858-9d29-6884327386da" class="numbered-list" start="4"><li>Signallarni slot larga yetkazadi.</li></ol></div><div style="display:contents" dir="auto"><p id="62c994fd-e232-40dd-9af3-2dac7b6e985b" class="">Dastur <code>exec()</code> chaqirilganidan keyin shu siklda ishlaydi va foydalanuvchi oynani yopguncha davom etadi.</p></div><div style="display:contents" dir="auto"><hr id="ff97a247-d459-434a-b4fe-c412be65a014"/></div><div style="display:contents" dir="auto"><h1 id="441aebfb-fad0-45bc-9a97-e2b965f7170c" class="">4-bob. Qt Widgets — asosiy UI elementlari</h1></div><div style="display:contents" dir="auto"><h2 id="451e9507-2616-4dbd-909d-bc658413e5a7" class="">4.1. <code>QWidget</code> — barcha vizual elementlarning asosiy sinfi</h2></div><div style="display:contents" dir="auto"><p id="222b86a6-9b89-4fd5-9058-e3f2682c6baf" class="">Barcha ko&#x27;rinadigan UI elementlari <code>QWidget</code> sinfidan meros oladi. U elementning pozitsiyasi, o&#x27;lchami, ko&#x27;rinishi va hodisalarini boshqaradi.</p></div><div style="display:contents" dir="auto"><h2 id="227f52b1-7497-4024-9732-a19bef44a739" class="">4.2. Oyna yaratish</h2></div><div style="display:contents" dir="auto"><pre id="46323cc4-7060-4bcd-b447-d04bbc5a3336" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;QApplication&gt;
+#include &lt;QMainWindow&gt;
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+
+    QMainWindow oyna;
+    oyna.setWindowTitle(&quot;Mening dasturim&quot;);
+    oyna.resize(800, 600);  // 800x600 piksel
+    oyna.show();
+
+    return app.exec();
+}</code></pre></div><div style="display:contents" dir="auto"><p id="cc201aa0-1b2c-4dce-9f54-69a8f24625cd" class="">Qt da uchta asosiy oyna turi mavjud:</p></div><div style="display:contents" dir="auto"><ul id="c30bf32a-6ef8-4cdc-91a6-a0a02b3075d5" class="bulleted-list"><li style="list-style-type:disc"><code><strong>QWidget</strong></code> — eng oddiy oyna (bo&#x27;sh konteyner).</li></ul></div><div style="display:contents" dir="auto"><ul id="cd823da2-f3ed-4d5b-a810-8f36a7e50777" class="bulleted-list"><li style="list-style-type:disc"><code><strong>QMainWindow</strong></code> — to&#x27;liq dastur oynasi (menyu, toolbar, statusbar bilan).</li></ul></div><div style="display:contents" dir="auto"><ul id="51dc659b-9ca1-43e0-9b86-2aaa7e5fc31b" class="bulleted-list"><li style="list-style-type:disc"><code><strong>QDialog</strong></code> — dialog oynasi (ma&#x27;lumot so&#x27;rash, tasdiqlash uchun).</li></ul></div><div style="display:contents" dir="auto"><h2 id="a13168f2-6c57-4897-8b7a-bb0408d2701f" class="">4.3. Matn elementlari</h2></div><div style="display:contents" dir="auto"><pre id="02232933-8896-44c8-9f81-e2e1f5002597" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QLabel — matn yorlig&#x27;i (faqat ko&#x27;rsatish uchun)
+QLabel *yorliq = new QLabel(&quot;Ism kiriting:&quot;, this);
+
+// QLineEdit — bir qatorli matn kiritish
+QLineEdit *ismKiritish = new QLineEdit(this);
+ismKiritish-&gt;setPlaceholderText(&quot;Ismingizni yozing...&quot;);
+
+// QTextEdit — ko&#x27;p qatorli matn kiritish
+QTextEdit *matn = new QTextEdit(this);
+matn-&gt;setPlainText(&quot;Bu yerga yozing...&quot;);</code></pre></div><div style="display:contents" dir="auto"><h2 id="435a8bfa-d7c5-41a6-be13-ea4e46d8e4a2" class="">4.4. Tugmalar</h2></div><div style="display:contents" dir="auto"><pre id="1c4abfe2-9785-4e48-b13c-6a99cb828dbf" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QPushButton — oddiy tugma
+QPushButton *tugma = new QPushButton(&quot;Bosing&quot;, this);
+connect(tugma, &amp;QPushButton::clicked, [=]() {
+    qDebug() &lt;&lt; &quot;Tugma bosildi!&quot;;
+});
+
+// QCheckBox — belgilash katakchasi
+QCheckBox *belgi = new QCheckBox(&quot;Roziman&quot;, this);
+connect(belgi, &amp;QCheckBox::stateChanged, [=](int holat) {
+    qDebug() &lt;&lt; &quot;Holat:&quot; &lt;&lt; (holat ? &quot;Belgilangan&quot; : &quot;Belgilanmagan&quot;);
+});
+
+// QRadioButton — tanlash tugmasi (bir nechta variantdan biri)
+QRadioButton *erkak = new QRadioButton(&quot;Erkak&quot;, this);
+QRadioButton *ayol = new QRadioButton(&quot;Ayol&quot;, this);</code></pre></div><div style="display:contents" dir="auto"><h2 id="76e4e043-100e-46aa-83fb-53b0472fd075" class="">4.5. Ro&#x27;yxatlar</h2></div><div style="display:contents" dir="auto"><pre id="9d488170-a29d-463c-b8ee-a2d3c13db322" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QComboBox — tushuvchi ro&#x27;yxat
+QComboBox *fakultet = new QComboBox(this);
+fakultet-&gt;addItems({&quot;Informatika&quot;, &quot;Matematika&quot;, &quot;Fizika&quot;, &quot;Kimyo&quot;});
+connect(fakultet, &amp;QComboBox::currentTextChanged, [=](const QString &amp;matn) {
+    qDebug() &lt;&lt; &quot;Tanlandi:&quot; &lt;&lt; matn;
+});
+
+// QListWidget — ko&#x27;rinadigan ro&#x27;yxat
+QListWidget *royxat = new QListWidget(this);
+royxat-&gt;addItems({&quot;Ali&quot;, &quot;Vali&quot;, &quot;Sami&quot;});
+
+// QTableWidget — jadval
+QTableWidget *jadval = new QTableWidget(3, 4, this);  // 3 qator, 4 ustun
+jadval-&gt;setHorizontalHeaderLabels({&quot;Ism&quot;, &quot;Familiya&quot;, &quot;Yosh&quot;, &quot;GPA&quot;});
+jadval-&gt;setItem(0, 0, new QTableWidgetItem(&quot;Ali&quot;));
+jadval-&gt;setItem(0, 1, new QTableWidgetItem(&quot;Valiyev&quot;));</code></pre></div><div style="display:contents" dir="auto"><h2 id="e5affc22-74de-4fc5-8e40-6da5463b8289" class="">4.6. Slayderlar va progressbar</h2></div><div style="display:contents" dir="auto"><pre id="9d567906-3bfa-4d4e-85eb-0ede95647a18" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QSlider — slayder
+QSlider *slayder = new QSlider(Qt::Horizontal, this);
+slayder-&gt;setRange(0, 100);
+connect(slayder, &amp;QSlider::valueChanged, [=](int qiymat) {
+    qDebug() &lt;&lt; &quot;Qiymat:&quot; &lt;&lt; qiymat;
+});
+
+// QProgressBar — jarayon ko&#x27;rsatkichi
+QProgressBar *progress = new QProgressBar(this);
+progress-&gt;setValue(65);
+
+// QSpinBox — sonli kiritish
+QSpinBox *yosh = new QSpinBox(this);
+yosh-&gt;setRange(16, 60);
+yosh-&gt;setValue(20);</code></pre></div><div style="display:contents" dir="auto"><h2 id="f69942f6-4bb0-41ce-92fc-21ed7bd21625" class="">4.7. Menyu va toolbar</h2></div><div style="display:contents" dir="auto"><pre id="9f69a457-5210-4bf4-b75e-d51bf0fa4ec0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QMainWindow ichida menyu yaratish
+QMenuBar *menyuBar = menuBar();
+QMenu *faylMenu = menyuBar-&gt;addMenu(&quot;&amp;Fayl&quot;);
+
+QAction *yangiAction = new QAction(&quot;&amp;Yangi&quot;, this);
+yangiAction-&gt;setShortcut(QKeySequence::New);
+faylMenu-&gt;addAction(yangiAction);
+
+QAction *saqlashAction = new QAction(&quot;&amp;Saqlash&quot;, this);
+saqlashAction-&gt;setShortcut(QKeySequence::Save);
+faylMenu-&gt;addAction(saqlashAction);
+
+faylMenu-&gt;addSeparator();
+
+QAction *chiqishAction = new QAction(&quot;&amp;Chiqish&quot;, this);
+faylMenu-&gt;addAction(chiqishAction);
+connect(chiqishAction, &amp;QAction::triggered, this, &amp;QMainWindow::close);
+
+// Toolbar
+QToolBar *toolbar = addToolBar(&quot;Asosiy&quot;);
+toolbar-&gt;addAction(yangiAction);
+toolbar-&gt;addAction(saqlashAction);</code></pre></div><div style="display:contents" dir="auto"><h2 id="79a7f81c-d608-4f13-8887-eb1445ce3bbd" class="">4.8. Dialog oynalari</h2></div><div style="display:contents" dir="auto"><pre id="e1480b18-6a87-44b5-bfc2-dc5054f7aad0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QMessageBox — xabar oynasi
+QMessageBox::information(this, &quot;Ma&#x27;lumot&quot;, &quot;Saqlandi!&quot;);
+QMessageBox::warning(this, &quot;Ogohlantirish&quot;, &quot;Ma&#x27;lumot to&#x27;liq emas!&quot;);
+
+// Tasdiqlash oynasi
+QMessageBox::StandardButton javob = QMessageBox::question(
+    this, &quot;Tasdiqlash&quot;, &quot;Rostdan o&#x27;chirmoqchimisiz?&quot;,
+    QMessageBox::Yes | QMessageBox::No
+);
+if (javob == QMessageBox::Yes) {
+    qDebug() &lt;&lt; &quot;O&#x27;chirildi&quot;;
+}
+
+// QFileDialog — fayl tanlash
+QString fayl = QFileDialog::getOpenFileName(
+    this, &quot;Faylni tanlang&quot;, &quot;&quot;, &quot;Matn fayllari (*.txt);;Barcha fayllar (*)&quot;
+);
+
+// QInputDialog — ma&#x27;lumot so&#x27;rash
+QString ism = QInputDialog::getText(
+    this, &quot;Kiritish&quot;, &quot;Ismingizni kiriting:&quot;
+);</code></pre></div><div style="display:contents" dir="auto"><hr id="5849da64-d966-49a0-8aca-53df3f473491"/></div><div style="display:contents" dir="auto"><h1 id="dd081a2e-36dd-4c0c-9df9-478d1dfd526f" class="">5-bob. Layout (Joylashtirish) tizimlari</h1></div><div style="display:contents" dir="auto"><h2 id="3902f9f2-523a-4174-8707-12ed0a5bab03" class="">5.1. Nima uchun layout kerak?</h2></div><div style="display:contents" dir="auto"><p id="f30bb89a-6b7c-4f27-886f-3e8ae2dd1058" class="">UI elementlarini oynaga joylashtirishning ikki usuli bor: <strong>absolyut pozitsiya</strong> (piksellar bilan) va <strong>layout tizimlari</strong>. Absolyut pozitsiya oyna o&#x27;lchami o&#x27;zgarganda elementlar joyidan qo&#x27;zg&#x27;almaydi va bir-birining ustiga tushib qolishi mumkin. Layout tizimlari esa elementlarni <strong>avtomatik joylashtiradi va oyna o&#x27;lchamiga moslaydi</strong>.</p></div><div style="display:contents" dir="auto"><h2 id="ae5f83a1-f492-475a-bad1-0685552e3dbd" class="">5.2. Asosiy layout turlari</h2></div><div style="display:contents" dir="auto"><pre id="7c1d46b2-2982-4274-a41b-420f83e9abb0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QVBoxLayout — vertikal (yuqoridan pastga)
+QVBoxLayout *vertikal = new QVBoxLayout;
+vertikal-&gt;addWidget(new QLabel(&quot;Ism:&quot;));
+vertikal-&gt;addWidget(new QLineEdit);
+vertikal-&gt;addWidget(new QLabel(&quot;Familiya:&quot;));
+vertikal-&gt;addWidget(new QLineEdit);
+vertikal-&gt;addWidget(new QPushButton(&quot;Saqlash&quot;));
+
+// QHBoxLayout — gorizontal (chapdan o&#x27;ngga)
+QHBoxLayout *gorizontal = new QHBoxLayout;
+gorizontal-&gt;addWidget(new QPushButton(&quot;Bekor&quot;));
+gorizontal-&gt;addWidget(new QPushButton(&quot;OK&quot;));
+
+// QGridLayout — jadval shakli
+QGridLayout *grid = new QGridLayout;
+grid-&gt;addWidget(new QLabel(&quot;Ism:&quot;), 0, 0);      // 0-qator, 0-ustun
+grid-&gt;addWidget(new QLineEdit, 0, 1);            // 0-qator, 1-ustun
+grid-&gt;addWidget(new QLabel(&quot;Familiya:&quot;), 1, 0);  // 1-qator, 0-ustun
+grid-&gt;addWidget(new QLineEdit, 1, 1);            // 1-qator, 1-ustun
+
+// QFormLayout — forma uchun maxsus
+QFormLayout *forma = new QFormLayout;
+forma-&gt;addRow(&quot;Ism:&quot;, new QLineEdit);
+forma-&gt;addRow(&quot;Familiya:&quot;, new QLineEdit);
+forma-&gt;addRow(&quot;Yosh:&quot;, new QSpinBox);
+forma-&gt;addRow(&quot;Fakultet:&quot;, new QComboBox);</code></pre></div><div style="display:contents" dir="auto"><h2 id="9d2847ac-9324-434b-8499-68bef6ca030f" class="">5.3. Ichma-ich layoutlar</h2></div><div style="display:contents" dir="auto"><p id="a6dc6186-7b6a-4b78-b352-c4f47f291ee0" class="">Murakkab interfeyslar yaratish uchun layoutlarni bir-birining ichiga joylashtirish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="9831ef63-0fad-4903-82aa-d310c190ab0a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Asosiy vertikal layout
+QVBoxLayout *asosiy = new QVBoxLayout;
+
+// Yuqori qism — forma
+QFormLayout *forma = new QFormLayout;
+forma-&gt;addRow(&quot;Ism:&quot;, new QLineEdit);
+forma-&gt;addRow(&quot;Familiya:&quot;, new QLineEdit);
+asosiy-&gt;addLayout(forma);
+
+// Pastki qism — tugmalar gorizontal
+QHBoxLayout *tugmalar = new QHBoxLayout;
+tugmalar-&gt;addStretch();  // Chapga bo&#x27;sh joy
+tugmalar-&gt;addWidget(new QPushButton(&quot;Bekor&quot;));
+tugmalar-&gt;addWidget(new QPushButton(&quot;Saqlash&quot;));
+asosiy-&gt;addLayout(tugmalar);
+
+// Oynaga o&#x27;rnatish
+QWidget *markaziy = new QWidget;
+markaziy-&gt;setLayout(asosiy);
+setCentralWidget(markaziy);</code></pre></div><div style="display:contents" dir="auto"><h2 id="da074f11-2676-4f2a-9c78-ab1ed2e7a84c" class="">5.4. <code>QTabWidget</code> va <code>QSplitter</code></h2></div><div style="display:contents" dir="auto"><pre id="11c906a7-0282-4345-b252-942105591bb3" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// QTabWidget — tabli oyna
+QTabWidget *tablar = new QTabWidget(this);
+tablar-&gt;addTab(new QWidget, &quot;Asosiy&quot;);
+tablar-&gt;addTab(new QWidget, &quot;Sozlamalar&quot;);
+tablar-&gt;addTab(new QWidget, &quot;Yordam&quot;);
+
+// QSplitter — o&#x27;lchamini o&#x27;zgartirish mumkin bo&#x27;lgan ajratgich
+QSplitter *ajratgich = new QSplitter(Qt::Horizontal, this);
+ajratgich-&gt;addWidget(new QListWidget);
+ajratgich-&gt;addWidget(new QTextEdit);</code></pre></div><div style="display:contents" dir="auto"><hr id="4d29078d-6511-4a5a-8053-782d2e3d3443"/></div><div style="display:contents" dir="auto"><h1 id="683cf2e6-59c6-4478-a1dc-0cf44cec159c" class="">6-bob. Signal-Slot mexanizmi (chuqur)</h1></div><div style="display:contents" dir="auto"><h2 id="e2d9d05c-981c-48b8-a720-90c80922eabc" class="">6.1. O&#x27;z signal va slotlarini yaratish</h2></div><div style="display:contents" dir="auto"><pre id="414f9d81-c3ad-45df-b18f-f0c625e89c1c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// meningsinfim.h
+class MeningSinfim : public QObject {
+    Q_OBJECT
+
+public:
+    MeningSinfim(QObject *parent = nullptr) : QObject(parent) {}
+
+    void ishBoshla() {
+        emit jarayonBoshlandi();  // Signal chiqarish
+        // ... biror ish bajarish ...
+        emit jarayonTugadi(100);  // Parametrli signal
+    }
+
+signals:  // Signallar — faqat deklaratsiya, tanasi yo&#x27;q
+    void jarayonBoshlandi();
+    void jarayonTugadi(int natija);
+    void xatoYuzBerdi(const QString &amp;xabar);
+
+public slots:  // Slotlar — oddiy funksiyalar
+    void xabarniKorsat(const QString &amp;xabar) {
+        qDebug() &lt;&lt; &quot;Xabar:&quot; &lt;&lt; xabar;
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><h2 id="0afab584-5c79-4b72-8f3e-0b63a5e9fc0c" class="">6.2. Bog&#x27;lash misollari</h2></div><div style="display:contents" dir="auto"><pre id="17affd74-a278-4235-9373-cbd9a8fe7326" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">MeningSinfim *ob = new MeningSinfim(this);
+
+// Signal → Slot
+connect(ob, &amp;MeningSinfim::jarayonTugadi, [=](int natija) {
+    qDebug() &lt;&lt; &quot;Jarayon tugadi. Natija:&quot; &lt;&lt; natija;
+});
+
+// Bir signal → ko&#x27;p slot
+connect(tugma, &amp;QPushButton::clicked, this, &amp;MainWindow::saqlash);
+connect(tugma, &amp;QPushButton::clicked, this, &amp;MainWindow::logYozish);
+connect(tugma, &amp;QPushButton::clicked, [=]() {
+    statusBar()-&gt;showMessage(&quot;Saqlandi!&quot;, 3000);
+});</code></pre></div><div style="display:contents" dir="auto"><h2 id="dd42acb1-b868-4c53-8a1c-246e80b07829" class="">6.3. <code>disconnect()</code> — bog&#x27;lanishni uzish</h2></div><div style="display:contents" dir="auto"><pre id="a5acb0ee-85ac-4a32-9694-b1884cf30d14" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Ma&#x27;lum bir bog&#x27;lanishni uzish
+disconnect(tugma, &amp;QPushButton::clicked, this, &amp;MainWindow::saqlash);
+
+// Signalning barcha bog&#x27;lanishlarini uzish
+disconnect(tugma, &amp;QPushButton::clicked, nullptr, nullptr);</code></pre></div><div style="display:contents" dir="auto"><hr id="a4772cf5-668c-4634-b1c7-92ded3f3580d"/></div><div style="display:contents" dir="auto"><h1 id="307c5064-8bf6-4869-83d3-e0703797703f" class="">7-bob. Qt Designer — vizual interfeys yaratish</h1></div><div style="display:contents" dir="auto"><h2 id="c78b90cd-d9b7-4343-bd09-f6141d73adc8" class="">7.1. Qt Designer nima?</h2></div><div style="display:contents" dir="auto"><p id="404a4cf3-1c99-4533-8d71-dd7224ab8d42" class="">Qt Designer — bu <strong>drag-and-drop</strong> (sudrab tashlash) usulida grafik interfeys yaratish vositasidir. U Qt Creator IDE ichiga integratsiyalangan. Dasturchi UI elementlarini sichqoncha bilan joylashtiradi, xususiyatlarini o&#x27;zgartiradi va natija <code>.ui</code> fayliga saqlanadi.</p></div><div style="display:contents" dir="auto"><h2 id="c422b8f2-f0d0-4cd0-8a0e-277bd03937dd" class="">7.2. <code>.ui</code> fayllarini kodda ishlatish</h2></div><div style="display:contents" dir="auto"><p id="c119fc91-e1cb-4485-ab9d-a9aba5c0f61c" class="">Designer da yaratilgan interfeys <code>.ui</code> faylida XML formatda saqlanadi. Bu fayl <code>uic</code> kompilyatori orqali C++ header fayliga (<code>ui_mainwindow.h</code>) aylantiriladi. Kodda uni quyidagicha ishlatish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="d6a8682c-640a-4669-b62a-d08fd5bc11bf" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// mainwindow.h
+#include &lt;QMainWindow&gt;
+
+namespace Ui { class MainWindow; }
+
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+
+public:
+    MainWindow(QWidget *parent = nullptr);
+    ~MainWindow();
+
+private slots:
+    void saqlashBosildi();
+
+private:
+    Ui::MainWindow *ui;  // Designer interfeysi
+};
+
+// mainwindow.cpp
+#include &quot;mainwindow.h&quot;
+#include &quot;ui_mainwindow.h&quot;
+
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent), ui(new Ui::MainWindow)
+{
+    ui-&gt;setupUi(this);  // Interfeysni o&#x27;rnatish
+
+    // Designer da yaratilgan elementlarga murojaat
+    connect(ui-&gt;saqlashButton, &amp;QPushButton::clicked,
+            this, &amp;MainWindow::saqlashBosildi);
+}
+
+MainWindow::~MainWindow() {
+    delete ui;
+}
+
+void MainWindow::saqlashBosildi() {
+    QString ism = ui-&gt;ismLineEdit-&gt;text();
+    QString familiya = ui-&gt;familiyaLineEdit-&gt;text();
+    qDebug() &lt;&lt; &quot;Saqlandi:&quot; &lt;&lt; ism &lt;&lt; familiya;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="020d0897-6c2f-4297-8096-5e1f0131b13a" class="">7.3. Designer vs qo&#x27;lda kod yozish</h2></div><div style="display:contents" dir="auto"><ul id="5db1d978-8360-4e1e-a5c9-114c59e52afd" class="bulleted-list"><li style="list-style-type:disc"><strong>Designer</strong> — tez prototiplash, murakkab formalar, vizual sozlash uchun qulay.</li></ul></div><div style="display:contents" dir="auto"><ul id="422e70e9-bf5c-4c0a-b13b-a1fe3bd07cb5" class="bulleted-list"><li style="list-style-type:disc"><strong>Qo&#x27;lda kod</strong> — dinamik interfeyslar, dasturiy yaratilishi kerak bo&#x27;lgan elementlar uchun.</li></ul></div><div style="display:contents" dir="auto"><p id="045e6f9f-1a64-499d-8451-5a6ee58c9567" class="">Amaliyotda ko&#x27;pchilik dasturchilar <strong>ikkalasini birga</strong> ishlatadi: asosiy oyna tuzilishi Designer da, dinamik qismlar esa kodda yaratiladi.</p></div><div style="display:contents" dir="auto"><hr id="74268465-f2fd-491c-a706-deaf5429b62d"/></div><div style="display:contents" dir="auto"><h1 id="47803f4a-02b6-4036-acff-5948a77ebc46" class="">8-bob. Hodisalar bilan ishlash (Event Handling)</h1></div><div style="display:contents" dir="auto"><h2 id="0b743402-842a-42e0-8a48-aa43a799a219" class="">8.1. Hodisa (Event) tushunchasi</h2></div><div style="display:contents" dir="auto"><p id="357bdbfa-0a56-4a33-a68a-089875ffe881" class="">Qt da har bir foydalanuvchi harakati (sichqoncha bosish, klaviatura bosish, oyna o&#x27;lchamini o&#x27;zgartirish) <strong>hodisa (event)</strong> sifatida qayta ishlanadi. Hodisalar <code>QEvent</code> sinfining hosila sinflari orqali ifodalanadi.</p></div><div style="display:contents" dir="auto"><h2 id="c45e563f-d0c4-4522-b6b8-6095b08583ba" class="">8.2. Asosiy hodisalar</h2></div><div style="display:contents" dir="auto"><pre id="6dff345b-321c-4da5-8455-64ea37c07253" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class MeningOynam : public QMainWindow {
+    Q_OBJECT
+
+protected:
+    // Sichqoncha bosilganda
+    void mousePressEvent(QMouseEvent *event) override {
+        if (event-&gt;button() == Qt::LeftButton) {
+            qDebug() &lt;&lt; &quot;Chap tugma bosildi:&quot; &lt;&lt; event-&gt;pos();
+        }
+    }
+
+    // Klaviatura bosilganda
+    void keyPressEvent(QKeyEvent *event) override {
+        if (event-&gt;key() == Qt::Key_Escape) {
+            close();  // Oynani yopish
+        }
+        if (event-&gt;modifiers() &amp; Qt::ControlModifier &amp;&amp; event-&gt;key() == Qt::Key_S) {
+            qDebug() &lt;&lt; &quot;Ctrl+S bosildi — Saqlash!&quot;;
+        }
+    }
+
+    // Oyna yopilayotganda
+    void closeEvent(QCloseEvent *event) override {
+        QMessageBox::StandardButton javob = QMessageBox::question(
+            this, &quot;Chiqish&quot;, &quot;Rostdan chiqmoqchimisiz?&quot;
+        );
+        if (javob == QMessageBox::Yes) {
+            event-&gt;accept();   // Yopishga ruxsat
+        } else {
+            event-&gt;ignore();   // Yopishni bekor qilish
+        }
+    }
+
+    // Oyna o&#x27;lchami o&#x27;zgarganda
+    void resizeEvent(QResizeEvent *event) override {
+        qDebug() &lt;&lt; &quot;Yangi o&#x27;lcham:&quot; &lt;&lt; event-&gt;size();
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><h2 id="a7883b0f-22b4-4287-a093-1e077c46b847" class="">8.3. <code>QTimer</code> — vaqtga asoslangan hodisalar</h2></div><div style="display:contents" dir="auto"><pre id="e9891a30-73de-49ce-bfcd-1146952e16e1" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Bir martalik taymer (3 soniyadan keyin)
+QTimer::singleShot(3000, [=]() {
+    qDebug() &lt;&lt; &quot;3 soniya o&#x27;tdi!&quot;;
+});
+
+// Takrorlanuvchi taymer (har 1 soniyada)
+QTimer *taymer = new QTimer(this);
+connect(taymer, &amp;QTimer::timeout, [=]() {
+    static int soniya = 0;
+    qDebug() &lt;&lt; &quot;Vaqt:&quot; &lt;&lt; ++soniya &lt;&lt; &quot;soniya&quot;;
+});
+taymer-&gt;start(1000);  // 1000 ms = 1 soniya</code></pre></div><div style="display:contents" dir="auto"><hr id="151dce42-51b0-4369-b9db-637873f6120d"/></div><div style="display:contents" dir="auto"><h1 id="8183e1b8-3a73-4325-af45-f7fe3abc4c05" class="">9-bob. Stil va ko&#x27;rinish (Styling)</h1></div><div style="display:contents" dir="auto"><h2 id="a8c014a5-863e-4bf3-8425-474bb8a2fa7b" class="">9.1. Qt Style Sheets (QSS)</h2></div><div style="display:contents" dir="auto"><p id="76364730-5eb0-4d87-af04-ae971ccdf9e7" class="">Qt Style Sheets — bu CSS ga o&#x27;xshash stil tizimi. U orqali widget larning ko&#x27;rinishini to&#x27;liq o&#x27;zgartirish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="a6aa6635-9210-4679-9996-513c097c5161" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Bitta elementga stil berish
+tugma-&gt;setStyleSheet(&quot;&quot;&quot;
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 5px;
+    }
+    QPushButton:hover {
+        background-color: #45a049;
+    }
+    QPushButton:pressed {
+        background-color: #3d8b40;
+    }
+&quot;&quot;&quot;);
+
+// Butun dasturga stil berish
+app.setStyleSheet(&quot;&quot;&quot;
+    QMainWindow {
+        background-color: #2b2b2b;
+    }
+    QLabel {
+        color: #ffffff;
+        font-size: 14px;
+    }
+    QLineEdit {
+        background-color: #3c3f41;
+        color: #ffffff;
+        border: 1px solid #555;
+        padding: 5px;
+        border-radius: 3px;
+    }
+&quot;&quot;&quot;);</code></pre></div><div style="display:contents" dir="auto"><h2 id="fb8f30f0-8cf6-452d-8b0f-bdf057b039f1" class="">9.2. Qorong&#x27;i rejim (Dark Theme) misoli</h2></div><div style="display:contents" dir="auto"><pre id="cb9b4bce-6790-4d84-898a-0de956f5afe8" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">void qoronggiRejimOrnatish(QApplication &amp;app) {
+    app.setStyleSheet(R&quot;(
+        * {
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            font-family: &#x27;Segoe UI&#x27;;
+        }
+        QPushButton {
+            background-color: #45475a;
+            border: 1px solid #585b70;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+        QPushButton:hover { background-color: #585b70; }
+        QLineEdit, QTextEdit, QComboBox {
+            background-color: #313244;
+            border: 1px solid #45475a;
+            padding: 6px;
+            border-radius: 4px;
+        }
+        QTableWidget {
+            gridline-color: #45475a;
+            background-color: #1e1e2e;
+            alternate-background-color: #313244;
+        }
+        QHeaderView::section {
+            background-color: #45475a;
+            padding: 6px;
+        }
+    )&quot;);
+}</code></pre></div><div style="display:contents" dir="auto"><hr id="ac471d9b-74b8-4b3d-b06b-efc01f976d9d"/></div><div style="display:contents" dir="auto"><h1 id="e3f72b1b-d596-4345-951e-52ed39c8cc57" class="">10-bob. Windows Forms (C++/CLI) — qisqacha ko&#x27;rib chiqish</h1></div><div style="display:contents" dir="auto"><h2 id="281197b5-0fd1-4b58-aaba-c2ca8b683c10" class="">10.1. C++/CLI nima?</h2></div><div style="display:contents" dir="auto"><p id="6d08e0a8-bcd4-4fff-9ade-28cd47595d06" class=""><strong>C++/CLI</strong> — bu Microsoft tomonidan yaratilgan C++ kengaytmasi bo&#x27;lib, u .NET Framework bilan ishlash imkonini beradi. &quot;CLI&quot; Common Language Infrastructure (Umumiy Til Infratuzilmasi) degan ma&#x27;noni anglatadi.</p></div><div style="display:contents" dir="auto"><p id="3f58ff58-8f78-4421-b696-37a952442775" class="">C++/CLI da ikkita dunyo birlashadi:</p></div><div style="display:contents" dir="auto"><ul id="c8fd8540-f736-43a4-a54a-8f24a60644bd" class="bulleted-list"><li style="list-style-type:disc"><strong>Managed kod</strong> — .NET ning boshqariladigan xotirasi (garbage collector).</li></ul></div><div style="display:contents" dir="auto"><ul id="8c777659-a7d5-4f99-b0fa-3c4ac1accb43" class="bulleted-list"><li style="list-style-type:disc"><strong>Unmanaged kod</strong> — oddiy C++ kodi (qo&#x27;lda xotira boshqaruvi).</li></ul></div><div style="display:contents" dir="auto"><h2 id="f71f0e7a-63a2-47ae-986c-c432a545b072" class="">10.2. Windows Forms asoslari</h2></div><div style="display:contents" dir="auto"><p id="6c9eca2b-662d-439e-b163-6442f65cb3bc" class="">Windows Forms — .NET platformasi uchun GUI freymvorki. Visual Studio da loyiha yaratish: <code>File → New Project → CLR Empty Project (.NET Framework)</code>.</p></div><div style="display:contents" dir="auto"><pre id="5ddf6467-390b-44f0-82b4-b45b6726f1f4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Form1.h
+#pragma once
+
+namespace MeningDasturim {
+    using namespace System;
+    using namespace System::Windows::Forms;
+
+    public ref class Form1 : public Form {
+    public:
+        Form1() {
+            // Oyna sozlamalari
+            this-&gt;Text = L&quot;Salom Dastur&quot;;
+            this-&gt;Size = System::Drawing::Size(400, 300);
+
+            // Tugma yaratish
+            Button^ tugma = gcnew Button();
+            tugma-&gt;Text = L&quot;Bosing&quot;;
+            tugma-&gt;Location = System::Drawing::Point(150, 100);
+            tugma-&gt;Size = System::Drawing::Size(100, 40);
+            tugma-&gt;Click += gcnew EventHandler(this, &amp;Form1::tugmaBosildi);
+            this-&gt;Controls-&gt;Add(tugma);
+
+            // Matn yorlig&#x27;i
+            Label^ yorliq = gcnew Label();
+            yorliq-&gt;Text = L&quot;Salom, Dunyo!&quot;;
+            yorliq-&gt;Location = System::Drawing::Point(140, 50);
+            yorliq-&gt;AutoSize = true;
+            this-&gt;Controls-&gt;Add(yorliq);
+        }
+
+    private:
+        void tugmaBosildi(Object^ sender, EventArgs^ e) {
+            MessageBox::Show(L&quot;Tugma bosildi!&quot;, L&quot;Xabar&quot;);
+        }
+    };
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="ac076f16-da8e-4b7e-afde-075c2d11c522" class="">10.3. Qt va Windows Forms taqqoslashi</h2></div><div style="display:contents" dir="ltr"><table id="7fc79e0b-5efd-44d9-9f97-746410595880" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="fff9ac3a-8f56-4980-9537-2745edb28635"><td id="pgzj" class=""><strong>Xususiyat</strong></td><td id="&lt;~de" class=""><strong>Qt</strong></td><td id="r[FP" class=""><strong>Windows Forms (C++/CLI)</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="7fa23b12-d8ed-4192-a875-6acbb55dc0d8"><td id="pgzj" class=""><strong>Platforma</strong></td><td id="&lt;~de" class="">Windows, macOS, Linux, Mobile</td><td id="r[FP" class="">Faqat Windows</td></tr></div><div style="display:contents" dir="ltr"><tr id="33a4f8db-1248-4fda-9155-ec1ec24423fd"><td id="pgzj" class=""><strong>Til</strong></td><td id="&lt;~de" class="">Standart C++ (C++17)</td><td id="r[FP" class="">C++/CLI (Microsoft kengaytmasi)</td></tr></div><div style="display:contents" dir="ltr"><tr id="d9fad4d9-dda7-44d8-ad15-1f1c0a054dc0"><td id="pgzj" class=""><strong>Aloqa mexanizmi</strong></td><td id="&lt;~de" class="">Signal-Slot</td><td id="r[FP" class="">Event-Delegate</td></tr></div><div style="display:contents" dir="ltr"><tr id="c0a9ef28-a3d0-4812-ba8b-c4d609e8b1bd"><td id="pgzj" class=""><strong>Xotira boshqaruvi</strong></td><td id="&lt;~de" class="">Parent-Child ierarxiyasi</td><td id="r[FP" class="">Garbage Collector (.NET)</td></tr></div><div style="display:contents" dir="ltr"><tr id="0fd875d5-7d00-4303-b540-a93f72ee717d"><td id="pgzj" class=""><strong>Vizual dizayner</strong></td><td id="&lt;~de" class="">Qt Designer (Qt Creator ichida)</td><td id="r[FP" class="">Visual Studio Designer</td></tr></div><div style="display:contents" dir="ltr"><tr id="3242cb30-8eb6-4203-acc7-4147ab26f866"><td id="pgzj" class=""><strong>Stil tizimi</strong></td><td id="&lt;~de" class="">Qt Style Sheets (CSS ga o&#x27;xshash)</td><td id="r[FP" class="">Cheklangan</td></tr></div><div style="display:contents" dir="ltr"><tr id="dd5c620e-d7da-40f7-af7d-a9bb1c3b2678"><td id="pgzj" class=""><strong>Zamonaviylik</strong></td><td id="&lt;~de" class="">Faol rivojlanmoqda (Qt 6)</td><td id="r[FP" class="">Eski texnologiya (.NET Framework)</td></tr></div><div style="display:contents" dir="ltr"><tr id="3bbd1a5f-b800-4250-a7eb-d34cfc36310f"><td id="pgzj" class=""><strong>Litsenziya</strong></td><td id="&lt;~de" class="">Open Source + Tijorat</td><td id="r[FP" class="">Faqat Visual Studio bilan</td></tr></div><div style="display:contents" dir="ltr"><tr id="f178703a-8e8c-422f-817f-4d49683f6383"><td id="pgzj" class=""><strong>Qo&#x27;llash sohasi</strong></td><td id="&lt;~de" class="">Desktop, Embedded, Mobile</td><td id="r[FP" class="">Faqat Windows desktop</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="53e9bb15-c81c-490e-9005-b178a9baadde"/></div><div style="display:contents" dir="auto"><h1 id="9a350509-cebe-4f85-9baa-d840a6418e2b" class="">11-bob. Amaliy loyiha — Talabalar boshqaruv tizimi (Qt)</h1></div><div style="display:contents" dir="auto"><h2 id="6eca7bd3-aef0-4ada-a9be-efafa4f7b357" class="">11.1. Loyiha tuzilishi</h2></div><div style="display:contents" dir="auto"><p id="83a8b742-2a78-4a58-9c7d-7d152118f05c" class="">Quyidagi dastur <code>QMainWindow</code> + <code>QTableWidget</code> + <code>QDialog</code> yordamida talabalar ro&#x27;yxatini boshqaradi:</p></div><div style="display:contents" dir="auto"><pre id="9378eaf1-d0bb-45cc-b932-ed143d3e0ba9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// main.cpp
+#include &lt;QApplication&gt;
+#include &quot;mainwindow.h&quot;
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+
+    // Qorong&#x27;i stil
+    app.setStyleSheet(R&quot;(
+        * { background-color: #1e1e2e; color: #cdd6f4; font-size: 14px; }
+        QPushButton {
+            background-color: #89b4fa; color: #1e1e2e;
+            border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold;
+        }
+        QPushButton:hover { background-color: #74c7ec; }
+        QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+            background-color: #313244; border: 1px solid #45475a;
+            padding: 6px; border-radius: 4px;
+        }
+        QTableWidget {
+            gridline-color: #45475a; background-color: #1e1e2e;
+            alternate-background-color: #313244;
+        }
+        QHeaderView::section { background-color: #45475a; padding: 6px; }
+    )&quot;);
+
+    MainWindow oyna;
+    oyna.show();
+    return app.exec();
+}
+
+// mainwindow.h
+#pragma once
+#include &lt;QMainWindow&gt;
+#include &lt;QTableWidget&gt;
+#include &lt;QJsonArray&gt;
+
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+
+public:
+    MainWindow(QWidget *parent = nullptr);
+
+private slots:
+    void talabaqoshish();
+    void talabaOchirish();
+    void qidirish(const QString &amp;matn);
+    void saqlash();
+    void yuklash();
+
+private:
+    QTableWidget *jadval;
+    QLineEdit *qidiruvMaydoni;
+    QString faylNomi = &quot;talabalar.json&quot;;
+};
+
+// mainwindow.cpp
+#include &quot;mainwindow.h&quot;
+#include &lt;QVBoxLayout&gt;
+#include &lt;QHBoxLayout&gt;
+#include &lt;QPushButton&gt;
+#include &lt;QLineEdit&gt;
+#include &lt;QLabel&gt;
+#include &lt;QDialog&gt;
+#include &lt;QFormLayout&gt;
+#include &lt;QSpinBox&gt;
+#include &lt;QDoubleSpinBox&gt;
+#include &lt;QComboBox&gt;
+#include &lt;QMessageBox&gt;
+#include &lt;QFile&gt;
+#include &lt;QJsonDocument&gt;
+#include &lt;QJsonObject&gt;
+#include &lt;QJsonArray&gt;
+#include &lt;QHeaderView&gt;
+
+MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
+    setWindowTitle(&quot;Talabalar Boshqaruv Tizimi&quot;);
+    resize(900, 600);
+
+    QWidget *markaz = new QWidget(this);
+    QVBoxLayout *asosiy = new QVBoxLayout(markaz);
+
+    // Qidiruv paneli
+    QHBoxLayout *panel = new QHBoxLayout;
+    qidiruvMaydoni = new QLineEdit;
+    qidiruvMaydoni-&gt;setPlaceholderText(&quot;Qidirish...&quot;);
+    connect(qidiruvMaydoni, &amp;QLineEdit::textChanged, this, &amp;MainWindow::qidirish);
+    panel-&gt;addWidget(qidiruvMaydoni);
+
+    QPushButton *qoshishBtn = new QPushButton(&quot;+ Qo&#x27;shish&quot;);
+    connect(qoshishBtn, &amp;QPushButton::clicked, this, &amp;MainWindow::talabaqoshish);
+    panel-&gt;addWidget(qoshishBtn);
+
+    QPushButton *ochirishBtn = new QPushButton(&quot;O&#x27;chirish&quot;);
+    ochirishBtn-&gt;setStyleSheet(&quot;background-color: #f38ba8; color: #1e1e2e;&quot;);
+    connect(ochirishBtn, &amp;QPushButton::clicked, this, &amp;MainWindow::talabaOchirish);
+    panel-&gt;addWidget(ochirishBtn);
+    asosiy-&gt;addLayout(panel);
+
+    // Jadval
+    jadval = new QTableWidget(0, 5, this);
+    jadval-&gt;setHorizontalHeaderLabels({&quot;Ism&quot;, &quot;Familiya&quot;, &quot;Yosh&quot;, &quot;Fakultet&quot;, &quot;GPA&quot;});
+    jadval-&gt;horizontalHeader()-&gt;setStretchLastSection(true);
+    jadval-&gt;setAlternatingRowColors(true);
+    jadval-&gt;setSelectionBehavior(QAbstractItemView::SelectRows);
+    asosiy-&gt;addWidget(jadval);
+
+    setCentralWidget(markaz);
+    yuklash();
+}
+
+void MainWindow::talabaqoshish() {
+    QDialog dialog(this);
+    dialog.setWindowTitle(&quot;Yangi talaba&quot;);
+    QFormLayout forma(&amp;dialog);
+
+    QLineEdit *ism = new QLineEdit;
+    QLineEdit *familiya = new QLineEdit;
+    QSpinBox *yosh = new QSpinBox; yosh-&gt;setRange(16, 60); yosh-&gt;setValue(20);
+    QComboBox *fakultet = new QComboBox;
+    fakultet-&gt;addItems({&quot;Informatika&quot;, &quot;Matematika&quot;, &quot;Fizika&quot;, &quot;Kimyo&quot;, &quot;Biologiya&quot;});
+    QDoubleSpinBox *gpa = new QDoubleSpinBox;
+    gpa-&gt;setRange(0, 4.0); gpa-&gt;setSingleStep(0.1); gpa-&gt;setValue(3.0);
+
+    forma.addRow(&quot;Ism:&quot;, ism);
+    forma.addRow(&quot;Familiya:&quot;, familiya);
+    forma.addRow(&quot;Yosh:&quot;, yosh);
+    forma.addRow(&quot;Fakultet:&quot;, fakultet);
+    forma.addRow(&quot;GPA:&quot;, gpa);
+
+    QPushButton *saqlash = new QPushButton(&quot;Saqlash&quot;);
+    forma.addRow(saqlash);
+    connect(saqlash, &amp;QPushButton::clicked, &amp;dialog, &amp;QDialog::accept);
+
+    if (dialog.exec() == QDialog::Accepted &amp;&amp; !ism-&gt;text().isEmpty()) {
+        int qator = jadval-&gt;rowCount();
+        jadval-&gt;insertRow(qator);
+        jadval-&gt;setItem(qator, 0, new QTableWidgetItem(ism-&gt;text()));
+        jadval-&gt;setItem(qator, 1, new QTableWidgetItem(familiya-&gt;text()));
+        jadval-&gt;setItem(qator, 2, new QTableWidgetItem(QString::number(yosh-&gt;value())));
+        jadval-&gt;setItem(qator, 3, new QTableWidgetItem(fakultet-&gt;currentText()));
+        jadval-&gt;setItem(qator, 4, new QTableWidgetItem(QString::number(gpa-&gt;value())));
+        this-&gt;saqlash();
+    }
+}
+
+void MainWindow::talabaOchirish() {
+    int qator = jadval-&gt;currentRow();
+    if (qator &gt;= 0) {
+        auto javob = QMessageBox::question(this, &quot;Tasdiqlash&quot;, &quot;O&#x27;chirilsinmi?&quot;);
+        if (javob == QMessageBox::Yes) {
+            jadval-&gt;removeRow(qator);
+            saqlash();
+        }
+    }
+}
+
+void MainWindow::qidirish(const QString &amp;matn) {
+    for (int i = 0; i &lt; jadval-&gt;rowCount(); i++) {
+        bool mosKeladi = false;
+        for (int j = 0; j &lt; jadval-&gt;columnCount(); j++) {
+            if (jadval-&gt;item(i, j) &amp;&amp;
+                jadval-&gt;item(i, j)-&gt;text().contains(matn, Qt::CaseInsensitive)) {
+                mosKeladi = true;
+                break;
+            }
+        }
+        jadval-&gt;setRowHidden(i, !mosKeladi);
+    }
+}
+
+void MainWindow::saqlash() {
+    QJsonArray massiv;
+    for (int i = 0; i &lt; jadval-&gt;rowCount(); i++) {
+        QJsonObject obj;
+        obj[&quot;ism&quot;] = jadval-&gt;item(i, 0)-&gt;text();
+        obj[&quot;familiya&quot;] = jadval-&gt;item(i, 1)-&gt;text();
+        obj[&quot;yosh&quot;] = jadval-&gt;item(i, 2)-&gt;text().toInt();
+        obj[&quot;fakultet&quot;] = jadval-&gt;item(i, 3)-&gt;text();
+        obj[&quot;gpa&quot;] = jadval-&gt;item(i, 4)-&gt;text().toDouble();
+        massiv.append(obj);
+    }
+    QFile fayl(faylNomi);
+    if (fayl.open(QIODevice::WriteOnly)) {
+        fayl.write(QJsonDocument(massiv).toJson());
+    }
+}
+
+void MainWindow::yuklash() {
+    QFile fayl(faylNomi);
+    if (!fayl.open(QIODevice::ReadOnly)) return;
+    QJsonArray massiv = QJsonDocument::fromJson(fayl.readAll()).array();
+    for (const QJsonValue &amp;val : massiv) {
+        QJsonObject obj = val.toObject();
+        int qator = jadval-&gt;rowCount();
+        jadval-&gt;insertRow(qator);
+        jadval-&gt;setItem(qator, 0, new QTableWidgetItem(obj[&quot;ism&quot;].toString()));
+        jadval-&gt;setItem(qator, 1, new QTableWidgetItem(obj[&quot;familiya&quot;].toString()));
+        jadval-&gt;setItem(qator, 2, new QTableWidgetItem(QString::number(obj[&quot;yosh&quot;].toInt())));
+        jadval-&gt;setItem(qator, 3, new QTableWidgetItem(obj[&quot;fakultet&quot;].toString()));
+        jadval-&gt;setItem(qator, 4, new QTableWidgetItem(QString::number(obj[&quot;gpa&quot;].toDouble())));
+    }
+}</code></pre></div><div style="display:contents" dir="auto"><hr id="8578d238-5a9b-4b4d-99d1-ac7a042d24b1"/></div><div style="display:contents" dir="auto"><h1 id="a5314a84-c4bd-496a-8041-4b83d0c5e645" class="">12-bob. Xulosa va tavsiyalar</h1></div><div style="display:contents" dir="auto"><h2 id="9e3e881b-2b97-4efc-9898-290c67116c72" class="">12.1. Qt va Windows Forms — yakuniy qiyosiy jadval</h2></div><div style="display:contents" dir="ltr"><table id="00e44890-acc5-4481-acc4-c7291631fbe1" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="f9f76f78-9561-43c6-b459-769180b14e63"><td id="_YvF" class=""><strong>Mezon</strong></td><td id="vZEG" class=""><strong>Qt</strong></td><td id="M}no" class=""><strong>Windows Forms</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="4a8fd585-f675-49ce-b832-84b3b780a634"><td id="_YvF" class=""><strong>Kross-platform</strong></td><td id="vZEG" class="">✅ Ha (Win, Mac, Linux, Mobile)</td><td id="M}no" class="">❌ Faqat Windows</td></tr></div><div style="display:contents" dir="ltr"><tr id="9add261f-d826-420d-8e37-1bb09a284095"><td id="_YvF" class=""><strong>Zamonaviylik</strong></td><td id="vZEG" class="">✅ Faol (Qt 6, 2024+)</td><td id="M}no" class="">❌ Eski (.NET Framework)</td></tr></div><div style="display:contents" dir="ltr"><tr id="ffd79cb2-4672-4275-a5c8-8af7ab8ef395"><td id="_YvF" class=""><strong>C++ standarti</strong></td><td id="vZEG" class="">✅ ISO C++17</td><td id="M}no" class="">❌ C++/CLI (kengaytma)</td></tr></div><div style="display:contents" dir="ltr"><tr id="25a80544-0429-45bf-9efe-99a0e3cb50b5"><td id="_YvF" class=""><strong>Ekotizim</strong></td><td id="vZEG" class="">✅ Juda boy (Network, SQL, QML)</td><td id="M}no" class="">⚠️ Cheklangan</td></tr></div><div style="display:contents" dir="ltr"><tr id="70e9c464-2263-4e70-918d-9236a57f2274"><td id="_YvF" class=""><strong>Stil tizimi</strong></td><td id="vZEG" class="">✅ QSS (CSS ga o&#x27;xshash)</td><td id="M}no" class="">⚠️ Cheklangan</td></tr></div><div style="display:contents" dir="ltr"><tr id="e1da7b75-4b66-4976-a7d2-acb0b5b00086"><td id="_YvF" class=""><strong>Bozorda talab</strong></td><td id="vZEG" class="">✅ Yuqori (embedded, desktop, mobile)</td><td id="M}no" class="">⚠️ Past (faqat eski loyihalar)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="57334b41-8465-4dac-b66f-1636917af4bd" class="">12.2. Qt ni o&#x27;rganish yo&#x27;l xaritasi (Roadmap)</h2></div><div style="display:contents" dir="auto"><ol type="1" id="efaec2a2-17bd-4b78-8870-c8f9a2704b20" class="numbered-list" start="1"><li><strong>Boshlang&#x27;ich:</strong> <code>QWidget</code>, asosiy elementlar, layout, signal-slot.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="de689481-4f94-4793-99ec-255cf1760e29" class="numbered-list" start="2"><li><strong>O&#x27;rta:</strong> Qt Designer, hodisalar, QSS, <code>QFile</code>/<code>QJsonDocument</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="6ba34169-cdec-46c7-a060-c51e70b7dee6" class="numbered-list" start="3"><li><strong>Ilg&#x27;or:</strong> <code>QML</code>/Qt Quick, <code>Model/View</code>, <code>QThread</code>, <code>QNetwork</code>, <code>QSql</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="738eea29-903b-487b-a7d1-b257b115e3c2" class="numbered-list" start="4"><li><strong>Professional:</strong> Custom widget yaratish, plugin arxitekturasi, Qt Test.</li></ol></div><div style="display:contents" dir="auto"><h2 id="2238dcdb-2e0f-46b1-92df-0be1cf469cdd" class="">12.3. Eng ko&#x27;p yo&#x27;l qo&#x27;yiladigan xatolar</h2></div><div style="display:contents" dir="auto"><ol type="1" id="11918a79-bac9-4ecd-b4e0-f0bb56321d3e" class="numbered-list" start="1"><li><code><strong>Q_OBJECT</strong></code><strong> makrosini unutish</strong> — signal-slot mexanizmi ishlamaydi. Kompilyatsiya xatosi yoki runtime xatosi kelib chiqadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="ebe0a344-96f5-4000-91ca-606dae744d1a" class="numbered-list" start="2"><li><strong>Parent bermaslik</strong> — <code>new QWidget</code> bilan yaratilgan ob&#x27;yektga parent berilmasa, xotira sizishi (memory leak) sodir bo&#x27;ladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2462ec44-1238-449b-a702-a662d9cc8044" class="numbered-list" start="3"><li><strong>Eski </strong><code><strong>SIGNAL/SLOT</strong></code><strong> makroslarini ishlatish</strong> — xatolar faqat runtime da aniqlanadi. Zamonaviy funksiya ko&#x27;rsatkichi sintaksisini ishlating.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="88011027-e9d0-4701-b442-3b24ee14d4c9" class="numbered-list" start="4"><li><strong>Layout ishlatmaslik</strong> — absolyut pozitsiya bilan joylashtirilgan elementlar turli ekran o&#x27;lchamlarida buziladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e1fe4264-a0c4-42b8-8d65-28ded38ddb84" class="numbered-list" start="5"><li><strong>Event Loop ni bloklash</strong> — uzoq davom etadigan amalni asosiy oqimda (main thread) bajarish interfeysni &quot;muzlatadi&quot;. Bunday amallar uchun <code>QThread</code> yoki <code>QtConcurrent</code> ishlating.</li></ol></div><div style="display:contents" dir="auto"><h2 id="ca059e2b-711c-41a5-a826-bfd8b553f7db" class="">12.4. Mustaqil mashqlar</h2></div><div style="display:contents" dir="auto"><p id="6aae535b-ef8f-4430-b2cc-d527c96d95dc" class=""><strong>1-mashq (oson):</strong> Oddiy kalkulyator yarating: ikkita <code>QLineEdit</code> (sonlar uchun), to&#x27;rtta <code>QPushButton</code> (+, -, *, /), va natija uchun <code>QLabel</code>. Layout bilan chiroyli joylashtiring.</p></div><div style="display:contents" dir="auto"><p id="8bd64c1a-26fb-4b3e-a6b3-b746a0f87d80" class=""><strong>2-mashq (o&#x27;rta):</strong> To-Do List (vazifalar ro&#x27;yxati) dasturini yarating. <code>QListWidget</code> da vazifalar ko&#x27;rsinadi. Yangi vazifa qo&#x27;shish, bajarilgan deb belgilash (<code>QCheckBox</code>) va o&#x27;chirish imkoniyati bo&#x27;lsin. JSON faylga saqlash va yuklash amalga oshirilsin.</p></div><div style="display:contents" dir="auto"><p id="cca9de77-f9f0-4c2d-b8e9-c0132023084f" class=""><strong>3-mashq (murakkab):</strong> 11-bobdagi Talabalar tizimiga quyidagilarni qo&#x27;shing: <code>QMenuBar</code> bilan menyu (Fayl → Yangi/Saqlash/Chiqish), ustunlar bo&#x27;yicha saralash imkoniyati, va statistika oynasi (<code>QDialog</code> da o&#x27;rtacha GPA, talabalar soni va fakultet bo&#x27;yicha taqsimot).</p></div><div style="display:contents" dir="auto"><p id="c4a73375-50fc-4463-9987-b19417a0416c" class=""><strong>4-mashq (qo&#x27;shimcha):</strong> Oddiy matn muharriri (Notepad) yarating: <code>QTextEdit</code>, menyu (Yangi, Ochish, Saqlash, Saqlash sifatida), <code>QFileDialog</code> bilan fayl tanlash, va <code>QStatusBar</code> da fayl nomi va satrlar sonini ko&#x27;rsating.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

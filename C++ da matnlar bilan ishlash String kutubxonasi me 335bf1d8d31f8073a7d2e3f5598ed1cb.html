@@ -1,0 +1,888 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>C++ da matnlar bilan ishlash. String kutubxonasi metodlari.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="335bf1d8-d31f-8073-a7d2-e3f5598ed1cb" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/font_green.svg"/></div><h1 class="page-title" dir="auto">C++ da matnlar bilan ishlash. String kutubxonasi metodlari.</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="335bf1d8-d31f-8069-b2db-d2f6da50685c" class="block-color-blue">Satrlarga kirish</h2></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80ef-9196-ee517c6a9700" class="">Dasturlashda matnli ma&#x27;lumotlar (ismlar, manzillar, xabarlar) bilan ishlash eng ko&#x27;p uchraydigan vazifalardan biridir. C++ tilida buni amalga oshirishning ikkita asosiy yo‘li bor.</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8080-9bc8-d4b361998ece" class="">1.1. C-style string va C++ <code>std::string</code></h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80e5-b074-ccaeb4637732" class="">C++ tili C tilining davomchisi bo‘lgani uchun, unda hali ham eski uslubdagi matnlar ishlatiladi. Lekin zamonaviy dasturlashda <code>std::string</code> klassi mutloq yetakchidir.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-802a-9903-f43d00ffe923" class="bulleted-list"><li style="list-style-type:disc"><strong>C-style string:</strong> Bu shunchaki belgilar massivi (<code>char</code> array). Uning oxiri har doim maxfiy <code>\0</code> (null-terminator) belgisi bilan tugaydi.<div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-806d-993b-c4aea464b559" class="bulleted-list"><li style="list-style-type:circle"><em>Kamchiligi:</em> Hajmi chegaralangan, xotira bilan ishlash xavfli, matnlarni qo‘shish yoki solishtirish uchun qo‘shimcha funksiyalar (<code>strcpy</code>, <code>strlen</code>) kerak.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-803c-977c-f30598036075" class="bulleted-list"><li style="list-style-type:disc"><strong>C++ </strong><code><strong>std::string</strong></code><strong>:</strong> Bu maxsus klass bo‘lib, u massivni o‘z ichiga oladi, lekin uni boshqarishni to‘liq avtomatlashtiradi.<div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80b8-a104-c9636a0ad2bc" class="bulleted-list"><li style="list-style-type:circle"><em>Afzalligi:</em> Hajmi dinamik ravishda o‘zgaradi, xavfsiz va juda ko‘p tayyor metodlarga ega.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80e8-ae26-d0acd99de7c3" class="">1.2. Nega <code>std::string</code> ni tanlashimiz kerak?</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8046-a60a-cadcedafa952" class="">Talabalarga tushuntirishda quyidagi qiyosni keltirish mumkin:</p></div><div style="display:contents" dir="auto"><blockquote id="335bf1d8-d31f-8036-94cb-cc920ffd0117" class=""><strong>C-style string</strong> — bu qo‘lda yasalgan oddiy qog‘oz quti. Agar unga sig‘maydigan narsa solmoqchi bo‘lsangiz, quti yirtilib ketadi (Buffer Overflow).<br/><strong>std::string</strong> — bu &quot;sehrli&quot; sumka. Ichiga qancha narsa solsangiz, u o‘zi shuncha kengayaveradi.</blockquote></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8049-9fa1-ef14f3ae0d64" class=""><strong>Asosiy farqlar jadvali:</strong></p></div><div style="display:contents" dir="ltr"><table id="335bf1d8-d31f-8005-8d17-ed7491959621" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="335bf1d8-d31f-808b-9baa-dc7a28f798d1"><td id="XLP]" class="" style="width:201px"><strong>Xususiyat</strong></td><td id="kzxE" class="" style="width:287.96875px"><strong>C-style String (char[])</strong></td><td id="oh;n" class="" style="width:201.3854217529297px"><strong>C++ std::string</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="335bf1d8-d31f-80dc-8676-e4b98ddca03a"><td id="XLP]" class="" style="width:201px"><strong>Turi</strong></td><td id="kzxE" class="" style="width:287.96875px">Belgilar massivi</td><td id="oh;n" class="" style="width:201.3854217529297px">Klass (Obyekt)</td></tr></div><div style="display:contents" dir="ltr"><tr id="335bf1d8-d31f-8073-9ba3-e88b2deefe57"><td id="XLP]" class="" style="width:201px"><strong>Hajmi</strong></td><td id="kzxE" class="" style="width:287.96875px">Oldindan belgilangan (Statik)</td><td id="oh;n" class="" style="width:201.3854217529297px">Dinamik (O&#x27;zi o&#x27;zgaradi)</td></tr></div><div style="display:contents" dir="ltr"><tr id="335bf1d8-d31f-8050-b947-e6600bc0bbb8"><td id="XLP]" class="" style="width:201px"><strong>Birlashtirish</strong></td><td id="kzxE" class="" style="width:287.96875px"><code>strcat()</code> funksiyasi kerak</td><td id="oh;n" class="" style="width:201.3854217529297px">Shunchaki <code>+</code> operatori</td></tr></div><div style="display:contents" dir="ltr"><tr id="335bf1d8-d31f-80d8-a0ec-cd833388def8"><td id="XLP]" class="" style="width:201px"><strong>Xotira xavfsizligi</strong></td><td id="kzxE" class="" style="width:287.96875px">Past (Xato qilish oson)</td><td id="oh;n" class="" style="width:201.3854217529297px">Yuqori (Avtomatlashgan)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80d9-9c1e-f9df3892c0d4" class="">1.3. Xotira bilan ishlash (Dinamik xotira)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80c3-894e-c282de034592" class=""><code>std::string</code> ning eng katta siri shundaki, u matnni <strong>Heap</strong> (dinamik xotira) qismida saqlaydi.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-8090-9854-d2d876e5e466" class="bulleted-list"><li style="list-style-type:disc">Agar siz matnga yangi so‘z qo‘shsangiz va u joyga sig‘masa, <code>std::string</code> avtomatik ravishda xotiradan kattaroq joy ajratadi, eski matnni ko‘chiradi va bo‘sh joyni kengaytiradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-803e-a21a-fabac33e458e" class="bulleted-list"><li style="list-style-type:disc">Dasturchi sifatida siz &quot;xotira yetadimi?&quot; deb qayg‘urmaysiz.</li></ul></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80b5-900f-f7e6f337e60e" class="">1.4. Kutubxonani ulash va ishni boshlash</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80f7-9203-d27d9dc00903" class="">C++ da matnlar bilan ishlash uchun <code>#include &lt;string&gt;</code> sarlavha faylini ulashimiz shart. Shuningdek, u <code>std</code> nomlar fazosida joylashgan.</p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80a4-ad47-c77d88b80e76" class=""><strong>Eng oddiy namuna:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="335bf1d8-d31f-802a-8c42-ff9e3c9816ac" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt; // Satrlar bilan ishlash kutubxonasi
+
+using namespace std;
+
+int main() {
+    string salom = &quot;Assalomu alaykum&quot;;
+    string ism = &quot;Aziz&quot;;
+    
+    // Matnlarni birlashtirish (Concatenation)
+    string natija = salom + &quot;, &quot; + ism + &quot;!&quot;;
+    
+    cout &lt;&lt; natija &lt;&lt; endl; 
+    return 0;
+}</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="335bf1d8-d31f-809a-a897-d43b937a7e55"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-805c-9b9a-cd9720dbb858" class=""><code>std::string</code> — bu matnlar ustida amallar bajarishni osonlashtiruvchi kuchli vosita. U xotirani boshqarishni o‘z zimmasiga oladi va bizga faqat natija bilan ishlash imkonini beradi.</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="335bf1d8-d31f-807c-b753-fab6f4abaddc"/></div><div style="display:contents" dir="auto"><h2 id="335bf1d8-d31f-80b3-b593-da5645cecad0" class="block-color-blue">Satrlarni yaratish va kiritish-chiqarish</h2></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80a9-ac85-de1264770b15" class="">2.1. Satrlarni yaratish (Initsializatsiya)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8037-9a0d-fd062cc646e9" class="">C++ da <code>std::string</code> obyektini yaratishning bir necha usuli bor. Bu usullar dasturning turli joylarida qulaylik yaratadi:</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80fa-b910-f46456627088" class="bulleted-list"><li style="list-style-type:disc"><strong>Bo‘sh satr:</strong> <code>string s1;</code> — hozircha ichi bo‘sh.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80c8-bde9-c46e0a300899" class="bulleted-list"><li style="list-style-type:disc"><strong>Qiymat bilan:</strong> <code>string s2 = &quot;Salom&quot;;</code> — eng ko‘p ishlatiladigan usul.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-8057-afe0-c85089d510c1" class="bulleted-list"><li style="list-style-type:disc"><strong>Konstruktor orqali:</strong> <code>string s3(&quot;Dunyo&quot;);</code> — bevosita qiymat berish.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-8091-8891-ebff2f8c61e9" class="bulleted-list"><li style="list-style-type:disc"><strong>Nusxa olish:</strong> <code>string s4 = s2;</code> — bitta satrni ikkinchisiga nusxalash.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80cf-b1f8-cf2f98c7c22c" class="bulleted-list"><li style="list-style-type:disc"><strong>Takrorlanuvchi belgilar:</strong> <code>string s5(5, &#x27;A&#x27;);</code> — natija: <code>&quot;AAAAA&quot;</code>. (Juda foydali usul!)</li></ul></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80b5-a7ec-ed07e6968712" class="">2.2. Kiritish va chiqarish (Input/Output)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80f6-b262-df568c33c81f" class="">Mana shu joyda ko‘plab talabalar xatoga yo‘l qo‘yishadi. Satrni foydalanuvchidan o‘qib olishning ikki xil usuli bor:</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-800d-899f-d66cef578552" class="">A) <code>cin &gt;&gt;</code> operatori</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-805d-834a-c8388afa8405" class="">Bu usul satrni faqat <strong>birinchi bo‘shliqqa (probel)</strong> gacha o‘qiydi.</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-80a0-b48c-cab7e7f46934" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string ism;
+cout &lt;&lt; &quot;To&#x27;liq ismingizni kiriting: &quot;;
+cin &gt;&gt; ism; 
+// Agar &quot;Ali Valiyev&quot; deb yozsangiz, &#x27;ism&#x27; o&#x27;zgaruvchisiga faqat &quot;Ali&quot; yuklanadi.</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8047-8647-dd693ca060b0" class="">B) <code>getline()</code> funksiyasi</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8047-b87a-cf4fd0cc0562" class="">Agar sizga butun bir gapni (probellari bilan) o‘qib olish kerak bo‘lsa, <code>getline()</code> dan foydalanasiz.</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-80ce-b1f8-fb76cbef3633" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string toliqIsm;
+cout &lt;&lt; &quot;To&#x27;liq ismingizni kiriting: &quot;;
+getline(cin, toliqIsm); 
+// &quot;Ali Valiyev&quot; yozsangiz, hammasini o&#x27;qiydi.</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="335bf1d8-d31f-8067-9823-dd72a2794318"><div style="font-size:1.5em"><img class="icon notion-static-icon" src="https://www.notion.so/icons/gem_blue.svg"/></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8020-a10f-f2755a2581bb" class=""><strong>Maslahat:</strong> Agar siz <code>cin &gt;&gt;</code> dan keyin darrov <code>getline()</code> ishlatmoqchi bo‘lsangiz, oraliqda <code>cin.ignore();</code> funksiyasini chaqirib qo‘yishingiz shart. Aks holda, <code>getline()</code> oldingi kiritishdan qolgan &quot;Enter&quot; belgisini o‘qib oladi va foydalanuvchidan hech narsa so‘ramay o‘tib ketadi.</p></div></div></figure></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-807e-9f80-f38127914bc2" class="">2.3. Satrlarni birlashtirish (Concatenation)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8047-b000-c4edcc6f4c2b" class="">C++ da satrlarni ulash (qo‘shish) juda oson. Buning uchun <code>+</code> yoki <code>+=</code> operatorlari ishlatiladi.</p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-804a-b4e3-c798bd0ee45c" class="">C++</p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-806f-8110-c39a74e38ecb" class=""><code>string s1 = &quot;Dasturlash&quot;;<br/>string s2 = &quot; kursi&quot;;<br/><br/>string jami = s1 + s2; // &quot;Dasturlash kursi&quot;<br/>s1 += &quot; markazi&quot;;      // &quot;Dasturlash markazi&quot;</code></p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8064-8aca-c5256dd3a4f5" class=""><strong>Muhim qoida:</strong> Siz ikkita &quot;oddiy matn&quot;ni (literrallarni) <code>+</code> bilan qo‘sha olmaysiz. Kamida bittasi <code>string</code> turidagi o‘zgaruvchi bo‘lishi kerak.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80d0-a061-cc0fea4e63f4" class="bulleted-list"><li style="list-style-type:disc"><code>string s = &quot;A&quot; + &quot;B&quot;;</code> — <strong>Xato!</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80bf-b7fd-d6f47227ab9c" class="bulleted-list"><li style="list-style-type:disc"><code>string s = s1 + &quot;B&quot;;</code> — <strong>To‘g‘ri.</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="335bf1d8-d31f-805f-b68c-eb86ef009f22"/></div><div style="display:contents" dir="auto"><h2 id="335bf1d8-d31f-8064-8247-d5685b82a8e0" class="block-color-blue">O‘lcham va Sig‘im (Capacity) metodlari</h2></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8011-b576-f752e4bc8a35" class="">C++ da satrlar bilan ishlashda ikki xil tushunchani bir-biridan ajratib olish juda muhim: satrning <strong>haqiqiy uzunligi</strong> va unga xotiradan <strong>ajratilgan joy</strong>.</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80b4-a876-d38f01efa7fb" class="">3.1. <code>size()</code> va <code>length()</code>: Uzunlikni aniqlash</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-809f-9a8a-f7d66940885e" class="">Bu ikki metod mutlaqo bir xil vazifani bajaradi — satrdagi belgilar sonini qaytaradi.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-8003-a24d-d1b970f69667" class="bulleted-list"><li style="list-style-type:disc"><strong>Sintaksis:</strong> <code>s.size()</code> yoki <code>s.length()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80ec-9154-d73fa6e4f6fa" class="bulleted-list"><li style="list-style-type:disc"><strong>Qaytarish turi:</strong> <code>size_t</code> (musbat butun son).</li></ul></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-8054-9945-e7b661702741" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string s = &quot;Salom&quot;;
+cout &lt;&lt; s.size();   // 5
+cout &lt;&lt; s.length(); // 5</code></pre></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8027-8fa1-d4516d73bf08" class=""><strong>Nega ikkita?</strong> <code>length()</code> — bu satr tushunchasiga mos keladigan nom, <code>size()</code> esa C++ dagi barcha konteynerlar (vector, list va h.k.) uchun umumiy standart nomdir.</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-805e-956b-d0cb2588ed70" class=""><strong>3.2. </strong><code><strong>capacity()</strong></code><strong> va </strong><code><strong>max_size()</strong></code></h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80b7-85f2-e3f84f9b3216" class="">Mana bu joyda satrning &quot;kapoti ostidagi&quot; sirlar boshlanadi:<br/>• <code><strong>capacity()</strong></code>: Satrga xotiradan hozircha ajratilgan umumiy joy. Bu har doim <code>size()</code> dan katta yoki unga teng bo&#x27;ladi <em>size </em>≤ <em>capacity</em>. Satrga yangi belgilar qo&#x27;shganingizda, u har safar xotiradan yangi joy so&#x27;ramaydi, balki zaxiradagi joydan foydalanadi.<br/>• <code><strong>max_size()</strong></code>: Tizim va operatsion xotira imkoniyatiga qarab, satr nazariy jihatdan yetishi mumkin bo&#x27;lgan maksimal uzunlik.</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8000-b137-e3deb96cb6af" class="">3.3. <code>empty()</code> va <code>clear()</code></h3></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-804d-a1c5-f9cb026c2bf3" class="bulleted-list"><li style="list-style-type:disc"><code><strong>empty()</strong></code>: Satr bo&#x27;sh bo&#x27;lsa <code>true</code>, aks holda <code>false</code> qaytaradi. <code>s.size() == 0</code> deb yozishdan ko&#x27;ra tezroq va tushunarliroq ishlaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-8042-af8f-c92e69673854" class="bulleted-list"><li style="list-style-type:disc"><code><strong>clear()</strong></code>: Satr ichidagi barcha belgilarni o&#x27;chirib tashlaydi. Satr hajmi (<code>size</code>) 0 ga tushadi, lekin uning xotiradagi joyi (<code>capacity</code>) o&#x27;zgarmasdan qolishi mumkin.</li></ul></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-807f-bd60-dc23d93f3051" class="">3.4. <code>resize()</code> va <code>shrink_to_fit()</code></h3></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80ca-9219-e0b00ababb94" class="bulleted-list"><li style="list-style-type:disc"><code><strong>resize(n)</strong></code>: Satr hajmini <code>n</code> belgiga o&#x27;zgartiradi.<div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-804c-8962-c224225bd733" class="bulleted-list"><li style="list-style-type:circle">Agar yangi o&#x27;lcham kichik bo&#x27;lsa, ortiqcha belgilar kesib tashlanadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80cb-bcc3-de2b53a37617" class="bulleted-list"><li style="list-style-type:circle">Agar katta bo&#x27;lsa, bo&#x27;sh joylar yoki berilgan belgi bilan to&#x27;ldiriladi.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80dc-9073-c7a125b01e28" class="bulleted-list"><li style="list-style-type:disc"><code><strong>shrink_to_fit()</strong></code>: Satrning sig&#x27;imini (<code>capacity</code>) uning hajmi (<code>size</code>) bilan tenglashtiradi. Ortib qolgan zaxira xotirani tizimga qaytarib beradi.</li></ul></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80cf-b345-eb120bdf7468" class=""><strong>Amaliy misol:</strong></p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-809b-9504-da0bc2b15bcc" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string s = &quot;C++&quot;;
+cout &lt;&lt; &quot;Size: &quot; &lt;&lt; s.size() &lt;&lt; endl;          // 3
+cout &lt;&lt; &quot;Capacity: &quot; &lt;&lt; s.capacity() &lt;&lt; endl;  // Odatda 15 yoki 31 (kompilyatorga bog&#x27;liq)
+
+s.clear();
+if (s.empty()) {
+    cout &lt;&lt; &quot;Satr bo&#x27;shatildi!&quot; &lt;&lt; endl;
+}
+
+s = &quot;Dasturlash&quot;;
+s.resize(6);
+cout &lt;&lt; s &lt;&lt; endl; // &quot;Dastur&quot; (qolgan qismi kesildi)</code></pre></div><div style="display:contents" dir="auto"><hr id="335bf1d8-d31f-80bd-bd61-eb638503687d"/></div><div style="display:contents" dir="auto"><h2 id="335bf1d8-d31f-80c9-9683-e9c5cc3d18c6" class="block-color-blue">Elementlarga murojaat (Access)</h2></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-806e-97bc-cd38f5fa8aeb" class="">Satr bu — belgilar ketma-ketligi. Demak, biz uning ichidagi har bir harfga alohida murojaat qila olishimiz kerak. C++ da bunga bir necha yo&#x27;l bilan erishish mumkin.</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8040-91fe-cf1ebe87ae47" class="">4.1. <code>operator[]</code> va <code>at()</code>: Qaysi biri yaxshi?</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8047-aee3-c8b6e96ed60b" class="">Eng ko&#x27;p ishlatiladigan usul — bu massivlar kabi kvadrat qavslar <code>[]</code> dan foydalanish. Biroq, professional dasturlashda <code>at()</code> metodining ham o&#x27;z o&#x27;rni bor.</p></div><div style="display:contents" dir="ltr"><table id="335bf1d8-d31f-8026-a808-d6b68dc4c083" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="335bf1d8-d31f-806d-b513-dd7f81c67499"><td id="lKIL" class=""><strong>Metod</strong></td><td id="\Nvb" class=""><strong>Tavsifi</strong></td><td id="|o?r" class="" style="width:327px"><strong>Xavfsizlik darajasi</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="335bf1d8-d31f-8093-b484-ce1540630b94"><td id="lKIL" class=""><code><strong>s[i]</strong></code></td><td id="\Nvb" class="">To&#x27;g&#x27;ridan-to&#x27;g&#x27;ri indeks orqali murojaat.</td><td id="|o?r" class="" style="width:327px"><strong>Past.</strong> Agar noto&#x27;g&#x27;ri indeks (masalan, -1) bersangiz, dastur &quot;portlashi&quot; yoki kutilmagan natija berishi mumkin.</td></tr></div><div style="display:contents" dir="ltr"><tr id="335bf1d8-d31f-806d-b5f8-fde06b728b79"><td id="lKIL" class=""><code><strong>s.at(i)</strong></code></td><td id="\Nvb" class="">Metod orqali murojaat.</td><td id="|o?r" class="" style="width:327px"><strong>Yuqori.</strong> Agar indeks satr chegarasidan chiqib ketsa, dastur xato (<code>exception</code>) beradi va uni ushlab qolish imkoni bo&#x27;ladi.</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8070-b00c-ed3a99b7ebd3" class=""><strong>Misol:</strong></p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-8046-93d8-d01382038c76" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string s = &quot;Dastur&quot;;
+cout &lt;&lt; s[0] &lt;&lt; endl;    // &#x27;D&#x27;
+cout &lt;&lt; s.at(1) &lt;&lt; endl; // &#x27;a&#x27;
+
+// s[10] = &#x27;X&#x27;;    // Xavfli: xotiraning begonalar qismiga yozib yuborishi mumkin
+// s.at(10) = &#x27;X&#x27;; // Xavfsiz: &quot;out_of_range&quot; xatosini beradi</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80ed-8e37-e84f326ca4d0" class="">4.2. <code>front()</code> va <code>back()</code> (C++11)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8092-a27d-d1360d51c04f" class="">Bular satrning eng birinchi va eng oxirgi harfiga tezkor yetib borish uchun &quot;shirin&quot; metodlardir. <code>s[0]</code> yoki <code>s[s.size()-1]</code> deb yozishdan ko&#x27;ra tushunarliroq.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-802f-8eef-dbbbc49a2ddc" class="bulleted-list"><li style="list-style-type:disc"><code><strong>s.front()</strong></code>: Birinchi harfni qaytaradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-8004-bba0-fa6e6d2ea180" class="bulleted-list"><li style="list-style-type:disc"><code><strong>s.back()</strong></code>: Oxirgi harfni qaytaradi.</li></ul></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-803f-931e-fe9de4799ffe" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string s = &quot;Learning&quot;;
+s.front() = &#x27;l&#x27;; // &quot;learning&quot;
+s.back() = &#x27;!&#x27;;  // &quot;learnin!&quot;</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-801d-a4f9-ec52dd8db400" class="">4.3. <code>c_str()</code> va <code>data()</code>: &quot;Eski maktab&quot; bilan aloqa</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8024-9652-f8dc65bc0580" class="">Ba&#x27;zan siz C++ ning zamonaviy <code>string</code>idan foydalanasiz-u, lekin qaysidir eski kutubxona yoki funksiya (masalan, <code>printf</code> yoki fayllar bilan ishlovchi eski funksiyalar) faqat C-style (<code>char*</code>) matnni qabul qiladi.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-805a-b578-df0949c39dc0" class="bulleted-list"><li style="list-style-type:disc"><code><strong>s.c_str()</strong></code>: Satrni oxiri <code>\0</code> bilan tugaydigan o&#x27;zgarmas <code>const char*</code> massiviga aylantiradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80b7-b0a3-f251d1e1a4ea" class="bulleted-list"><li style="list-style-type:disc"><code><strong>s.data()</strong></code>: C++17 dan boshlab <code>c_str()</code> bilan deyarli bir xil vazifani bajaradi.</li></ul></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-804b-b867-d038b652f235" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string s = &quot;Salom&quot;;
+const char* c_matn = s.c_str(); 
+// Endi c_matn dan eski C funksiyalarida foydalanish mumkin.</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80e6-b64c-e28794ceb3ba" class="">4.4. Satr ichida aylanish (Iteratsiya)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-806c-bdce-faa981d87599" class="">Satrning har bir harfini o&#x27;zgartirish yoki tekshirish uchun <code>for</code> tsiklidan foydalanishning eng zamonaviy usuli (Range-based for loop):</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-800e-9103-e1dea597675b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string s = &quot;abc&quot;;
+for (char &amp;harf : s) {
+    harf = toupper(harf); // Har bir harfni katta qiladi
+}
+cout &lt;&lt; s; // &quot;ABC&quot;</code></pre></div><div style="display:contents" dir="auto"><hr id="335bf1d8-d31f-80d4-91ed-d2f56819d792"/></div><div style="display:contents" dir="auto"><h2 id="335bf1d8-d31f-809a-a3dd-d2a4b9f45ce7" class="block-color-blue">Satrni tahrirlash (Modifiers)</h2></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-803b-99bd-f8df43ebcd3a" class="">5.1. <code>push_back()</code> va <code>pop_back()</code> (Harfma-harf ishlash)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80bf-99e7-e92f44cec06e" class="">Agar sizga matnning oxiriga bittagina <strong>belgi (char)</strong> qo&#x27;shish yoki oxirgi belgini o&#x27;chirib tashlash kerak bo&#x27;lsa, bu metodlar juda tez ishlaydi. Ular xuddi <code>std::vector</code> dagi kabi mantiqda ishlaydi.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80c7-99ef-dd41cb32dc16" class="bulleted-list"><li style="list-style-type:disc"><code><strong>push_back(char)</strong></code>: Matn oxiriga bitta belgi yopishtiradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80e1-a890-eee0b231a971" class="bulleted-list"><li style="list-style-type:disc"><code><strong>pop_back()</strong></code>: Matnning eng oxirgi belgisini o&#x27;chiradi (hech narsa qaytarmaydi).</li></ul></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-80f8-b730-d994fd7fba33" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string s = &quot;Salom&quot;;
+s.push_back(&#x27;!&#x27;); // Natija: &quot;Salom!&quot;
+s.pop_back();     // Natija: &quot;Salom&quot; (Undov belgisi o&#x27;chdi)</code></pre></div><div style="display:contents" dir="auto"><blockquote id="335bf1d8-d31f-809a-8a9e-c08fa6e488b3" class=""><code>push_back</code> faqat bitta belgi (<code>&#x27;A&#x27;</code>) qabul qiladi, matn (<code>&quot;A&quot;</code>) emas.</blockquote></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80d7-b899-f629f3884d47" class="">5.2. <code>append()</code>: Matnni uzaytirish</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80e5-a8de-ffccc760d3ba" class="">Biz 2-bobda matnlarni qo&#x27;shish uchun <code>+=</code> operatorini ko&#x27;rgan edik. <code>append()</code> ham xuddi shu ishni bajaradi, lekin u ko&#x27;proq imkoniyatlarga ega.</p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-805e-b2dd-fdbe9e9b2a31" class="">Masalan, siz boshqa matnning faqat ma&#x27;lum bir qismini yoki bir xil belgini bir necha marta qo&#x27;shmoqchi bo&#x27;lsangiz:</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-803d-82b4-efde001a58ba" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string s = &quot;C++ &quot;;
+string qoshimcha = &quot;juda qiziq til!&quot;;
+
+// Oddiy qo&#x27;shish (+= bilan bir xil)
+s.append(&quot;dasturlash &quot;); // &quot;C++ dasturlash &quot;
+
+// Boshqa matnning faqat bir qismini qo&#x27;shish (boshlanish indeksi, uzunligi)
+s.append(qoshimcha, 0, 10); // &quot;C++ dasturlash juda qiziq&quot;
+
+// Belgini takrorlab qo&#x27;shish (soni, belgi)
+s.append(3, &#x27;!&#x27;); // &quot;C++ dasturlash juda qiziq!!!&quot;</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80bd-994a-e2b6565f5866" class="">5.3. <code>insert()</code> va <code>erase()</code></h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8085-b687-c9fee726d3c5" class="">Bu ikki metod yordamida siz matnning <strong>istalgan joyiga</strong> aralashishingiz mumkin.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-802a-8b86-fb119e259f02" class="bulleted-list"><li style="list-style-type:disc"><code><strong>insert(index, matn)</strong></code>: Berilgan <code>index</code> (joylashuv) dan boshlab yangi matnni qistirib qo&#x27;yadi. Asosiy matnning qolgan qismi o&#x27;ngga suriladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-8024-b2a1-e23c051c10a7" class="bulleted-list"><li style="list-style-type:disc"><code><strong>erase(index, uzunlik)</strong></code>: Berilgan <code>index</code> dan boshlab, ko&#x27;rsatilgan <code>uzunlik</code> dagi belgilarni o&#x27;chirib tashlaydi.</li></ul></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80b4-a93b-d27b2b678fd6" class=""><strong>Amaliy misol:</strong></p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8015-bc1a-c67fb643b46d" class="">Tasavvur qiling, bizda talabaning ism-sharifi bor, lekin u yerda xato ketgan.</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-803f-8efe-d44ad423ab0e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string ism = &quot;Aliyev Valiyev&quot;;
+
+// 1. O&#x27;rtasiga ism qo&#x27;shamiz
+ism.insert(7, &quot;Vali &quot;); 
+cout &lt;&lt; ism &lt;&lt; endl; // Natija: &quot;Aliyev Vali Valiyev&quot;
+
+// 2. Ortiqcha &quot;Valiyev&quot; ni o&#x27;chirib tashlaymiz
+// 12-indeksdan boshlab 7 ta belgini o&#x27;chiramiz
+ism.erase(12, 7);
+cout &lt;&lt; ism &lt;&lt; endl; // Natija: &quot;Aliyev Vali&quot;</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8053-979f-f95da69078a0" class="">5.4. <code>replace()</code>: Almashtirish san&#x27;ati</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-802c-beec-e505ea98890c" class="">Agar siz matnning bir qismini o&#x27;chirib, o&#x27;rniga darhol boshqa narsa yozmoqchi bo&#x27;lsangiz, <code>erase</code> va <code>insert</code> ni alohida ishlatib o&#x27;tirmasdan, bitta <code>replace()</code> dan foydalanish qulayroq.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-801b-bf53-e3b9c4f323da" class="bulleted-list"><li style="list-style-type:disc"><strong>Sintaksis:</strong> <code>replace(boshlash_indeksi, o&#x27;chiriladigan_uzunlik, yangi_matn)</code></li></ul></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-8020-907a-e43697c69c5f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string gap = &quot;C++ bu qiyin til.&quot;;
+
+// 7-indeksdan boshlab (&quot;qiyin&quot; so&#x27;zi), 5 ta belgini o&#x27;chirib,
+// o&#x27;rniga &quot;kuchli&quot; so&#x27;zini qo&#x27;yamiz.
+gap.replace(7, 5, &quot;kuchli&quot;);
+
+cout &lt;&lt; gap &lt;&lt; endl; // Natija: &quot;C++ bu kuchli til.&quot;</code></pre></div><div style="display:contents" dir="auto"><hr id="335bf1d8-d31f-8072-af25-cca5b4937a98"/></div><div style="display:contents" dir="auto"><h2 id="335bf1d8-d31f-80ee-b012-fcc88bf44096" class="block-color-blue">Qidiruv va Kesib olish (Operations)</h2></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80ac-ab56-e95b4b8d4443" class="">Dasturlashda matn ichidan kerakli ma&#x27;lumotni qidirib topish eng ko&#x27;p bajariladigan amallardan biridir. Tasavvur qiling, sizda yuzlab talabalarning elektron pochta manzillari ro&#x27;yxati bor va siz faqat ma&#x27;lum bir domeniga (masalan, <code>@gmail.com</code>) ega bo&#x27;lganlarini ajratib olmoqchisiz. Buning uchun bizga qidiruv va kesib olish metodlari yordam beradi.</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8033-9fbc-cc9011c06cdf" class="">6.1. <code>find()</code> va yashirin qahramon — <code>string::npos</code></h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80c3-a0e5-cdbedb8a0390" class=""><code>find()</code> metodi matn ichidan berilgan so&#x27;z yoki belgini qidiradi va uning <strong>birinchi uchragan indeksini</strong> qaytaradi.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-8087-a81f-f1b0df4d71db" class="bulleted-list"><li style="list-style-type:disc"><strong>Sintaksis:</strong> <code>s.find(&quot;izlanayotgan_soz&quot;)</code></li></ul></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-804f-b724-d14fc9a7215c" class=""><strong>Eng muhim qoida:</strong> Agar qidirilayotgan so&#x27;z matn ichida umuman yo&#x27;q bo&#x27;lsa nima bo&#x27;ladi? U <code>-1</code> qaytarmaydi! Buning o&#x27;rniga u C++ dagi maxsus o&#x27;zgarmas qiymat — <code><strong>string::npos</strong></code> ni qaytaradi (bu odatda kompyuter xotirasidagi eng katta musbat sondir).</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-8078-99db-e40601d5246c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string matn = &quot;C++ dasturlash tili juda qiziqarli&quot;;
+    
+    // &quot;dasturlash&quot; so&#x27;zi qaysi indeksdan boshlanishini topamiz
+    size_t joylashuv = matn.find(&quot;dasturlash&quot;);
+    
+    if (joylashuv != string::npos) {
+        cout &lt;&lt; &quot;So&#x27;z topildi! Indeksi: &quot; &lt;&lt; joylashuv &lt;&lt; endl; // Natija: 4
+    } else {
+        cout &lt;&lt; &quot;So&#x27;z topilmadi!&quot; &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8013-8f15-d40bdb5d632d" class="">6.2. <code>rfind()</code>: Teskari qidiruv</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8083-94de-c6869b5fdecd" class="">Agar <code>find()</code> matnni boshidan (chapdan) o&#x27;qishni boshlasa, <code>rfind()</code> (reverse find) matnning <strong>oxiridan (o&#x27;ngdan) boshlab</strong> qidiradi. Bu, masalan, faylning kengaytmasini (nuqtadan keyingi qismini) topishda juda qo&#x27;l keladi.</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-8094-9e94-fec2320574ae" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string fayl = &quot;talabalar_royxati.docx.pdf&quot;;
+size_t oxirgi_nuqta = fayl.rfind(&#x27;.&#x27;);
+// Bu yerda indeks birinchi nuqtani emas, eng oxirgi nuqtani ko&#x27;rsatadi.</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80d6-8e11-f6f8bb71badf" class="">6.3. <code>find_first_of()</code> va <code>find_last_of()</code></h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8009-9b7a-c84c15eebf6b" class="">Bu metodlar <code>find()</code> dan farq qiladi. Ular butun boshli so&#x27;zni emas, balki <strong>berilgan belgilar to&#x27;plamidan ixtiyoriy bittasini</strong> qidiradi.</p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8048-aafb-fa4648cd99cc" class="">Masalan, matndagi birinchi raqamni topmoqchisiz:</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-80db-b907-d8834391ffde" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string parol = &quot;Passw0rd123&quot;;
+// &#x27;0&#x27; dan &#x27;9&#x27; gacha bo&#x27;lgan ixtiyoriy raqamni qidiradi
+size_t birinchi_raqam = parol.find_first_of(&quot;0123456789&quot;);
+
+if (birinchi_raqam != string::npos) {
+    cout &lt;&lt; &quot;Birinchi raqam shu indeksda: &quot; &lt;&lt; birinchi_raqam &lt;&lt; endl; // Natija: 5 (ya&#x27;ni &#x27;0&#x27; belgisi)
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-807f-97da-f48f7b784b6e" class="">6.4. <code>substr()</code>: Matndan nusxa kesib olish (Substring)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8064-8afd-e9121c3a7fed" class="">Bu metod matnning ichidan faqat o&#x27;zimizga kerakli qismini &quot;kesib olib&quot;, yangi matn sifatida qaytaradi. Asosiy matnning o&#x27;zi o&#x27;zgarmaydi.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80a1-a14c-f7d35b367a61" class="bulleted-list"><li style="list-style-type:disc"><strong>Sintaksis:</strong> <code>s.substr(boshlash_indeksi, uzunlik)</code></li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80ba-a79f-df91c494c224" class="bulleted-list"><li style="list-style-type:disc">Agar <code>uzunlik</code> berilmasa, ko&#x27;rsatilgan indeksdan boshlab to matn oxirigacha kesib oladi.</li></ul></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80e4-b99d-f092a3bcf404" class=""><strong>Amaliy misol: Elektron pochtadan logini ajratib olish</strong><br/>Tasavvur qilaylik, talabaning pochtasi berilgan va biz unga qarab murojaat qilish uchun <code>@</code> belgisigacha bo&#x27;lgan ismini ajratib olishimiz kerak.</p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-802b-8d97-cb9c488fd9f0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string email = &quot;ali.valiyev@university.uz&quot;;
+
+// 1. Avval &#x27;@&#x27; belgisining o&#x27;rnini topamiz
+size_t kuchukcha = email.find(&#x27;@&#x27;);
+
+if (kuchukcha != string::npos) {
+    // 2. 0-indeksdan boshlab, &#x27;@&#x27; belgisigacha bo&#x27;lgan qismni kesib olamiz
+    string login = email.substr(0, kuchukcha);
+    
+    // 3. &#x27;@&#x27; dan keyingi domen qismini kesib olamiz (uzunlik bermasak, oxirigacha oladi)
+    string domen = email.substr(kuchukcha + 1);
+    
+    cout &lt;&lt; &quot;Talaba logini: &quot; &lt;&lt; login &lt;&lt; endl; // ali.valiyev
+    cout &lt;&lt; &quot;Universitet domeni: &quot; &lt;&lt; domen &lt;&lt; endl; // university.uz
+}</code></pre></div><div style="display:contents" dir="auto"><hr id="335bf1d8-d31f-805f-8ea3-e1ee275d5107"/></div><div style="display:contents" dir="auto"><h2 id="335bf1d8-d31f-805b-859b-ec375a1263c5" class="block-color-blue">Taqqoslash va Konvertatsiya (Conversion)</h2></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8089-b576-d7e0ba07ab88" class="">Dasturlashda ko&#x27;pincha matnlarni alifbo tartibida saralash (masalan, talabalar ro&#x27;yxatini shakllantirish) yoki fayldan o&#x27;qilgan matnli raqamlarni (masalan, &quot;123&quot;) haqiqiy matematik hisob-kitoblar uchun sonlarga aylantirishga to&#x27;g&#x27;ri keladi. Bu bobda biz aynan shu jarayonlarni ko&#x27;rib chiqamiz.</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8038-aad5-c0043667f2fd" class="block-color-default">7.1. Matnlarni taqqoslash: <code>compare()</code> vs Operatorlar</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80df-9e21-fdc614e151b8" class="">C++ da ikkita satrni teng yoki teng emasligini tekshirish uchun oddiy <code>==</code> va <code>!=</code> operatorlaridan foydalanish mumkin. Shuningdek, <code>&lt;</code> va <code>&gt;</code> operatorlari orqali ularni alifbo bo&#x27;yicha solishtirish ham mukammal ishlaydi.</p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80a7-b042-d0ac3c3f3749" class="">Lekin, <code>compare()</code> metodi bizga ko&#x27;proq nazorat va batafsil ma&#x27;lumot beradi. U ikkita matnni belgi-ba-belgi (ASCII kodlari asosida) solishtiradi.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-806b-8aa1-c3c47e3d3568" class="bulleted-list"><li style="list-style-type:disc"><strong>Sintaksis:</strong> <code>s1.compare(s2)</code></li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-800c-835b-d0f7988dd3d4" class="bulleted-list"><li style="list-style-type:disc"><strong>Qaytaradigan natijalari:</strong><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80a0-b7ce-e491657777bb" class="bulleted-list"><li style="list-style-type:circle"><code>0</code>: Ikkala matn aynan bir xil.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80b8-82ee-fce0ebb247b3" class="bulleted-list"><li style="list-style-type:circle"><code>&lt; 0</code> (manfiy son): <code>s1</code> alifboda <code>s2</code> dan <strong>oldin</strong> keladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80c4-ab72-e1029fae10bb" class="bulleted-list"><li style="list-style-type:circle"><code>&gt; 0</code> (musbat son): <code>s1</code> alifboda <code>s2</code> dan <strong>keyin</strong> keladi.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80e5-8a75-f6b69072c8c4" class=""><strong>Amaliy misol: Talabalarni saralash mantig&#x27;i</strong></p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-8012-9c7b-db5c073f25ce" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string ism1 = &quot;Aliyev&quot;;
+    string ism2 = &quot;Valiyev&quot;;
+
+    int natija = ism1.compare(ism2);
+
+    if (natija == 0) {
+        cout &lt;&lt; &quot;Ismlar bir xil.&quot; &lt;&lt; endl;
+    } else if (natija &lt; 0) {
+        cout &lt;&lt; ism1 &lt;&lt; &quot; ro&#x27;yxatda &quot; &lt;&lt; ism2 &lt;&lt; &quot; dan oldin turadi.&quot; &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; ism1 &lt;&lt; &quot; ro&#x27;yxatda &quot; &lt;&lt; ism2 &lt;&lt; &quot; dan keyin turadi.&quot; &lt;&lt; endl;
+    }
+    // Natija: Aliyev ro&#x27;yxatda Valiyev dan oldin turadi.
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-807e-80d2-d22ae15cc28e" class=""><em>Qo&#x27;shimcha qulaylik:</em> <code>compare()</code> yordamida matnning faqat ma&#x27;lum bir qismini boshqa matn bilan solishtirish ham mumkin: <code>s1.compare(boshlash_indeksi, uzunlik, s2)</code>.</p></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-8037-85d9-f7d49204db67" class="">7.2. Sonlarni matnga aylantirish: <code>to_string()</code></h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80bf-82a4-f9686b9ec9af" class="">Dastur interfeysida foydalanuvchiga qandaydir ma&#x27;lumotni chiqarmoqchi bo&#x27;lsangiz (masalan, &quot;Sizning balingiz: 85&quot;), raqamni matnga qo&#x27;shish kerak bo&#x27;ladi. Eski C tilida bu biroz mashaqqatli edi, lekin C++11 standartidan boshlab bu juda osonlashdi.</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80a1-b3a4-e781733b6185" class="bulleted-list"><li style="list-style-type:disc"><strong>Sintaksis:</strong> <code>to_string(son)</code> (U butun va o&#x27;nli kasr sonlarni qabul qila oladi).</li></ul></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-803c-8ebc-fd0bba5c9ee7" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int yosh = 20;
+double baho = 4.5;
+
+string malumot = &quot;Talaba yoshi: &quot; + to_string(yosh) + &quot;, O&#x27;rtacha bali: &quot; + to_string(baho);
+cout &lt;&lt; malumot &lt;&lt; endl; 
+// Natija: Talaba yoshi: 20, O&#x27;rtacha bali: 4.500000</code></pre></div><div style="display:contents" dir="auto"><h3 id="335bf1d8-d31f-80f4-94af-fa4ccb59d73a" class="">7.3. Matnni songa aylantirish (Parsing)</h3></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8022-9ddc-e5bebc90b29d" class="">Tasavvur qiling, sizga universitet ma&#x27;lumotlar bazasidan fayl kelib tushdi. Fayl ichida talabalarning ID raqamlari matn ko&#x27;rinishida yozilgan: <code>&quot;2026105&quot;</code>. Bu ID ustida arifmetik amal bajarish uchun uni haqiqiy butun songa (<code>int</code> yoki <code>long</code>) aylantirish kerak.</p></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-806e-a2e4-f96cbd538264" class="">Buning uchun C++ da maxsus funksiyalar guruhi mavjud:</p></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80ca-af0c-cdb74fdc32a8" class="bulleted-list"><li style="list-style-type:disc"><code><strong>stoi()</strong></code> (String TO Integer): Matnni <code>int</code> ga o&#x27;tkazadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-808d-b325-c8c02b0f8fa6" class="bulleted-list"><li style="list-style-type:disc"><code><strong>stod()</strong></code> (String TO Double): Matnni <code>double</code> (kasr son) ga o&#x27;tkazadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="335bf1d8-d31f-80e4-a53b-d59e5841ca6a" class="bulleted-list"><li style="list-style-type:disc"><code><strong>stoll()</strong></code> (String TO Long Long): Juda katta sonlar uchun.</li></ul></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-80a7-859e-c60327daf284" class=""><strong>Amaliy misol:</strong></p></div><div style="display:contents" dir="auto"><pre id="335bf1d8-d31f-8092-b0c8-fede7c8919b9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">string matn_son = &quot;150&quot;;
+string matn_kasr = &quot;3.1415&quot;;
+
+int butun_son = stoi(matn_son);       // 150
+double kasr_son = stod(matn_kasr);    // 3.1415
+
+// Endi bemalol arifmetik amallar bajarish mumkin:
+int jami = butun_son + 50;            // 200</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="335bf1d8-d31f-806f-a6ac-c2fa77112360"><div style="font-size:1.5em"><img class="icon notion-static-icon" src="https://www.notion.so/icons/gem_blue.svg"/></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8037-b7d9-f05c19a30807" class=""><strong>Xavfsizlik qoidasi (Best Practice):</strong><br/>Agar foydalanuvchi adashib son o&#x27;rniga harf kiritib yuborsa (<code>string s = &quot;salom&quot;; int x = stoi(s);</code>), dastur <code>invalid_argument</code> xatoligini (exception) berib, qulab tushadi. Professional dasturlarda bunday holatlarni <code>try-catch</code> bloki yordamida nazoratga olish tavsiya etiladi.</p></div></div></figure></div><div style="display:contents" dir="auto"><p id="335bf1d8-d31f-8076-ae49-c192a0909e88" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

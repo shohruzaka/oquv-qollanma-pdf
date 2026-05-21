@@ -1,0 +1,904 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Abstrakt classlar va Interfeyslar orqali dastur dizaynini qurish.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="305bf1d8-d31f-8002-b346-ff06d194c4c1" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/ghost_green.svg"/></div><h1 class="page-title" dir="auto">Abstrakt classlar va Interfeyslar orqali dastur dizaynini qurish.</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><blockquote id="330bf1d8-d31f-8057-b70d-f7754b58b868" class=""><strong>Abstrakt klasslar va Toza (Pure) virtual funksiyalar</strong> - bu OYDning (Obyektga Yo‘naltirilgan Dasturlash) &quot;arxitektura&quot; qismi hisoblanadi. Agar avvalgi mavzular kod yozish haqida bo&#x27;lsa, bu mavzu <strong>tizimni loyihalash</strong> haqida.</blockquote></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-8029-9877-e54102e3e75a" class="block-color-blue">Abstraksiya falsafasi va ehtiyoj</h2></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8052-b75e-fb9c6abc00c0" class="">1.1. Abstraksiya nima? (Sodda tushuntirish)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80e4-981f-ee1b477fa285" class="">Tasavvur qiling, siz universitet rektori sifatida buyruq beryapsiz: <em>&quot;Barcha </em><em><strong>foydalanuvchilar</strong></em><em> tizimga kirishda o‘z parolini tasdiqlasin!&quot;</em>.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8089-9107-d22053d67d39" class="">Bu yerda &quot;Foydalanuvchi&quot; (User) tushunchasi - bu <strong>abstraksiya</strong>.</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8051-a9fc-cec897f48917" class="bulleted-list"><li style="list-style-type:disc">Haqiqiy hayotda siz ko‘chada shunchaki &quot;Foydalanuvchi&quot;ni uchratmaysiz.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8055-b467-dd6841d5a48f" class="bulleted-list"><li style="list-style-type:disc">Siz yoki <strong>Talaba</strong>ni, yoki <strong>O‘qituvchi</strong>ni uchratasiz.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80da-af53-dfecab61dc2a" class="bulleted-list"><li style="list-style-type:disc">&quot;Foydalanuvchi&quot; - bu umumiy g&#x27;oya, xolos. Uning vazifasi hamma uchun umumiy bo&#x27;lgan qoidalarni (masalan: ism, familiya, login) belgilab berishdir.</li></ul></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8047-bb51-ca048ce8ccea" class="">1.2. Nega bizga &quot;noma&#x27;lum&quot; klasslar kerak?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-805b-965d-c885fa8e7c11" class="">Sizda savol tug‘ilishi mumkin: <em>&quot;Nega darrov Student klassini yozib qo‘ya qolmaymiz?&quot;</em>.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8020-bcfd-cb88fe236aaf" class=""><strong>Sababi:</strong> Agar bizda <code>User</code> degan umumiy tushuncha bo‘lmasa, biz har bir yangi turdagi odam (masalan, Admin, Mehmon, Kutubxonachi) uchun hamma narsani boshidan yozishimiz kerak bo‘ladi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-808e-8c96-f5e64a49ef9f" class="">Abstrakt klass bizga <strong>&quot;Shartnoma&quot;</strong> vazifasini o‘taydi. U aytadi: <em>&quot;Agar sen ushbu universitet tizimida foydalanuvchi bo&#x27;lmoqchi bo&#x27;lsang, isming bo&#x27;lishi shart va albatta profil ma&#x27;lumotlarini ko&#x27;rsata olishing (info) shart!&quot;</em>. Lekin u ma&#x27;lumotlar qanday ko&#x27;rinishda chiqishini o&#x27;zi belgilamaydi, buni farzandlariga qoldiradi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8059-81de-ea38308ab801" class="">1.3. Real hayotiy misol: Geometrik shakllar</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8016-a6a7-d88fbdbc0e19" class="">Bu mavzuni tushunish uchun eng klassik misol - <strong>Shakl</strong> (Shape).</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-802f-b83d-e208f1433662" class="bulleted-list"><li style="list-style-type:disc">Sizdan kimdir &quot;Menga shakl chizib ber&quot; deb so&#x27;rasa, siz to&#x27;xtab qolasiz. &quot;Qanaqa shakl? Aylanami? Kvadratmi?&quot;.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8018-836c-ff689d0429bd" class="bulleted-list"><li style="list-style-type:disc">&quot;Shakl&quot; klassi o&#x27;z-o&#x27;zidan mavjud bo&#x27;la olmaydi. Siz shaklning yuzasini hisoblay olmaysiz, chunki uning formulasi yo&#x27;q.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80e5-8b83-f7943b854f5d" class="bulleted-list"><li style="list-style-type:disc">Lekin har qanday shaklning (aylana bo&#x27;ladimi, kvadratmi) <strong>yuzasi bo&#x27;lishi kerakligi</strong> aniq haqiqat.</li></ul></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80ee-9a74-f49f57832ed8" class="">1.4. Dasturlashdagi o‘rni</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8007-92d7-f769dec6a8c9" class="">Abstrakt klasslar dastur arxitekturasini qurishda <strong>poydevor</strong> vazifasini bajaradi. Ular:</p></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8025-9a71-dea8f30a943b" class="numbered-list" start="1"><li><strong>Standart o‘rnatadi:</strong> Hamma farzand klasslar bir xil metodlarga ega bo‘lishini ta’minlaydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8018-b0f2-d44f0460ae7d" class="numbered-list" start="2"><li><strong>Xatolikdan asraydi:</strong> Dasturchi adashib &quot;umumiy foydalanuvchi&quot; yaratib qo&#x27;ymasligini (chunki u hali kimligi aniq emas) ta&#x27;minlaydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80cb-8693-df39d0d1bca0" class="numbered-list" start="3"><li><strong>Tizimni kengaytiradi:</strong> Keyinchalik yangi turdagi foydalanuvchi qo&#x27;shilsa, tizimning boshqa qismlarini o&#x27;zgartirish shart bo&#x27;lmaydi.</li></ol></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="330bf1d8-d31f-8089-8e5e-ff702ebabe87"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8035-8f8b-f3649e3b9d22" class="">Abstrakt klass - bu hali to‘liq bitmagan, lekin kelajakdagi barcha farzandlar amal qilishi kerak bo‘lgan <strong>yo‘riqnoma</strong>. U &quot;Nima qilish kerak?&quot; degan savolga javob beradi, lekin &quot;Qanday qilishni?&quot; farzandlarining o&#x27;ziga qo&#x27;yib beradi.</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8028-ab29-e66e702a688b"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-80c9-8131-fe0120360f96" class="block-color-blue">Toza virtual funksiyalar (Pure Virtual Functions)</h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-807d-90dd-ef545e52bb09" class="">Oddiy virtual funksiya va toza virtual funksiyaning farqi shundaki, toza virtual funksiyaning <strong>tanasi (body)</strong> bo‘lmaydi. U shunchaki: &quot;Shunday funksiya bo‘lishi shart!&quot; degan talabdir.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80e9-aeb1-f4a123d0e068" class="">2.1. Sintaksis: Nega aynan <code>= 0</code>?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-805d-b31a-c389eed2e6fc" class="">C++ yaratuvchisi Bjarne Stroustrup yangi kalit so‘z qo‘shib tilni murakkablashtirmaslik uchun, funksiyani nolga tenglab qo‘yish usulini tanlagan. Bu kompilyatorga: &quot;Bu funksiyaning manzili hozircha yo‘q (nol)&quot;, deb aytishning bir yo‘li.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-800a-b4a5-c4bbc03b7188" class=""><strong>Umumiy sintaksis:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="330bf1d8-d31f-800a-9b05-d79d6eb0be11" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">virtual qaytarish_turi funksiya_nomi(parametrlar) = 0;</code></pre></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80d0-840c-cc8b072b5bf5" class="">2.2. &quot;Majburiyat&quot; tushunchasi</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8033-87b0-cbbb2b1db24c" class="">Toza virtual funksiya — bu ota klassning o‘z farzandlariga qo‘ygan <strong>qatiy talabi</strong>.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8097-9070-f77052368b85" class="">Tasavvur qiling, <code>User</code> klassida <code>login()</code> degan funksiya bor.</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8037-bf25-e9cb35afd39d" class="bulleted-list"><li style="list-style-type:disc"><strong>Talaba</strong> login qilishi uchun ID-karta kerak.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80e6-b7e0-c33421857a07" class="bulleted-list"><li style="list-style-type:disc"><strong>O‘qituvchi</strong> login qilishi uchun esa Face-ID yoki maxsus token kerak.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80dd-937a-ea94cb4c61aa" class="bulleted-list"><li style="list-style-type:disc"><code>User</code> klassi hamma qanday login qilishini bilmaydi, shuning uchun u shunchaki: &quot;Login funksiyasi bo‘lishi shart, uni har kim o‘zi uchun yozib olsin&quot;, deydi.</li></ul></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80b0-bed6-fe6dfb34117f" class="">2.3. Amaliy kod: User klassi misolida</h3></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-807a-b5b8-e64a7f583424" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+// Bu klass endi &quot;Abstrakt&quot; hisoblanadi
+class User {
+public:
+    string name;
+
+    // Toza virtual funksiya (Pure virtual function)
+    virtual void login() = 0; 
+
+    void logout() { // Oddiy funksiya ham bo&#x27;lishi mumkin
+        cout &lt;&lt; name &lt;&lt; &quot; tizimdan chiqdi.&quot; &lt;&lt; endl;
+    }
+};
+
+class Student : public User {
+public:
+    void login() override {
+        cout &lt;&lt; &quot;Talaba ID-karta orqali tizimga kirdi.&quot; &lt;&lt; endl;
+    }
+};
+
+class Teacher : public User {
+public:
+    void login() override {
+        cout &lt;&lt; &quot;O&#x27;qituvchi login va parol orqali tizimga kirdi.&quot; &lt;&lt; endl;
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-803b-8197-c7f5c5dc5069" class="">2.4. Kompilyator nazorati</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80dd-a654-fe0bd14d7628" class="">Toza virtual funksiyaning eng zo‘r tomoni — bu uning <strong>majburiyligidir</strong>.<br/>Agar siz <code>Student</code> klassini yaratib, lekin uning ichida <code>login()</code> funksiyasini yozishni (override qilishni) unutib qoldirsangiz, dastur <strong>ishga tushmaydi</strong>. Kompilyator sizga: <em>&quot;Hoy, sen shartnomani buzyapsan! Student klassi login qila olmaydi!&quot;</em> deb xato beradi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80cb-a890-e15f3770502f" class="">2.5. Nega undan obyekt olib bo&#x27;lmaydi?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-801c-b882-cdb62cbeb1d3" class="">Agar siz <code>User u1;</code> deb yozmoqchi bo&#x27;lsangiz, C++ bunga ruxsat bermaydi.<br/><strong>Mantiqan o&#x27;ylab ko&#x27;ring:</strong> Agar <code>u1.login()</code> deb chaqirsangiz, u nima qilishi kerak? Axir <code>User</code>ning ichida <code>login</code> funksiyasining kodi yo&#x27;q-ku! Shu sababli, toza virtual funksiyasi bor klassdan hech qachon obyekt yaratib bo&#x27;lmaydi.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-809b-9051-e91a138d2bfe"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-8023-9581-dcfc0d3987f6" class="block-color-blue">Abstrakt klasslar (Abstract Classes)</h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80df-950c-c91dd3cb947e" class="">Agar klassning ichida kamida bitta <strong>toza virtual funksiya</strong> (<code>= 0</code>) bo‘lsa, u avtomatik ravishda <strong>Abstrakt klass</strong>ga aylanadi. Bu shunchaki &quot;yarim tayyor&quot; klass bo‘lib, u mustaqil yashay olmaydi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8074-a0f1-ea0b0a8e0eaa" class="">3.1. Abstrakt klassning asosiy xususiyatlari</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-806f-8b00-c658e475f61d" class="">Abstrakt klasslarning o‘ziga xos &quot;oltin qoidalari&quot; mavjud:</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8031-89af-f9a1d53112f4" class="bulleted-list"><li style="list-style-type:disc"><strong>Obyekt olib bo‘lmaydi:</strong> Siz <code>User u;</code> deb yozsangiz, kompilyator xato beradi. Chunki u &quot;tugallanmagan&quot; chizmadir.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-807b-b7db-cdd354a4022b" class="bulleted-list"><li style="list-style-type:disc"><strong>Ko‘rsatkich (Pointer) yaratish mumkin:</strong> Garchi obyekt olib bo‘lmasa-da, <code>User* uPtr;</code> deb yozish mumkin. Bu polimorfizmning asosi hisoblanadi (eslang, 5-bobdagi VPTR).</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8051-8bbd-f4c674729ccb" class="bulleted-list"><li style="list-style-type:disc"><strong>Oddiy a&#x27;zolarga ega bo‘lishi mumkin:</strong> Abstrakt klass faqat virtual funksiyalardan iborat bo‘lishi shart emas. Unda oddiy o‘zgaruvchilar (<code>string name</code>), konstruktorlar va oddiy metodlar bo‘lishi mumkin.</li></ul></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-802a-a9af-dd7aff450314" class="">3.2. Abstrakt klass va Oddiy (Konkret) klass farqi</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8068-8f9b-ef446c362aa6" class="">Keling, ularni bir-biriga solishtiramiz:</p></div><div style="display:contents" dir="ltr"><table id="330bf1d8-d31f-8049-a38b-cf7e3285a03c" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-805b-b51d-e617500f564d"><td id="hrr|" class="" style="width:187px"><strong>Xususiyat</strong></td><td id="SzT:" class="" style="width:263.91796875px"><strong>Abstrakt Klass</strong></td><td id=";eMg" class="" style="width:299.126953125px"><strong>Oddiy (Konkret) Klass</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-80b4-b171-d13ab697d506"><td id="hrr|" class="" style="width:187px"><strong>Obyekt yaratish</strong></td><td id="SzT:" class="" style="width:263.91796875px">Taqiqlangan</td><td id=";eMg" class="" style="width:299.126953125px">Ruxsat etilgan</td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-8091-9208-e5fee9df5298"><td id="hrr|" class="" style="width:187px"><strong>Toza virtual funksiya</strong></td><td id="SzT:" class="" style="width:263.91796875px">Kamida bitta bo&#x27;lishi shart</td><td id=";eMg" class="" style="width:299.126953125px">Bo&#x27;lmaydi</td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-8089-a65f-f837a168d4d9"><td id="hrr|" class="" style="width:187px"><strong>Vorislik (Meros)</strong></td><td id="SzT:" class="" style="width:263.91796875px">Asosan meros berish uchun</td><td id=";eMg" class="" style="width:299.126953125px">Ham meros beradi, ham ishlatiladi</td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-8037-89cf-f14c8328701e"><td id="hrr|" class="" style="width:187px"><strong>Maqsad</strong></td><td id="SzT:" class="" style="width:263.91796875px">Umumiy qolip (shartnoma) yaratish</td><td id=";eMg" class="" style="width:299.126953125px">To&#x27;liq funksionallikni ta&#x27;minlash</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80eb-ad09-e449b02ae569" class="">3.3. Nega abstrakt klassda o&#x27;zgaruvchilar bo&#x27;lishi mumkin?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-802e-be92-c9eceb942761" class="">Tasavvur qiling, bizda <code>Student</code> va <code>Teacher</code> bor. Ularning ikkalasida ham <code>ism</code> va <code>yosh</code> degan ma&#x27;lumotlar bor. Biz bu ma&#x27;lumotlarni har birida alohida yozib o&#x27;tirmaslik uchun abstrakt <code>User</code> klassiga joylashtiramiz.</p></div><div style="display:contents" dir="auto"><blockquote id="330bf1d8-d31f-80e4-a850-ee453be8008d" class=""><strong>Muhim eslatma:</strong> Abstrakt klass o&#x27;zining &quot;farzandlari&quot; uchun umumiy ma&#x27;lumotlarni saqlaydigan <strong>omborxona</strong> vazifasini ham bajaradi.</blockquote></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-808c-8c99-fa36609e39bf" class="">3.4. Abstrakt klass konstruktori</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8007-8647-eb1eee6989de" class="">Savol tug‘iladi: <em>&quot;Agar abstrakt klassdan obyekt olib bo‘lmasa, unga konstruktor nega kerak?&quot;</em><br/>Javob oddiy: Farzand klass (<code>Student</code>) yaratilayotgan vaqtda, u o‘zining ota klassidagi o‘zgaruvchilarni (masalan, <code>name</code>) initsializatsiya qilishi uchun ota klass konstruktori baribir chaqiriladi.</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-8031-8b1b-fb6319359e3c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class User {
+public:
+    string name;
+    User(string n) : name(n) {} // Konstruktor mavjud
+    virtual void login() = 0;   // Toza virtual funksiya
+};
+
+class Student : public User {
+public:
+    // Otaning konstruktorini chaqirish
+    Student(string n) : User(n) {} 
+    
+    void login() override {
+        cout &lt;&lt; name &lt;&lt; &quot; talaba sifatida kirdi.&quot; &lt;&lt; endl;
+    }
+};</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="330bf1d8-d31f-8066-8c3b-e0f4054ada8e"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8087-af00-de0ddb98a845" class="">Abstrakt klass — bu loyihaning <strong>arxitekturasi</strong>. U nima bo‘lishi kerakligini belgilaydi, lekin &quot;qanday&quot; bo‘lishini farzandlariga topshiradi.</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-802b-8ede-c844df9da4a2"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-8089-bcf7-c48a81b83643" class="block-color-blue">Vorislik va majburiyatlar </h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8004-a2c7-c5a8f9653cc0" class="">Abstrakt klass bilan ishlashda vorislik (inheritance) shunchaki xususiyatlarni ko‘chirib olish emas, balki <strong>mas’uliyatni bo‘yinga olish</strong> hisoblanadi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-805a-a03c-fb0a5a202c35" class="">4.1. &quot;Shartnomani imzolash&quot; qoidasi</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-807a-9440-d0d1f05cf2b2" class="">Dasturlash tilida aytganda: Agar biror klass abstrakt klassdan meros olsa, u ota klassdagi <strong>barcha</strong> toza virtual funksiyalarni qayta yozishi (implement/override qilishi) shart.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80d6-8eef-f3b7dac268d4" class="">Buni real hayotdagi litsenziya shartnomasiga o&#x27;xshatish mumkin. Agar siz &quot;Universitet Foydalanuvchisi&quot; bo&#x27;lmoqchi bo&#x27;lsangiz, tizim qo&#x27;ygan &quot;Login qilish&quot; va &quot;Profilni ko&#x27;rsatish&quot; talablarini bajarishingiz shart. Agar birortasini bajarmasangiz, sizga &quot;Foydalanuvchi&quot; maqomi berilmaydi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-806f-b211-f6a455c4d072" class="">4.2. Majburiyat bajarilmasa nima bo&#x27;ladi?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-801c-b730-c3c3afba5a7b" class="">Agar farzand klass ota klassdagi toza virtual funksiyani qayta yozmasa, u ham <strong>abstrakt klass</strong> bo&#x27;lib qolaveradi. Bu degani, o&#x27;sha farzand klassdan ham obyekt olib bo&#x27;lmaydi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80c3-9bb2-c372f016d827" class=""><strong>Misol:</strong></p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-80b6-8e7e-de404bf2c7ea" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class User { // Abstrakt
+public:
+    virtual void login() = 0;
+    virtual void showRole() = 0;
+};
+
+class Student : public User { 
+public:
+    void login() override {
+        cout &lt;&lt; &quot;Talaba login qildi.&quot; &lt;&lt; endl;
+    }
+    // DIQQAT: showRole() funksiyasi yozilmadi!
+};
+
+// ... main ichida ...
+// Student s; // Xatolik! Student ham abstrakt klass hisoblanadi.</code></pre></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-808b-adb1-cfc3c3302dc0" class="">4.3. Zanjirsimon abstraksiya</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8096-b5d6-f58f89f3c36c" class="">Ba&#x27;zan iyerarxiya bir necha bosqichdan iborat bo&#x27;lishi mumkin. Masalan:</p></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8060-a846-d7af584570c7" class="numbered-list" start="1"><li><strong>User</strong> (Abstrakt) — <code>login()</code> va <code>showRole()</code> talablari bor.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8044-9085-d2760079da23" class="numbered-list" start="2"><li><strong>BaseStudent</strong> (Abstrakt) — <code>login()</code> ni yozdi, lekin <code>showRole()</code> ni yozmadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80a2-90dc-f670d3f428f3" class="numbered-list" start="3"><li><strong>BachelorStudent</strong> (Konkret) — nihoyat <code>showRole()</code> ni ham yozdi.</li></ol></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-803b-817f-caec62f45dc9" class="">Faqatgina eng oxirgi, barcha majburiyatlarni bajargan klassdan obyekt olish mumkin bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8060-ad48-d638aee9e9ed" class="">4.4. <code>override</code> kalit so&#x27;zining o&#x27;rni</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80fc-b730-f5f99dbe3538" class="">Majburiyatlarni bajarayotgan vaqtda <code>override</code> so&#x27;zidan foydalanish juda muhim. U kompilyatorga: &quot;Men hozir ota klassdagi o&#x27;sha toza virtual funksiyani bajaryapman, tekshirib ko&#x27;r&quot;, deydi. Agar siz funksiya nomini yoki parametrini ozgina bo&#x27;lsa ham xato yozsangiz, kompilyator darrov xato beradi va sizni &quot;shartnomani buzishdan&quot; asraydi.</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="330bf1d8-d31f-80c1-951f-d078bbe4d20f"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8007-813f-df4f7239f0ac" class="">Farzand klass ota klassning talablarini bajargandan keyin, u &quot;Konkret klass&quot;ga aylanadi va biz undan bemalol foydalanishimiz, obyektlar yaratishimiz mumkin bo&#x27;ladi.</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-80cf-ac60-c3f1a6143014"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-80e7-89f3-fe53240b3ba5" class="block-color-blue">C++ da Interfeyslar (Interfaces)</h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-803d-9483-e40ffbdfaba2" class="">C++ tilida boshqa tillardan (masalan, Java yoki C#) farqli o&#x27;laroq, <code>interface</code> degan maxsus kalit so&#x27;z mavjud emas. Biroq, biz <strong>Abstrakt klasslar</strong> yordamida interfeys tushunchasini mukammal darajada amalga oshira olamiz.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-808f-9067-ef5f2bbf7002" class="">5.1. Interfeys nima? (Eng oliy darajadagi abstraksiya)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-806e-b932-fcb1dd64349d" class="">Interfeys — bu shunday klasski, unda:</p></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80f4-92a5-f36c9e4fcbfc" class="numbered-list" start="1"><li>Barcha funksiyalar <strong>toza virtual</strong> (<code>= 0</code>) bo&#x27;ladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-806e-90f2-de2061d05c2f" class="numbered-list" start="2"><li>Hech qanday o&#x27;zgaruvchi (field) bo&#x27;lmaydi (faqat metodlar).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8050-a7b0-d223136ca5eb" class="numbered-list" start="3"><li>Hech qanday funksiyaning tanasi (body) bo&#x27;lmaydi.</li></ol></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-808c-b0bc-c94582534cbd" class="">Interfeys — bu shunchaki <strong>&quot;Xulq-atvor qolipi&quot;</strong>. U obyektning &quot;kim&quot; ekanligini emas, balki &quot;nima qila olishini&quot; belgilaydi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-805f-aee2-eba1ef24e040" class="">5.2. Nega C++ da interfeys kalit so&#x27;zi yo&#x27;q?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80b7-8f21-ff6c7c302b3f" class="">C++ yaratuvchilari tilni ortiqcha murakkablashtirmaslikka qaror qilishgan. Abstrakt klasslar mexanizmi shunchalik kuchliki, u interfeys vazifasini ham bemalol bajara oladi. Shuning uchun C++ dasturchilari interfeys klasslarining nomini ko&#x27;pincha <strong>&quot;I&quot;</strong> harfi bilan boshlashadi (masalan, <code>IPayment</code>, <code>IDatabase</code>).</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80d1-916e-c1767c4193f6" class="">5.3. Amaliy misol: To&#x27;lov tizimi (IPayment)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-802a-a181-e99ca1dd7434" class="">Tasavvur qiling, sizning dasturingiz turli to&#x27;lov tizimlari (Payme, Click, Visa) bilan ishlashi kerak. Sizga har bir tizim uchun alohida kod yozish shart emas, bitta umumiy interfeys kifoya.</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-80e2-963d-dc0470832386" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// INTERFEYS
+class IPayment {
+public:
+    virtual void pay(double amount) = 0; // To&#x27;lov qilish majburiyati
+    virtual string getStatus() = 0;      // Holatni tekshirish majburiyati
+    virtual ~IPayment() {}               // Virtual destruktor shart!
+};
+
+// Realizatsiya: Payme
+class PaymeProvider : public IPayment {
+public:
+    void pay(double amount) override {
+        cout &lt;&lt; amount &lt;&lt; &quot; so&#x27;m Payme orqali to&#x27;landi.&quot; &lt;&lt; endl;
+    }
+    string getStatus() override {
+        return &quot;Payme: To&#x27;lov muvaffaqiyatli.&quot;;
+    }
+};
+
+// Realizatsiya: Click
+class ClickProvider : public IPayment {
+public:
+    void pay(double amount) override {
+        cout &lt;&lt; amount &lt;&lt; &quot; so&#x27;m Click orqali o&#x27;tkazildi.&quot; &lt;&lt; endl;
+    }
+    string getStatus() override {
+        return &quot;Click: SMS tasdiqlash kutilmoqda.&quot;;
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8005-8c54-e16fd52fae63" class="">5.4. Interfeyslarning afzalliklari</h3></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80ac-b1b9-ed10e380e030" class="bulleted-list"><li style="list-style-type:disc"><strong>Mustaqillik (Decoupling):</strong> Asosiy dastur <code>Payme</code> yoki <code>Click</code> qanday ishlashini bilishi shart emas. U faqat <code>IPayment</code> interfeysidagi <code>pay()</code> funksiyasini chaqirishni bilsa kifoya.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8029-9e0f-c87f94ae8bf8" class="bulleted-list"><li style="list-style-type:disc"><strong>Oson kengayish:</strong> Ertaga yana bitta yangi to&#x27;lov tizimi (masalan, UzumPay) qo&#x27;shilsa, asosiy kodni o&#x27;zgartirmasdan, shunchaki yangi klass qo&#x27;shish yetarli bo&#x27;ladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8053-ad5b-f01cf86322fd" class="bulleted-list"><li style="list-style-type:disc"><strong>Ko&#x27;p tomonlama meros (Multiple Inheritance):</strong> C++ da bir nechta interfeysdan meros olish mumkin. Masalan, bir klass ham <code>IPayment</code>, ham <code>ILoggable</code> (log yozuvchi) bo&#x27;lishi mumkin.</li></ul></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80bd-a70b-d1b7335cf7e2" class="">Interfeys va Abstrakt klass farqi (Nozik chegara)</h3></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-800a-bf32-ea279a32216b" class="bulleted-list"><li style="list-style-type:disc"><strong>Abstrakt klassda</strong> ba&#x27;zi funksiyalar tayyor kodga ega bo&#x27;lishi mumkin.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8032-b768-dad55d990faa" class="bulleted-list"><li style="list-style-type:disc"><strong>Interfeysda</strong> esa hech qanday tayyor kod bo&#x27;lmaydi — faqat &quot;quruq&quot; talablar.</li></ul></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-80ac-b106-fd1494c9da77" class="">Amaliy loyiha — &quot;Universitet xizmatlari”</h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-805b-8112-e56bd7c7ecf2" class="">Ushbu bobda biz o‘rgangan barcha nazariy bilimlarimizni (abstrakt klasslar, toza virtual funksiyalar va polimorfizm) bitta butun tizimga jamlaymiz. Tasavvur qiling, biz universitetning raqamli infratuzilmasi uchun xizmatlar platformasini yaratyapmiz.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-808a-9c4e-e35a8351a1c7" class="">6.1. Arxitektura: <code>BaseService</code> abstrakt klassi</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80d6-9a72-de8a4f6fb13d" class="">Har qanday universitet xizmati (kutubxona, oshxona, IT-yordam) uchun umumiy bo&#x27;lgan qoidalarni belgilab olamiz. Bu bizning &quot;shartnomamiz&quot; bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-802a-8456-dfe8a99cb90b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+// ABSTRAKT KLASS (Interfeys vazifasini bajaradi)
+class BaseService {
+protected:
+    string serviceName;
+public:
+    BaseService(string name) : serviceName(name) {}
+
+    // Toza virtual funksiyalar - har bir xizmat buni o&#x27;zicha bajarishi shart!
+    virtual void executeAction() = 0; 
+    virtual void showStatus() = 0;
+
+    // Virtual destruktor - xotira xavfsizligi uchun
+    virtual ~BaseService() {
+        cout &lt;&lt; serviceName &lt;&lt; &quot; xizmati yopildi.&quot; &lt;&lt; endl;
+    }
+
+    string getName() { return serviceName; }
+};</code></pre></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-804d-b7ae-f8aacd4ddc41" class="">6.2. Xizmatlarni amalga oshirish (Realizatsiya)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-803f-b5c7-c3b66cd0c663" class="">Endi ushbu &quot;qolip&quot;dan foydalanib, ikkita aniq xizmatni yaratamiz:</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-8057-8cf0-dc18aee14479" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// 1. Kutubxona xizmati
+class LibraryService : public BaseService {
+public:
+    LibraryService() : BaseService(&quot;Kutubxona&quot;) {}
+
+    void executeAction() override {
+        cout &lt;&lt; &quot;[Kutubxona]: Kitob ijaraga berildi.&quot; &lt;&lt; endl;
+    }
+
+    void showStatus() override {
+        cout &lt;&lt; &quot;[Status]: Kutubxonada 5000 ta kitob mavjud.&quot; &lt;&lt; endl;
+    }
+};
+
+// 2. Oshxona xizmati
+class CafeteriaService : public BaseService {
+public:
+    CafeteriaService() : BaseService(&quot;Oshxona&quot;) {}
+
+    void executeAction() override {
+        cout &lt;&lt; &quot;[Oshxona]: Talaba tushlik sotib oldi.&quot; &lt;&lt; endl;
+    }
+
+    void showStatus() override {
+        cout &lt;&lt; &quot;[Status]: Oshxona ochiq. Menyu: Palov, Sho&#x27;rva.&quot; &lt;&lt; endl;
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8044-90e2-c08afd199551" class="">6.3. Polimorfizmning kuchi: Xizmatlarni boshqarish</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-800c-beb9-d09d5e14a118" class="">Endi bizda turli xizmatlar bor. Biz ularni bitta ro‘yxatga (massivga) yig‘ib, bir xil buyruq orqali boshqara olamiz. Dastur ularning ichida aynan qaysi xizmat turganini o‘zi aniqlab oladi.</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-8098-ac32-d6ea18e52abe" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int main() {
+    // Turli xizmatlarni bitta ko&#x27;rsatkichlar massiviga yig&#x27;amiz
+    vector&lt;BaseService*&gt; universityServices;
+
+    universityServices.push_back(new LibraryService());
+    universityServices.push_back(new CafeteriaService());
+
+    cout &lt;&lt; &quot;--- Universitet xizmatlari ishga tushdi ---&quot; &lt;&lt; endl;
+
+    for (BaseService* service : universityServices) {
+        cout &lt;&lt; &quot;\nXizmat nomi: &quot; &lt;&lt; service-&gt;getName() &lt;&lt; endl;
+        service-&gt;showStatus();   // Dinamik polimorfizm
+        service-&gt;executeAction(); // Dinamik polimorfizm
+    }
+
+    cout &lt;&lt; &quot;\n--- Xizmatlarni tozalash ---&quot; &lt;&lt; endl;
+    for (BaseService* service : universityServices) {
+        delete service; // Virtual destruktor ishga tushadi
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8023-ba69-ce7b57e91c3f" class="">6.4. Nega bu yondashuv eng yaxshisi?</h3></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80f9-b8d9-dfe9453f3369" class="numbered-list" start="1"><li><strong>Kengayuvchanlik:</strong> Agar ertaga &quot;Sport kompleksi&quot; xizmatini qo&#x27;shmoqchi bo&#x27;lsangiz, <code>main</code> funksiyasidagi kodga deyarli tegmasdan, shunchaki yangi klass qo&#x27;shasiz.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80cc-bea5-fc3803820c35" class="numbered-list" start="2"><li><strong>Xatolardan himoya:</strong> Siz adashib <code>BaseService</code>dan obyekt yarata olmaysiz (chunki u abstrakt).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80e7-b142-dcd167bdcddc" class="numbered-list" start="3"><li><strong>Yagona interfeys:</strong> Barcha xizmatlar <code>executeAction()</code> funksiyasiga ega ekanligi kafolatlangan.</li></ol></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80d4-bcf9-f111832999e8" class="">Talabalar uchun topshiriq:</h3></div><div style="display:contents" dir="auto"><blockquote id="330bf1d8-d31f-8085-98df-cd015d935c70" class="">Yuqoridagi kodga <code>ITSupportService</code> klassini qo&#x27;shing. U ham <code>BaseService</code>dan meros olsin va o&#x27;zining &quot;Kompyuterlarni sozlash&quot; funksiyasini bajarsin.</blockquote></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-805a-bcd1-d7404b0d74d6" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

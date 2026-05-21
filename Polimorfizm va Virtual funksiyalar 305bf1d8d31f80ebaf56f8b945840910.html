@@ -1,0 +1,941 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Polimorfizm va Virtual funksiyalar.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="305bf1d8-d31f-80eb-af56-f8b945840910" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/fireworks_green.svg"/></div><h1 class="page-title" dir="auto">Polimorfizm va Virtual funksiyalar.</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-801b-b97e-f12286eb2d64" class=""><strong>Polimorfizm</strong> termini yunoncha &quot;poly&quot; (ko‘p) va &quot;morph&quot; (shakl) so‘zlaridan tashkil topgan bo‘lib, &quot;ko‘p shakllilik&quot; ma’nosini anglatadi. Kompyuter fanlari va dasturlash metodologiyasida <strong>polimorfizm </strong>-bu turli tipli obyektlarga yagona interfeys orqali murojaat qilish imkoniyatidir.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-802e-9be5-c2b522a419ca" class="">Ilmiy nuqtai nazardan polimorfizm dasturiy ta’minotni yanada yuqori darajada <strong>abstrakt </strong>(ya’ni batafsil narsalarni yashiradigan) qiladi. Boshqacha aytganda, dasturning asosiy qismi “bu nima qilishi kerak”ni biladi, lekin “buni qanday amalga oshirish kerak” degan batafsil ichki mexanizmni bilishga majbur emas.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80c8-9c2f-ddbb8a32013a" class="">Eng muhim qismi - <strong>ajratish (decoupling)</strong>:</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80ea-8052-d2262009789f" class="">Polimorfizm tizimning qolgan qismini <strong>obyektning aniq (konkret) realizatsiyasidan ajratib qo‘yadi</strong>.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80d3-a48a-e55e28fa9e0b" class="">Ya’ni:</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80f4-99de-f50317c7d447" class="bulleted-list"><li style="list-style-type:disc">Dasturning bir qismi faqat <strong>umumiy shartnoma</strong> (interfeys) bilan ishlaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8037-907a-dd5939c3f617" class="bulleted-list"><li style="list-style-type:disc">Har xil obyektlar o‘zining ichki “qanday qilish” usulini o‘zi hal qiladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8052-a26a-c667139bc3bc" class="bulleted-list"><li style="list-style-type:disc">Natijada, siz biror joyni o‘zgartirsangiz, butun dastur buzilmaydi.</li></ul></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-804b-95e2-f1be67c3fb5c" class="">Oddiy hayotiy misol:</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-809c-be84-c4ead544b453" class="">Avtomobil haydashni tasavvur qiling. Siz faqat “gaz pedalini bosish”ni bilasiz (bu - yagona interfeys).<br/>Pedal ostida benzinli, elektr yoki gibrid dvigatel bo‘lsa ham, sizga farqi yo‘q - pedal bir xil ishlaydi.<br/>Bu yerda <strong>polimorfizm</strong> dvigatelning ichki tuzilishini sizdan ajratib qo‘yadi. Shuning uchun mashinani yangi modelga almashtirsangiz ham, haydash usulingiz o‘zgarmaydi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80e3-885d-e8bcda345b0a" class=""><strong>Xulosa:</strong><br/>Polimorfizm kodni “qattiq bog‘lanish”dan qutqarib, uni <strong>moslashuvchan va kengaytiriladigan</strong> qiladi. Bu zamonaviy dasturlashning eng kuchli vositalaridan biri - chunki katta loyihalarda kodni doimiy ravishda o‘zgartirish va kengaytirish kerak bo‘ladi.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8029-8a16-dfa46613ab27"/></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-800f-a97a-f62b41100dee" class="">1.2. Polimorfizmning dasturlashdagi o‘rni va ahamiyati</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8075-ab6a-d09df65308f2" class="">Polimorfizm bo‘lmagan taqdirda, dasturchi har bir yangi ma’lumot turi uchun alohida funksiyalar yoki mantiqiy shartlar (<code>if-else</code> yoki <code>switch-case</code>) yozishiga to‘g‘ri kelardi(<em>quyida batafsil kod bilan tushuntirilgan</em>). Polimorfizm quyidagi strategik afzalliklarni taqdim etadi:</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8095-b676-fa2ec6f625dc" class="bulleted-list"><li style="list-style-type:disc"><strong>Kodning qayta ishlatilishi (Reusability):</strong> Umumiy interfeys yoziladi va u ko‘plab turli klasslar uchun xizmat qiladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8042-8721-caaea069cb8d" class="bulleted-list"><li style="list-style-type:disc"><strong>Ochiqlik/Yopiqlik tamoyili (Open/Closed Principle):</strong> Tizim yangi funksionallik qo‘shish uchun ochiq, lekin mavjud kodni o‘zgartirish uchun yopiq bo‘ladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8020-aa6e-ead46d850c7c" class="bulleted-list"><li style="list-style-type:disc"><strong>Murakkablikni boshqarish:</strong> Dasturchi &quot;qanday bajarish&quot; (implementation) haqida emas, balki &quot;nima qilish&quot; (interface) haqida qayg‘uradi.</li></ul></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-805b-8e19-f023b9364c4d" class=""><strong>Open/Closed Principle (Ochiqlik/Yopiqlik tamoyili) — batafsil va sodda tushuntirish</strong></p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8060-9ccd-eaf43f4871ce" class="">Bu tamoyil dasturlashdagi <strong>SOLID</strong> tamoyillarining ikkinchisi (O harfi) bo‘lib, Robert C. Martin (Uncle Bob) tomonidan 2000-yillarda taklif qilingan. U zamonaviy dasturlashning eng muhim qoidalaridan biri hisoblanadi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8061-8586-ea01c3a8b647" class="">Oddiy til bilan aniq ta’rifi:</h3></div><div style="display:contents" dir="auto"><blockquote id="330bf1d8-d31f-80bb-8d3b-e02bd5bd5b42" class=""><strong>Dasturiy ta’minotning har qanday komponenti (class, modul, funksiya va h.k.) yangi funksiyalarni qo‘shish uchun ochiq bo‘lishi kerak, lekin mavjud kodni o‘zgartirish uchun yopiq bo‘lishi kerak.</strong></blockquote></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8017-8bc3-d541a2efa321" class="">Ya’ni:</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80e6-a857-fc525fe153bf" class="bulleted-list"><li style="list-style-type:disc"><strong>Ochiq (Open)</strong> = Yangi xususiyat yoki yangi turdagi ob’yekt qo‘shish oson bo‘lsin.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8099-837d-c513be703007" class="bulleted-list"><li style="list-style-type:disc"><strong>Yopiq (Closed)</strong> = Allaqaqon yozilgan va sinovdan o‘tgan kodni hech qachon o‘zgartirmaslik kerak.</li></ul></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8003-beb4-e230cb390b1b" class="">Open/Closed Principle — “Yangi narsalarni qo‘shish uchun faqat yangi kod yoz, eski kodga qo‘l tegizma” degan qoida. Polimorfizm (virtual funksiyalar, interfeyslar) esa bu qoidani C++ da eng oson va toza amalga oshirish usulidir.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8015-b67a-e70b1fb89082"/></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80d7-92fb-c9fa642cda12" class="">1.3. Polimorfizmning tasnifi (Taxonomiyasi)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8024-82e7-e1f510f9b357" class="">C++ va zamonaviy dasturlash tillarida polimorfizm asosan ikki yirik guruhga bo‘linadi:</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-801e-90cd-c22aba29a965" class="">Statik Polimorfizm (Compile-time Polymorphism)</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8058-a14c-da1a524c2a45" class="">Statik polimorfizmda qaysi funksiya yoki metod chaqirilishi <strong>kompilyatsiya jarayonida</strong> aniqlanadi. Bu &quot;Erta bog‘lanish&quot; (<strong>Early Binding</strong>) deb ham ataladi.</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8044-9f0a-c4587bcf19a2" class="bulleted-list"><li style="list-style-type:disc"><strong>Funksiyalarni qayta yuklash (Function Overloading):</strong> Bir xil nomli, ammo parametrlari soni yoki turi bilan farq qiluvchi funksiyalar.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8054-84d2-dc50c39bf70b" class="bulleted-list"><li style="list-style-type:disc"><strong>Operatorlarni qayta yuklash (Operator Overloading):</strong> Standart operatorlarning (<code>+</code>, , , <code>&lt;&lt;</code>) maxsus klasslar uchun yangi ma’no kasb etishi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8095-b3d7-f98abc2a89af" class="bulleted-list"><li style="list-style-type:disc"><strong>Parametrik Polimorfizm (Templates):</strong> Tipdan mustaqil algoritmlar yaratish.</li></ul></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-8049-9474-d10f6a3f5d48" class="">Dinamik Polimorfizm (Run-time Polymorphism)</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-800b-93ee-f04107536497" class="">Dinamik polimorfizmda qaysi funksiya bajarilishi dastur <strong>ishlab turgan vaqtda (runtime)</strong> obyektning haqiqiy turiga qarab aniqlanadi. Bu &quot;Kech bog‘lanish&quot; (<strong>Late Binding</strong>) deb ataladi va asosan <strong>Virtual funksiyalar</strong> yordamida amalga oshiriladi.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8014-8d47-ec828995935f"/></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8044-8e10-c7ddb5375172" class="">1.4. Statik va Dinamik polimorfizmning qiyosiy tahlili</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80b8-af85-c8d3c3876b26" class="">Quyidagi jadvalda ushbu ikki yondashuvning texnik farqlari keltirilgan:</p></div><div style="display:contents" dir="ltr"><table id="330bf1d8-d31f-80f0-bb7f-d7d3b404953d" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-801d-a929-dabf169379ac"><td id="^G]P" class=""><strong>Xususiyat</strong></td><td id="]xjy" class=""><strong>Statik Polimorfizm</strong></td><td id="s:NE" class=""><strong>Dinamik Polimorfizm</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-803c-a112-eaca19a0fdf7"><td id="^G]P" class=""><strong>Bog&#x27;lanish vaqti</strong></td><td id="]xjy" class="">Kompilyatsiya vaqtida</td><td id="s:NE" class="">Dastur ijrosi (Runtime) vaqtida</td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-804e-939c-e568b260bcb4"><td id="^G]P" class=""><strong>Mexanizm</strong></td><td id="]xjy" class="">Overloading, Templates</td><td id="s:NE" class="">Virtual functions, Inheritance</td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-8082-9855-d072ec343dce"><td id="^G]P" class=""><strong>Tezkorlik</strong></td><td id="]xjy" class="">Yuqori (chunki manzil oldindan ma&#x27;lum)</td><td id="s:NE" class="">Bir oz pastroq (VTable orqali qidirish)</td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-8073-b0fb-c6e1215a919b"><td id="^G]P" class=""><strong>Moslashuvchanlik</strong></td><td id="]xjy" class="">Chegaralangan</td><td id="s:NE" class="">Juda yuqori</td></tr></div><div style="display:contents" dir="ltr"><tr id="330bf1d8-d31f-8069-beff-d94895dc090e"><td id="^G]P" class=""><strong>Xotira sarfi</strong></td><td id="]xjy" class="">Kamroq</td><td id="s:NE" class="">Ko&#x27;proq (VTable va VPTR hisobiga)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-80e4-8f5a-f5ab8261a052"/></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8043-b733-f07c9e6eb5b9" class=""><strong>1.5. &quot;Yagona interfeys — ko&#x27;p shakllilik&quot; tamoyili</strong><br/>Polimorfizmning mohiyatini matematik tarzda quyidagicha ifodalash mumkin:<br/>Faraz qilaylik, bizda <em><strong>A </strong></em>asosiy klassi va undan meros olgan <em><strong>B</strong></em>  hamda <em><strong>C</strong></em> klasslari mavjud. Agar <em>f</em> funksiyasi <em><strong>A</strong></em> turidagi ko‘rsatkichni qabul qilsa: </p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-800e-96f3-f932fab8b2ed" class=""><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∗</mo><mi>p</mi><mi>t</mi><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(A*  ptr)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">pt</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mclose">)</span></span></span></span></span><span>﻿</span></span></p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80d0-a549-f07e18390af7" class="">Dastur ijrosi vaqtida <code>ptr</code> obyekti <em><strong>B</strong></em> ga ham, <em><strong>C</strong></em> ga ham ishora qilishi mumkin va <em><strong>f</strong></em>  funksiyasi o‘zini har bir holatda turlicha tutadi: </p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-807a-8745-c06eec206338" class=""><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>p</mi><mi>t</mi><mi>r</mi><mo stretchy="false">)</mo><mo>−</mo><mo>&gt;</mo><mi>E</mi><mi>x</mi><mi>e</mi><mi>c</mi><mi>u</mi><mi>t</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">f(ptr) -&gt; Execute</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">pt</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mclose">)</span><span class="mord">−</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord mathnormal">x</span><span class="mord mathnormal">ec</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span></span></span></span></span><span>﻿</span></span> <style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>:</mo><mo>:</mo><mi>m</mi><mi>e</mi><mi>t</mi><mi>h</mi><mi>o</mi><mi>d</mi><mo stretchy="false">(</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex"> B::method()</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">::</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal">e</span><span class="mord mathnormal">t</span><span class="mord mathnormal">h</span><span class="mord mathnormal">o</span><span class="mord mathnormal">d</span><span class="mopen">(</span><span class="mclose">)</span></span></span></span></span><span>﻿</span></span>  or  <style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>:</mo><mo>:</mo><mi>m</mi><mi>e</mi><mi>t</mi><mi>h</mi><mi>o</mi><mi>d</mi><mo stretchy="false">(</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C::method()</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">::</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal">e</span><span class="mord mathnormal">t</span><span class="mord mathnormal">h</span><span class="mord mathnormal">o</span><span class="mord mathnormal">d</span><span class="mopen">(</span><span class="mclose">)</span></span></span></span></span><span>﻿</span></span></p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80da-8d92-e049eec8814d" class="">Ushbu mexanizm dasturiy ta’minot iyerarxiyasini barpo etishda poydevor vazifasini o‘taydi. Keyingi boblarda biz ushbu nazariyani amaliyotga ko‘chirish uchun C++ tilining maxsus instrumentlari — virtual funksiyalar va ko‘rsatkichlar bilan ishlashni batafsil ko‘rib chiqamiz.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-808b-8afa-fce60cb39393"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-80e2-ae99-cb8eb388ccdd" class="block-color-blue">Statik Polimorfizm (Kompilyatsiya vaqtidagi bog‘lanish)</h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-801e-9875-d89f509c8aa0" class="">Statik polimorfizm — bu dastur hali ishga tushmasidan oldin, ya’ni kodimiz kompilyatsiya qilinayotgan vaqtda qaysi funksiya ishlashini aniqlab olishdir. Buni &quot;Erta bog‘lanish&quot; (<strong>Early Binding</strong>) deb ham atashadi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80ec-96b8-df9090a95d77" class="">2.1. Funksiyalarni qayta yuklash (Function Overloading)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-804c-bff0-debcb6c03661" class="">Bu statik polimorfizmning eng keng tarqalgan turi. Bir xil nomli, lekin turli vazifalarni bajaruvchi funksiyalarni yaratishni anglatadi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80bf-8b27-d8ded4febc21" class=""><strong>Hayotiy misol:</strong> &quot;Chizmoq&quot; buyrug‘ini olaylik. Agar sizga &quot;Aylana chiz&quot; desam, siz aylanaga xos parametrlarni (radius) ishlatasiz. Agar &quot;To‘rtburchak chiz&quot; desam, boshqa parametrlarni (bo‘yi va eni) ishlatasiz. Buyruq bitta (&quot;Chiz&quot;), lekin bajarilish usuli har xil.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80d4-a0e1-e9b84201719d" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="330bf1d8-d31f-80a6-9aed-e96a9477e5c2" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+class Hisoblagich {
+public:
+    // Ikkita butun sonni qo&#x27;shish
+    int qoshish(int a, int b) {
+        return a + b;
+    }
+
+    // Uchta butun sonni qo&#x27;shish
+    int qoshish(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    // Ikkita haqiqiy (double) sonni qo&#x27;shish
+    double qoshish(double a, double b) {
+        return a + b;
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8060-a42e-fdb1d45050cd" class="">Bu yerda kompilyator qaysi <code>qoshish</code> funksiyasini ishlatishni siz bergan argumentlar soni va turiga qarab <strong>oldindan</strong> bilib oladi.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8088-aea8-d6be5d0db61a"/></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8058-9b64-ee270a8edd32" class="">2.2. Operatorlarni qayta yuklash (Operator Overloading)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8042-9c0e-ecb5bbaa96be" class="">C++ tilida biz standart operatorlarni (<code>+</code>, <code>-</code>, <code>*</code>, <code>&lt;&lt;</code>) o‘zimiz yaratgan klasslar uchun ham ishlatishimiz mumkin. Bu kodni o‘qishni ancha osonlashtiradi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80df-92c3-f6d7acc59238" class=""><strong>Misol:</strong> Ikkita kompleks sonni qo‘shish kerak bo‘lsin. <code>son1.add(son2)</code> deb yozgandan ko‘ra, oddiygina <code>son1 + son2</code> deb yozish tabiiyroq ko‘rinadi.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-80c9-99ef-e3e60451225b"/></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8072-ba74-e4849b0e531f" class="">2.3. Shablonlar (Templates)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8007-bf28-f9b51378ac2f" class="">Andozalar bizga shunday funksiya yoki klass yaratishga imkon beradiki, u har qanday ma’lumot turi (<code>int</code>, <code>float</code>, <code>double</code>) bilan birdek ishlayveradi. Bu ham statik polimorfizmga kiradi, chunki kompilyator har bir ma’lumot turi uchun funksiyaning alohida nusxasini o‘zi avtomatik yaratib chiqadi.</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-809f-a075-c109c76bca74" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+T maksimal(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+// Ishlatilishi:
+maksimal(10, 20);       // int uchun ishlaydi
+maksimal(5.5, 2.1);     // double uchun ishlaydi</code></pre></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8032-8846-e83833a9e359"/></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8028-9a24-f23925c74bb5" class="">2.4. Nima uchun &quot;Erta bog‘lanish&quot;?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8058-a9e9-e3cdb7757e0a" class="">Statik polimorfizmda barcha qarorlar <strong>kompilyator</strong> tomonidan qabul qilinadi. Dastur ishga tushganida (&quot;Runtime&quot;), qaysi kod segmenti bajarilishi allaqachon aniq bo‘ladi. Bu dasturning juda tez ishlashini ta’minlaydi, chunki qo‘shimcha qidirish jarayonlariga vaqt sarflanmaydi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-806b-b97d-ea29effddce9" class=""><strong>Xulosa:</strong></p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8071-b34b-edbd145c898d" class="bulleted-list"><li style="list-style-type:disc"><strong>Afzalligi:</strong> Tezkorlik (speed).</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-808b-80cf-d9b8a17a50ae" class="bulleted-list"><li style="list-style-type:disc"><strong>Kamchiligi:</strong> Dastur ishga tushgandan keyin o‘zgaruvchan (dinamik) qarorlar qabul qila olmaydi.</li></ul></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8078-86a8-f4be40028060"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-80bf-a643-e56e4081fd30" class="block-color-blue">Dinamik Polimorfizm va Vorislik (Inheritance)</h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8074-a8a6-f14d35583bc4" class="">Dinamik polimorfizm — bu dastur <strong>ishlab turgan vaqtda (Runtime)</strong> qaysi funksiya chaqirilishini aniqlashdir. Bu asosan klasslar o&#x27;rtasidagi vorislik munosabatlariga tayanadi.</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-80b1-ad18-e68b2ab1ceed" class="">3.1. Ko&#x27;rsatkichlar va Vorislikning o&#x27;zaro bog&#x27;liqligi</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-800e-b1fe-fb14404a6252" class="">C++ tilining juda muhim qoidasi bor: <strong>Asosiy klass (Base class) turidagi ko&#x27;rsatkich orqali uning istalgan hosilaviy klass (Derived class) obyektiga murojaat qilish mumkin.</strong></p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-804b-a672-ddca35f65a51" class=""><strong>Sodda misol:</strong><br/>Universitetda har bir <strong>Student</strong> (Talaba) aslida bir <strong>User</strong> (Foydalanuvchi) hisoblanadi. Shuning uchun tizimda talabani &quot;Foydalanuvchi&quot; sifatida ro&#x27;yxatga olishimiz mumkin.</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-8033-b799-eec6a8995c7d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">User* u = new Student(); // Bu mutlaqo to&#x27;g&#x27;ri kod!</code></pre></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-8037-89ba-c9e7d7d410f0" class="">3.2. Muammo: Nega bizga polimorfizm kerak?</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80dd-854f-f561097c9d42" class="">Tasavvur qiling, bizda barcha foydalanuvchilarning ma&#x27;lumotlarini ekranga chiqaradigan funksiya bor. Har bir foydalanuvchi turiga qarab (Talaba bo&#x27;lsa - baholari, O&#x27;qituvchi bo&#x27;lsa - fani) turlicha ma&#x27;lumot chiqishi kerak.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8030-b737-ddfbccad19e6" class=""><strong>Keling, virtual funksiyalarsiz kodni ko&#x27;ramiz:</strong></p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-80cd-874c-ecb352d98980" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// Ota klass
+class User {
+public:
+    void info() {
+        cout &lt;&lt; &quot;Bu tizim foydalanuvchisi.&quot; &lt;&lt; endl;
+    }
+};
+
+// Farzand klass
+class Student : public User {
+public:
+    void info() {
+        cout &lt;&lt; &quot;Bu talaba. Uning o&#x27;rtacha bali: 4.5&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    User* userPtr;      // Ota klass ko&#x27;rsatkichi
+    Student s;          // Talaba obyekti
+
+    userPtr = &amp;s;       // Ko&#x27;rsatkichni talabaga yo&#x27;naltirdik
+
+    // DIQQAT: Mana shu joyda muammo chiqadi!
+    userPtr-&gt;info(); 
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80ba-9b64-e81f12895a27" class=""><strong>Natija: </strong><code>Bu tizim foydalanuvchisi</code>   chiqadi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8049-ae3e-e31462e45d09" class=""><strong>Kutilgan natija: </strong><code>Bu talaba. Uning o&#x27;rtacha bali: 4.5</code> chiqishi kerak edi.</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-8045-bb54-cdcfcfab277a" class="">3.3. Nima uchun bunday bo&#x27;ldi? (Erta bog&#x27;lanish)</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-809f-8242-d004d808e052" class="">Kompilyator kodni o&#x27;qiyotganda shunday o&#x27;ylaydi:</p></div><div style="display:contents" dir="auto"><blockquote id="330bf1d8-d31f-80c4-ab29-e3fb5395d0cb" class="">&quot;Menga <code>userPtr</code> degan ko&#x27;rsatkich berildi. Uning turi <code>User</code> klassiga tegishli. Demak, men <code>User</code> klassidagi <code>info()</code> funksiyasini chaqiraman.&quot;</blockquote></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8027-85b7-fc018e779abe" class="">Kompilyator ko&#x27;rsatkichning ichida <strong>haqiqatda kim turganiga</strong> (Talabami yoki O&#x27;qituvchimi) qaramaydi. U faqat ko&#x27;rsatkichning <strong>turiga</strong> qaraydi. Buni dasturlashda <strong>Erta bog&#x27;lanish (Early Binding)</strong> deyiladi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80e3-9be7-e19b76661b79" class="">3.4. Bu muammo qachon halal beradi?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-801e-b62b-ffc89bdf678e" class="">Agar sizda 1000 ta foydalanuvchi bo&#x27;lsa va ularning ichida talabalar, o&#x27;qituvchilar, adminlar aralash bo&#x27;lsa, siz bitta sikl (<code>loop</code>) ichida hamma uchun <code>info()</code> funksiyasini chaqirmoqchi bo&#x27;lsangiz, hammasi uchun bir xil &quot;Bu tizim foydalanuvchisi&quot; degan yozuv chiqaveradi. Bu esa xato.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80f0-b2e1-c12b9edff472" class="">Bizga shunday mexanizm kerakki, u ko&#x27;rsatkichning turiga emas, <strong>ko&#x27;rsatkich ishora qilib turgan obyektning asl turiga</strong> qarab ish tutsin.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8005-878e-e9c98c1caa98"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-8087-b92c-fba50e695174" class="block-color-blue">Virtual funksiyalar — Polimorfizmning asosi</h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80a0-aa13-f1a790fb7f7d" class="">Oldingi bobda ko&#x27;rdikki, ota klass ko&#x27;rsatkichi har doim o&#x27;zining funksiyasini chaqirishga harakat qilar ekan. Dasturimiz ko&#x27;rsatkich ishora qilib turgan <strong>haqiqiy obyektni</strong> (Talabami yoki O&#x27;qituvchimi) tanishi uchun bizga <strong>Virtual funksiyalar</strong> kerak.</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-8008-8b46-d79b038a1b79" class="">4.1. <code>virtual</code> kalit so&#x27;zi</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80d8-95a6-d8c575735d2d" class=""><code>virtual</code> so&#x27;zi — bu kompilyatorga berilgan maxsus buyruqdir. U: <em>&quot;Hoy kompilyator, bu funksiyaga hozir tegma, uning qaysi birini ishlatishni dastur ishga tushganda, obyektning turiga qarab aniqlaymiz&quot;</em>, degan ma&#x27;noni anglatadi.</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-802f-8a0e-f3ce86b94bde" class="">4.2. Muammoning yechimi (Amaliy kod)</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80b1-ac55-e87fff49b6a1" class="">Keling, <code>User</code> va <code>Student</code> misolimizni <code>virtual</code> yordamida qayta yozamiz:</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-8019-b186-f75bf02fde39" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class User {
+public:
+    // Funksiya oldiga &#x27;virtual&#x27; so&#x27;zini qo&#x27;shamiz
+    virtual void info() {
+        cout &lt;&lt; &quot;Bu umumiy tizim foydalanuvchisi.&quot; &lt;&lt; endl;
+    }
+};
+
+class Student : public User {
+public:
+    // Ota klassdagi funksiyani qayta yozamiz (Override)
+    void info() override { 
+        cout &lt;&lt; &quot;Bu talaba. Uning o&#x27;rtacha bali: 4.5&quot; &lt;&lt; endl;
+    }
+};
+
+class Teacher : public User {
+public:
+    void info() override {
+        cout &lt;&lt; &quot;Bu o&#x27;qituvchi. Uning fani: Ma&#x27;lumotlar tuzilmasi.&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    User* u1 = new Student();
+    User* u2 = new Teacher();
+
+    u1-&gt;info(); // Natija: Bu talaba. Uning o&#x27;rtacha bali: 4.5
+    u2-&gt;info(); // Natija: Bu o&#x27;qituvchi. Uning fani: Ma&#x27;lumotlar tuzilmasi.
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-802a-923f-dde3ac1d6b40" class="">4.3. Bu qanday ishladi? (Kech bog&#x27;lanish / Late Binding)</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-802f-aa18-cbe2587d7761" class="">Endi <code>u1-&gt;info()</code> chaqirilganda, kompilyator shunchaki <code>User</code> klassiga yugurib bormaydi. U obyektning ichiga qaraydi va u yerda <strong>Student</strong> turganini ko&#x27;radi. <code>virtual</code> so&#x27;zi borligi sababli, u aynan <code>Student</code> klassidagi <code>info()</code> funksiyasini ishga tushiradi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80ed-896d-cb5af19aaa8a" class="">Buni <strong>Kech bog&#x27;lanish (Late Binding)</strong> deyiladi, chunki qaror kompilyatsiya vaqtida emas, dastur ishlab turgan vaqtda qabul qilindi.</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-80eb-bb56-c5d524952a73" class="">4.4. <code>override</code> spetsifikatori (C++11)</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8084-8162-f35a8320cc4a" class="">Kodda e&#x27;tibor bergan bo&#x27;lsangiz, <code>Student</code> va <code>Teacher</code> klasslarida <code>override</code> so&#x27;zini ishlatdik. Bu majburiy emas, lekin juda foydali:</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8073-bdc5-ce1892707392" class="bulleted-list"><li style="list-style-type:disc">U kompilyatorga: &quot;Men hozir ota klassdagi funksiyani atayin qayta yozyapman&quot;, deb aytadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8046-9795-c9ee4ae30a8b" class="bulleted-list"><li style="list-style-type:disc">Agar siz ota klassdagi funksiya nomini xato yozib qo&#x27;ysangiz (masalan, <code>Info()</code> o&#x27;rniga <code>infoo()</code>), kompilyator darrov xato beradi. Bu xavfsizlik uchun kerak.</li></ul></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-80a7-ab56-e59c6c8fd377" class="">4.5. Nima uchun bu juda muhim?</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8029-a1b5-c50e3895ef86" class="">Tasavvur qiling, sizda universitetdagi barcha foydalanuvchilar ro&#x27;yxati (massiv) bor:</p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-80e2-a1de-c19c76472982" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">User* users[2];
+users[0] = new Student();
+users[1] = new Teacher();
+
+for(int i = 0; i &lt; 2; i++) {
+    users[i]-&gt;info(); // Har biri o&#x27;ziga xos ma&#x27;lumotni chiqaradi!
+}</code></pre></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-804c-9022-c26cd3e4ceba" class="">Siz massiv ichida kim borligini bilishingiz shart emas. Har bir obyekt &quot;o&#x27;zini tanitishni&quot; o&#x27;zi biladi. Mana shu haqiqiy <strong>Polimorfizm</strong>!</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8040-8863-d4930441240e"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-809f-8ea9-d7bd78615c75" class="block-color-blue">Ichki mexanizm: VTable va VPTR</h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8041-8921-f2a765694118" class="">Dastur ishga tushganida (Runtime) qaysi funksiya chaqirilishini aniqlash uchun C++ maxsus ma&#x27;lumotlar tuzilmasidan foydalanadi.</p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80f4-9d3a-f470e1bfe3bd" class="">5.1. VTable (Virtual Table) nima?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80c8-bf08-d5753c63ef6e" class=""><strong>VTable</strong> — bu kompilyator tomonidan virtual funksiyalari bor har bir klass uchun yaratiladigan <strong>statik massiv (jadval)</strong>.</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80b5-8455-d46602debf5f" class="bulleted-list"><li style="list-style-type:disc">Agar klassda kamida bitta <code>virtual</code> funksiya bo&#x27;lsa, kompilyator shu klass uchun bitta VTable yaratadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8044-a05b-cd17fa4e02de" class="bulleted-list"><li style="list-style-type:disc">Bu jadvalda shu klassga tegishli virtual funksiyalarning <strong>xotiradagi manzillari (address)</strong> saqlanadi.</li></ul></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80e8-961a-f96e4d5a96f0" class=""><strong>Misol:</strong> Bizning <code>User</code>, <code>Student</code> va <code>Teacher</code> klasslarimiz uchun alohida jadvallar tuziladi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8098-8645-cb374e9fa639" class="numbered-list" start="1"><li><strong>User VTable:</strong> <code>User::info()</code> manzili.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8023-b202-c346b2394d10" class="numbered-list" start="2"><li><strong>Student VTable:</strong> <code>Student::info()</code> manzili.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8005-9cbb-f52a3660eec1" class="numbered-list" start="3"><li><strong>Teacher VTable:</strong> <code>Teacher::info()</code> manzili.</li></ol></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-801c-9a4d-dcba15a2a79e" class="">5.2. VPTR (Virtual Pointer) nima?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80df-8f30-f00b3c44da77" class=""><strong>VPTR</strong> — bu virtual funksiyalari bor klassdan olingan har bir <strong>obyekt</strong> ichiga kompilyator tomonidan yashirincha qo&#x27;shib qo&#x27;yiladigan <strong>ko&#x27;rsatkich (pointer)</strong>.</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-80f5-93e8-f80744f3f076" class="bulleted-list"><li style="list-style-type:disc">Har safar yangi obyekt olinganda (<code>new Student()</code>), u bilan birga yashirin <code>vptr</code> ham yaratiladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-802b-9502-f1a50e89bcea" class="bulleted-list"><li style="list-style-type:disc">Bu <code>vptr</code> aynan shu klassga tegishli bo&#x27;lgan <strong>VTable</strong>&#x27;ga ishora qilib turadi.</li></ul></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8095-a423-e4de89394c45" class="">5.3. Funksiya chaqirilish jarayoni (Zanjir)</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80a4-b65e-ec5a28db7c74" class="">Qachonki biz <code>u1-&gt;info()</code> deb yozsak, protsessor quyidagi ketma-ketlikni bajaradi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80f8-92b7-d65e055f3005" class="numbered-list" start="1"><li><strong>Obyektga boradi:</strong> <code>u1</code> ishora qilayotgan xotira blokini topadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-802c-a860-f496b2adae09" class="numbered-list" start="2"><li><strong>VPTR&#x27;ni topadi:</strong> Obyekt ichidagi yashirin ko&#x27;rsatkichni o&#x27;qiydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8067-8406-d15dd466f9dc" class="numbered-list" start="3"><li><strong>VTable&#x27;ga o&#x27;tadi:</strong> <code>vptr</code> orqali tegishli jadvalga (masalan, Student VTable) boradi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80f3-a11c-f22f0e5867eb" class="numbered-list" start="4"><li><strong>Manzilni oladi:</strong> Jadval ichidan <code>info()</code> funksiyasining xotiradagi aniq manzilini oladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80c7-bc83-ce5d3e6d02f8" class="numbered-list" start="5"><li><strong>Bajaradi:</strong> O&#x27;sha manzilga sakrab, kodni ishga tushiradi.</li></ol></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-80b4-9a2b-f08a1a22a943" class="">5.4. Xotira va Tezlikka ta&#x27;siri</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80a3-a4a0-c025c15b102e" class="">Virtual funksiyalardan foydalanishning &quot;to&#x27;lovi&quot; bor:</p></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8062-9119-ddd76a71d003" class="bulleted-list"><li style="list-style-type:disc"><strong>Xotira sarfi:</strong> Har bir obyekt ichida bitta ko&#x27;rsatkich (odatda 8 bayt) uchun qo&#x27;shimcha joy ketadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="330bf1d8-d31f-8082-aec2-fdc86ba8ca49" class="bulleted-list"><li style="list-style-type:disc"><strong>Tezlik:</strong> Oddiy funksiyaga qaraganda virtual funksiya bir oz (mikro-soniyalarda) sekinroq ishlaydi, chunki u jadval orqali &quot;qidirish&quot; (lookup) bosqichidan o&#x27;tadi.</li></ul></div><div style="display:contents" dir="auto"><blockquote id="330bf1d8-d31f-80ad-85bb-e8263378e106" class=""><strong>Qiziqarli fakt:</strong> Agar klassingizda hech qanday o&#x27;zgaruvchi bo&#x27;lmasa-yu, lekin bitta virtual funksiyasi bo&#x27;lsa, <code>sizeof(Klass)</code> kamida 8 baytni (ko&#x27;rsatkich hajmini) ko&#x27;rsatadi.</blockquote></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-8033-a32e-dc5a8fc5fc29"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-8033-9e22-c71bef3ac199" class="block-color-blue">Virtual Destruktorlar </h2></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-8098-b04c-fd27bebd807c" class="">Obyekt bilan ishni tugatganimizdan so&#x27;ng, u egallab turgan xotirani bo&#x27;shatishimiz kerak. Buning uchun <code>delete</code> operatori va <strong>destruktor</strong> ishlatiladi.</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-80cc-a14d-cc88e0b94019" class="">6.1. Muammo: Xotira &quot;sizib chiqishi&quot; (Memory Leak)</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80e0-adb4-e92eaefa02af" class="">Agar biz ota klass (<code>User</code>) ko&#x27;rsatkichi orqali farzand klass (<code>Student</code>) obyektini o&#x27;chirmoqchi bo&#x27;lsak va ota klassning destruktori <code>virtual</code> bo&#x27;lmasa, kutilmagan holat yuz beradi.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80dc-b6f5-ebca812deb0b" class=""><strong>Keling, xatoli kodni ko&#x27;ramiz:</strong></p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-8085-a4e6-d52931f3bead" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+class User {
+public:
+    User() { cout &lt;&lt; &quot;User yaratildi\n&quot;; }
+    ~User() { cout &lt;&lt; &quot;User o&#x27;chirildi (Destruktor)\n&quot;; } // Oddiy destruktor
+};
+
+class Student : public User {
+    int* baholar;
+public:
+    Student() { 
+        baholar = new int[100]; // Dinamik xotira ajratish
+        cout &lt;&lt; &quot;Student yaratildi va xotira ajratildi\n&quot;; 
+    }
+    ~Student() { 
+        delete[] baholar; // Xotirani bo&#x27;shatish
+        cout &lt;&lt; &quot;Student o&#x27;chirildi va xotira tozalandi\n&quot;; 
+    }
+};
+
+int main() {
+    User* u = new Student();
+    delete u; // DIQQAT: Bu yerda nima sodir bo&#x27;ladi?
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80e9-84c5-e62562a188e5" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8077-aa6c-e5ba136fb449" class="numbered-list" start="1"><li>User yaratildi</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-80c2-90c7-dc6a695130b5" class="numbered-list" start="2"><li>Student yaratildi...</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="330bf1d8-d31f-8071-bb53-ee6d5be4dc77" class="numbered-list" start="3"><li><strong>User o&#x27;chirildi (Destruktor)</strong></li></ol></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80b6-a0e2-c065b0b1a97e" class=""><strong>Muammo nimada?</strong> <code>Student</code> klassining destruktori ishlamay qoldi! Natijada <code>baholar</code> uchun ajratilgan xotira bo&#x27;shatilmadi. Bu dastur xotirasining to&#x27;lib qolishiga (memory leak) olib keladi.</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-8027-a9b2-dc26ce0f44c1" class="">6.2. Yechim: <code>virtual</code> destruktor</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-805d-b0f9-d88763123194" class="">Kompilyatorga &quot;avval farzandning destruktorini, keyin otanikini ishlat&quot; deb aytishimiz uchun ota klassning destruktori oldiga <code>virtual</code> so&#x27;zini qo&#x27;shishimiz shart.</p></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-805f-a361-fc7a1ad3f34f" class=""><strong>To&#x27;g&#x27;rilangan kod:</strong></p></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-80b0-9055-c246596faa0b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class User {
+public:
+    virtual ~User() { // Virtual destruktor
+        cout &lt;&lt; &quot;User o&#x27;chirildi\n&quot;; 
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-805c-a0c1-e3e5057dea81" class="">Endi <code>delete u;</code> buyrug&#x27;i berilganda, C++ <strong>VTable</strong> orqali qaradi va obyekt aslida <code>Student</code> ekanini ko&#x27;rib, birinchi bo&#x27;lib <code>~Student()</code> ni, keyin esa <code>~User()</code> ni chaqiradi. Xotira to&#x27;liq tozalanadi!</p></div><div style="display:contents" dir="auto"><h4 id="330bf1d8-d31f-804a-bdc7-c8f71d6ce959" class="">6.3. Oltin qoida</h4></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80eb-8554-e953b190c31c" class="">Agar klassingizda kamida bitta <code>virtual</code> funksiya bo&#x27;lsa yoki bu klassdan kimdir meros olishi ehtimoli bo&#x27;lsa — <strong>har doim destruktorni virtual qiling.</strong></p></div><div style="display:contents" dir="auto"><h3 id="330bf1d8-d31f-8002-8244-d5ee3ed6ef81" class="">6.4. Nima uchun hamma destruktorlar <code>virtual</code> emas?</h3></div><div style="display:contents" dir="auto"><p id="330bf1d8-d31f-80c3-8104-e06f5040eb12" class="">C++ da hech narsa &quot;tekin&quot; emas. Agar destruktorni <code>virtual</code> qilsangiz, klassga <strong>VPTR</strong> va <strong>VTable</strong> qo&#x27;shiladi (5-bobda ko&#x27;rganimizdek). Agar siz meros olishni rejalashtirmagan bo&#x27;lsangiz, ortiqcha xotira sarflamaslik uchun destruktor oddiy qoldiriladi.</p></div><div style="display:contents" dir="auto"><hr id="330bf1d8-d31f-80b3-b0a4-e2a735134bd9"/></div><div style="display:contents" dir="auto"><h2 id="330bf1d8-d31f-8005-ae97-eed8585dbaa4" class="">Eng oddiy va amaliy misol: Shakllar (Shape)</h2></div><div style="display:contents" dir="auto"><pre id="330bf1d8-d31f-80f7-ba94-c561252d287b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;memory&gt;   // smart pointer uchun
+
+// ====================== YAGONA INTERFEYS ======================
+class Shakl {
+public:
+    virtual ~Shakl() = default;                    // virtual destructor — muhim!
+    virtual void chiz() const = 0;                 // sof virtual funksiya (pure virtual)
+    virtual double yuzaHisobla() const = 0;        // yana bir sof virtual funksiya
+};
+
+// ====================== KONKRET SINFLAR ======================
+class Doira : public Shakl {
+    double radius;
+public:
+    Doira(double r) : radius(r) {}
+    void chiz() const override {
+        std::cout &lt;&lt; &quot;🟢 Doira chizildi (radius = &quot; &lt;&lt; radius &lt;&lt; &quot;)\n&quot;;
+    }
+    double yuzaHisobla() const override {
+        return 3.14159 * radius * radius;
+    }
+};
+
+class Kvadrat : public Shakl {
+    double tomon;
+public:
+    Kvadrat(double t) : tomon(t) {}
+    void chiz() const override {
+        std::cout &lt;&lt; &quot;🔲 Kvadrat chizildi (tomon = &quot; &lt;&lt; tomon &lt;&lt; &quot;)\n&quot;;
+    }
+    double yuzaHisobla() const override {
+        return tomon * tomon;
+    }
+};
+
+class Uchburchak : public Shakl {
+    double a, b, c;
+public:
+    Uchburchak(double aa, double bb, double cc) : a(aa), b(bb), c(cc) {}
+    void chiz() const override {
+        std::cout &lt;&lt; &quot;🔺 Uchburchak chizildi\n&quot;;
+    }
+    double yuzaHisobla() const override {
+        double p = (a + b + c) / 2.0;               // Heron&#x27;s formula
+        return sqrt(p * (p - a) * (p - b) * (p - c));
+    }
+};
+
+// ====================== CLIENT KODI (decoupling namoyishi) ======================
+void barchaShakllarniChiz(const std::vector&lt;std::unique_ptr&lt;Shakl&gt;&gt;&amp; shakllar) {
+    for (const auto&amp; shakl : shakllar) {
+        shakl-&gt;chiz();                    // yagona interfeys orqali chaqirilmoqda!
+        std::cout &lt;&lt; &quot;Yuzasi: &quot; &lt;&lt; shakl-&gt;yuzaHisobla() &lt;&lt; &quot;\n\n&quot;;
+    }
+}
+
+int main() {
+    std::vector&lt;std::unique_ptr&lt;Shakl&gt;&gt; shakllar;
+
+    shakllar.push_back(std::make_unique&lt;Doira&gt;(5.0));
+    shakllar.push_back(std::make_unique&lt;Kvadrat&gt;(4.0));
+    shakllar.push_back(std::make_unique&lt;Uchburchak&gt;(3, 4, 5));
+
+    std::cout &lt;&lt; &quot;=== Barcha shakllar chizilmoqda ===\n&quot;;
+    barchaShakllarniChiz(shakllar);
+
+    return 0;
+}</code></pre></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

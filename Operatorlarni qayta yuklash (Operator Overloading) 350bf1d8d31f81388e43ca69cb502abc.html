@@ -1,0 +1,1295 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Operatorlarni qayta yuklash (Operator Overloading). Operatorlarni classlar uchun moslashtirish.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="350bf1d8-d31f-8138-8e43-ca69cb502abc" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/iterate_green.svg"/></div><h1 class="page-title" dir="auto">Operatorlarni qayta yuklash (Operator Overloading). Operatorlarni classlar uchun moslashtirish.</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="68107356-733f-4556-9902-951be3b1976a" class="">C++ dasturlash tilida kompilyator faqat asosiy tiplar (<code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>) ustida qanday amal bajarishni &quot;biladi&quot;. Masalan, <code>5 + 10</code> deganda u protsessorga &quot;qo&#x27;shish&quot; buyrug&#x27;ini berishni biladi. Lekin siz yaratgan sinf (class) yoki struktura (struct) — bu murakkab tuzilma. Kompilyator ikki &quot;Talaba&quot; ni yoki ikki &quot;Koordinata&quot; ni qo&#x27;shish deganda nima qilish kerakligini bilmaydi. <strong>Operatorlarni qayta yuklash (Operator Overloading)</strong> — bu kompilyatorga &quot;Mening sinfim uchun <code>+</code> belgisi ishlatilganda mana bu funksiyani ishga tushir&quot; deb o&#x27;rgatish mexanizmidir. Ushbu qo&#x27;llanmada biz operatorlarni qayta yuklashning barcha jihatlarini batafsil ko&#x27;rib chiqamiz.</p></div><div style="display:contents" dir="auto"><hr id="45c4266e-b568-43da-9c81-d74c575770ba"/></div><div style="display:contents" dir="auto"><h1 id="6b06111f-ef04-4d8a-84b2-12ccb26102e0" class="">1-bob. Operatorlarni qayta yuklash tushunchasi</h1></div><div style="display:contents" dir="auto"><h2 id="35f45009-35ab-4e89-90f0-d9520434fcba" class="">1.1. Muammo: sinflar ustida amallar</h2></div><div style="display:contents" dir="auto"><p id="e87036e9-6344-418f-aa90-198e74ba54d6" class="">Oddiy sonlar ustida amallar bajarish juda oson — C++ buni biladi:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="21f223db-acd8-4abc-b226-9069e2334271" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int a = 10, b = 5;
+int c = a + b;     // 15 — kompilyator buni tushunadi
+bool d = (a == b); // false — buni ham tushunadi</code></pre></div><div style="display:contents" dir="auto"><p id="bd4abfb5-d9d6-4174-ba6c-a00b97f91f3d" class="">Lekin o&#x27;zimiz yaratgan sinf bilan shunday qilsak, kompilyator xato beradi:</p></div><div style="display:contents" dir="auto"><pre id="4b1ac312-4e6f-4fad-a391-bab302904858" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Point {
+public:
+    int x, y;
+    Point(int xVal, int yVal) : x(xVal), y(yVal) {}
+};
+
+int main() {
+    Point p1(10, 20);
+    Point p2(5, 15);
+
+    // Point p3 = p1 + p2;  // ❌ XATO! Kompilyator buni tushunmaydi
+    // if (p1 == p2) {}      // ❌ XATO! Buni ham tushunmaydi
+}</code></pre></div><div style="display:contents" dir="auto"><p id="5d188c2d-5219-48f6-a0fb-d0e0bbf2f6e3" class="">Kompilyator &quot;qo&#x27;shish&quot; deganda nimani qo&#x27;shish kerakligini bilmaydi — x larni qo&#x27;shishmi? y larni qo&#x27;shishmi? Yoki boshqa mantiq bo&#x27;ladimi?</p></div><div style="display:contents" dir="auto"><h2 id="26283dc8-cea5-4cfb-a685-66951be68d3f" class="">1.2. Yechim: operatorni qayta yuklash</h2></div><div style="display:contents" dir="auto"><p id="9ad3c30e-d1c8-43f7-9eca-97942fcf84cc" class=""><strong>Operatorlarni qayta yuklash</strong> — bu mavjud operatorlarga (<code>+</code>, <code>-</code>, <code>==</code>, <code>&lt;&lt;</code> va boshqalar) o&#x27;z sinflarimiz uchun yangi ma&#x27;no berish imkoniyatidir. Bunda biz <code>operator</code> kalit so&#x27;zi va tegishli belgi nomidan iborat maxsus funksiya yozamiz.</p></div><div style="display:contents" dir="auto"><pre id="a36ea45b-7721-4c29-a913-f4b33801a84f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class Point {
+public:
+    int x, y;
+
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    // + operatorini qayta yuklash
+    Point operator+(const Point&amp; obj) {
+        Point yangiNuqta;
+        yangiNuqta.x = this-&gt;x + obj.x;
+        yangiNuqta.y = this-&gt;y + obj.y;
+        return yangiNuqta;
+    }
+
+    void chopEtish() {
+        std::cout &lt;&lt; &quot;(&quot; &lt;&lt; x &lt;&lt; &quot;, &quot; &lt;&lt; y &lt;&lt; &quot;)&quot; &lt;&lt; std::endl;
+    }
+};
+
+int main() {
+    Point p1(10, 20);
+    Point p2(5, 15);
+
+    Point p3 = p1 + p2;  // ✅ Endi ishlaydi!
+
+    std::cout &lt;&lt; &quot;Natija: &quot;;
+    p3.chopEtish();  // (15, 35)
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="015b1746-6102-4ec5-9e5c-c1a12b1c3972" class="">1.3. Orqa fonda nima sodir bo&#x27;ladi?</h2></div><div style="display:contents" dir="auto"><p id="eef52e5f-a2c5-4376-b90a-49a61307af01" class=""><code>p3 = p1 + p2;</code> yozganimizda, kompilyator orqa fonda quyidagi funksiyani chaqiradi:</p></div><div style="display:contents" dir="auto"><pre id="6ebc5597-f483-4d85-9500-aa0b47572235" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">p3 = p1.operator+(p2);</code></pre></div><div style="display:contents" dir="auto"><p id="635c4928-f830-42cd-86ca-ee8e70a3114a" class="">Bu yerda:</p></div><div style="display:contents" dir="auto"><ul id="7e0abd4e-babf-498f-a46e-033b38443410" class="bulleted-list"><li style="list-style-type:disc"><code><strong>p1</strong></code> — funksiyani chaqirayotgan ob&#x27;yekt (<code>this</code> ko&#x27;rsatkichi orqali).</li></ul></div><div style="display:contents" dir="auto"><ul id="bf3bd11e-c962-477a-9c35-ef7301ad1a2b" class="bulleted-list"><li style="list-style-type:disc"><code><strong>+</strong></code> — funksiya nomi (<code>operator+</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="538e3b9a-057e-4864-921e-955d3bf30efd" class="bulleted-list"><li style="list-style-type:disc"><code><strong>p2</strong></code> — funksiyaga argument sifatida berilayotgan ob&#x27;yekt.</li></ul></div><div style="display:contents" dir="auto"><p id="bad65e9d-9b07-4ce9-9beb-2ff7320c203c" class="">Funksiya ichidagi mantiq:</p></div><div style="display:contents" dir="auto"><ul id="8df8d821-9031-4f33-94b6-9513ad38bb53" class="bulleted-list"><li style="list-style-type:disc"><code>this-&gt;x</code> (p1 ning x&#x27;i: 10) + <code>obj.x</code> (p2 ning x&#x27;i: 5) = <strong>15</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="87c1e818-a65f-4c57-a3d2-59806b944ec1" class="bulleted-list"><li style="list-style-type:disc"><code>this-&gt;y</code> (p1 ning y&#x27;i: 20) + <code>obj.y</code> (p2 ning y&#x27;i: 15) = <strong>35</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="290acd79-090a-48dc-b8d7-f244a9459304" class="bulleted-list"><li style="list-style-type:disc">Natijada yangi <code>Point(15, 35)</code> hosil bo&#x27;ladi va <code>p3</code> ga yuklanadi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="6ca2b0a9-d8ac-4e13-8506-1bde1093e65c" class="">1.4. Nima uchun bu foydali?</h2></div><div style="display:contents" dir="auto"><p id="56a16d7c-f9fc-49c1-9aed-c492bd110747" class="">Agar biz operatorni yuklamaganimizda, kodimizni shunday yozishga majbur bo&#x27;lardik:</p></div><div style="display:contents" dir="auto"><pre id="3dea04ba-2d1e-4982-8dd7-8585d8fd7d34" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Point p3 = p1.qoshish(p2);     // Noqulay
+Point p3 = qoshish(p1, p2);    // Yanada noqulay</code></pre></div><div style="display:contents" dir="auto"><p id="32d3a29b-5a57-4df9-ae48-be4e8b4d1f60" class="">Operatorni yuklash kodni <strong>tabiiy</strong> va <strong>o&#x27;qishga oson</strong> qiladi:</p></div><div style="display:contents" dir="auto"><pre id="82a8a782-6ad6-4800-8893-b0e4b3b425f0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Point p3 = p1 + p2 + p4;  // Matematik formulaga o&#x27;xshab qoladi!</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="ff38f150-c13d-40c8-8eae-e157172776ef"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="c97e9f42-4499-44b5-892d-e4ccebfe753c" class="">Operatorlarni qayta yuklash — bu foydalanuvchi yaratgan tiplar (User-Defined Types) ustida amallarni xuddi oddiy tiplar (int, float) kabi bajarish imkoniyatini beruvchi kuchli vosita.</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="4686f605-b980-476c-9435-55a4829b559b"/></div><div style="display:contents" dir="auto"><h1 id="ebfabad7-a659-40d0-8b2b-da94c11587be" class="">2-bob. Sintaksis va asosiy qoidalar</h1></div><div style="display:contents" dir="auto"><h2 id="e2d18605-cf05-42fe-b590-b8fa528ccbad" class="">2.1. Umumiy sintaksis</h2></div><div style="display:contents" dir="auto"><p id="8e682590-bad7-4811-b7d9-da99c116f8e7" class="">C++ da operatorlarni qayta yuklash uchun <code>operator</code> kalit so&#x27;zidan foydalaniladi. Bu shunchaki funksiya, lekin uning nomi <code>operator</code> so&#x27;zi va unga qo&#x27;shilgan <strong>belgi</strong>dan iborat:</p></div><div style="display:contents" dir="auto"><pre id="2a61af17-6738-4944-ac22-4e9ca59b27bd" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Qaytaruvchi_Tur operatorBelgi (Argumentlar) {
+    // Amallar
+}</code></pre></div><div style="display:contents" dir="auto"><p id="035e21a9-ec7e-4707-bfbf-3e8033d0df98" class="">Masalan:</p></div><div style="display:contents" dir="auto"><ul id="44a7f3ce-0455-4a23-8e90-5ba1fd814143" class="bulleted-list"><li style="list-style-type:disc">Qo&#x27;shish uchun: <code>operator+</code></li></ul></div><div style="display:contents" dir="auto"><ul id="465ab62c-aff1-4755-9b3a-e389dd59d069" class="bulleted-list"><li style="list-style-type:disc">Ayirish uchun: <code>operator-</code></li></ul></div><div style="display:contents" dir="auto"><ul id="70252fb7-51d0-4673-99ec-26f9a2eb8d07" class="bulleted-list"><li style="list-style-type:disc">Tenglikni tekshirish uchun: <code>operator==</code></li></ul></div><div style="display:contents" dir="auto"><ul id="65fb3492-40bf-430d-bd92-5ae156d6d6c0" class="bulleted-list"><li style="list-style-type:disc">Chiqarish oqimi uchun: <code>operator&lt;&lt;</code></li></ul></div><div style="display:contents" dir="auto"><h2 id="0ed957c4-8303-4bd9-bf0f-8ede4f11c4a6" class="">2.2. Amaliy misol: bir nechta operator</h2></div><div style="display:contents" dir="auto"><p id="770d0a3f-52e3-4a80-8b02-9bf46fc25e4c" class="">Keling, <code>Point</code> sinfiga ayirish va skalyar ko&#x27;paytirish operatorlarini ham qo&#x27;shamiz:</p></div><div style="display:contents" dir="auto"><pre id="cf72db15-9127-43a9-9597-618ddae3afb5" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class Point {
+public:
+    int x, y;
+
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    // QO&#x27;SHISH OPERATORI
+    Point operator+(const Point&amp; obj) {
+        return Point(this-&gt;x + obj.x, this-&gt;y + obj.y);
+    }
+
+    // AYIRISH OPERATORI
+    Point operator-(const Point&amp; obj) {
+        return Point(this-&gt;x - obj.x, this-&gt;y - obj.y);
+    }
+
+    // SKALYAR KO&#x27;PAYTIRISH: p1 * 5
+    Point operator*(int son) {
+        return Point(this-&gt;x * son, this-&gt;y * son);
+    }
+
+    void chopEtish() {
+        std::cout &lt;&lt; &quot;(&quot; &lt;&lt; x &lt;&lt; &quot;, &quot; &lt;&lt; y &lt;&lt; &quot;)&quot; &lt;&lt; std::endl;
+    }
+};
+
+int main() {
+    Point p1(10, 20);
+    Point p2(3, 5);
+
+    Point p3 = p1 - p2;  // p1.operator-(p2)
+    Point p4 = p1 * 2;   // p1.operator*(2)
+
+    std::cout &lt;&lt; &quot;Ayirish: &quot;; p3.chopEtish();      // (7, 15)
+    std::cout &lt;&lt; &quot;Ko&#x27;paytirish: &quot;; p4.chopEtish();  // (20, 40)
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="0092531b-4b58-4c91-90e5-cc4b165453bb" class="">2.3. Qayta yuklanishi mumkin bo&#x27;lgan operatorlar</h2></div><div style="display:contents" dir="auto"><p id="05642a67-8083-4c43-857d-05db3e14ad94" class="">C++ da faqat tilda mavjud bo&#x27;lgan operatorlarni qayta yuklash mumkin. Yangi belgilar (<code>@</code>, <code>$</code>, <code>**</code>) operator sifatida <strong>ishlatib bo&#x27;lmaydi</strong>.</p></div><div style="display:contents" dir="auto"><p id="6f1d0daf-f5d1-48a2-99ed-bf0535da1bd5" class=""><strong>Qayta yuklanishi MUMKIN bo&#x27;lgan operatorlar:</strong></p></div><div style="display:contents" dir="auto"><p id="d8472dd8-a20c-4bb0-909f-f081c26a37da" class=""><code>+</code>  <code>-</code>  <code>*</code>  <code>/</code>  <code>%</code>  <code>^</code>  <code>&amp;</code>  <code>|</code>  <code>~</code>  <code>!</code>  <code>=</code>  <code>&lt;</code>  <code>&gt;</code>  <code>+=</code>  <code>-=</code>  <code>*=</code>  <code>/=</code>  <code>%=</code>  <code>^=</code>  <code>&amp;=</code>  <code>|=</code>  <code>&lt;&lt;</code>  <code>&gt;&gt;</code>  <code>&lt;&lt;=</code>  <code>&gt;&gt;=</code>  <code>==</code>  <code>!=</code>  <code>&lt;=</code>  <code>&gt;=</code>  <code>&amp;&amp;</code>  <code>||</code>  <code>++</code>  <code>--</code>  <code>[]</code>  <code>()</code>  <code>-&gt;</code>  <code>-&gt;*</code>  <code>,</code>  <code>new</code>  <code>delete</code></p></div><div style="display:contents" dir="auto"><p id="70797b11-bf88-46a3-ac48-98feddb3a499" class=""><strong>Qayta yuklanishi MUMKIN BO&#x27;LMAGAN operatorlar:</strong></p></div><div style="display:contents" dir="auto"><p id="320c89d4-3757-471a-bafc-3693eb0bcc0b" class=""><code>::</code> (scope resolution), <code>.</code> (a&#x27;zo murojaat), <code>.*</code> (a&#x27;zo ko&#x27;rsatkich murojaat), <code>?:</code> (shartli operator), <code>sizeof</code>, <code>typeid</code></p></div><div style="display:contents" dir="auto"><h2 id="53503746-09ab-4f85-9841-0d42c01a02e1" class="">2.4. Muhim qoidalar</h2></div><div style="display:contents" dir="auto"><ol type="1" id="a2525583-9d6c-40fc-b758-0a5e2b57fbf0" class="numbered-list" start="1"><li><strong>Yangi belgilar taqiqlanadi:</strong> <code>operator@</code>, <code>operator$</code> — bunday operatorlar yo&#x27;q.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="d026a08b-8404-49ad-b348-ed82cfa0e8d6" class="numbered-list" start="2"><li><strong>Operandlar sonini o&#x27;zgartirib bo&#x27;lmaydi:</strong> <code>+</code> har doim ikki operandli (binary), <code>!</code> har doim bir operandli (unary) bo&#x27;lib qoladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="43fc5fe8-4716-47e0-ba2e-86aaf7c0e5f9" class="numbered-list" start="3"><li><strong>Ustuvorlik tartibini o&#x27;zgartirib bo&#x27;lmaydi:</strong> <code>*</code> har doim <code>+</code> dan oldin bajariladi — bu qoida o&#x27;zgarmaydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8d8e6e9a-cb30-4795-91ba-0596b731ca65" class="numbered-list" start="4"><li><strong>Mantiqni o&#x27;zgartirmang (Tavsiya):</strong> Garchi siz <code>operator+</code> ichiga ayirish amalini yozib qo&#x27;ysangiz ham kompilyator xato demaydi, lekin bu mantiqsiz va boshqa dasturchilarni chalg&#x27;itadi. <code>+</code> belgisi har doim qo&#x27;shish ma&#x27;nosini bildirishi kerak.</li></ol></div><div style="display:contents" dir="auto"><hr id="8f261ff6-0299-4447-897c-127a45d1267f"/></div><div style="display:contents" dir="auto"><h1 id="09021fa7-259f-4764-959c-67cbaee25ff0" class="">3-bob. Member vs Global funksiya</h1></div><div style="display:contents" dir="auto"><h2 id="d6c7f8d8-769a-447d-8e63-e9b6f80ea416" class="">3.1. Argumentlar soni va joylashuvi</h2></div><div style="display:contents" dir="auto"><p id="6d5f3a87-13aa-474e-b2f5-6e43b9b45d62" class="">Binar operator (masalan, <code>a + b</code>) ishlashi uchun ikkita operand kerak: chap (<code>a</code>) va o&#x27;ng (<code>b</code>). Bu operandlarning funksiyaga qanday uzatilishi operatorning <strong>sinf a&#x27;zosi</strong> yoki <strong>global funksiya</strong> ekanligiga bog&#x27;liq.</p></div><div style="display:contents" dir="auto"><p id="e7fd1096-5bc3-4f58-94d9-ac4ce5367df6" class=""><strong>Sinf a&#x27;zosi (Member Function) bo&#x27;lsa:</strong></p></div><div style="display:contents" dir="auto"><ul id="426db9c7-0acf-4c1f-ba8a-c28d864bdab6" class="bulleted-list"><li style="list-style-type:disc">Chap tomondagi ob&#x27;yekt funksiyani <strong>chaqiruvchi</strong> hisoblanadi (<code>this</code> ko&#x27;rsatkichi orqali yashirincha uzatiladi).</li></ul></div><div style="display:contents" dir="auto"><ul id="76ff17b6-cae2-464d-8073-ffcc734d2399" class="bulleted-list"><li style="list-style-type:disc">Faqat o&#x27;ng tomondagi ob&#x27;yekt funksiyaga <strong>argument</strong> sifatida beriladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="c648121b-9391-4f5c-888f-3305ea9748ef" class="bulleted-list"><li style="list-style-type:disc">Natija: <strong>1 ta argument</strong> yozasiz.</li></ul></div><div style="display:contents" dir="auto"><p id="ef995433-054c-489b-ba14-e9c76dd436c1" class=""><strong>Global funksiya (Non-member/Friend) bo&#x27;lsa:</strong></p></div><div style="display:contents" dir="auto"><ul id="d8ccdf35-3f56-476e-8b94-55101653379a" class="bulleted-list"><li style="list-style-type:disc">Hech qaysi ob&#x27;yekt funksiyani chaqirmaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="656afc57-1bc3-48e2-b523-94cad3bf26d1" class="bulleted-list"><li style="list-style-type:disc">Ikkala tomon ham funksiyaga <strong>argument</strong> sifatida beriladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="8a21ab41-ea79-425e-9ef4-6025eb071248" class="bulleted-list"><li style="list-style-type:disc">Natija: <strong>2 ta argument</strong> yozasiz.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1ce004de-1f3b-4331-a0e2-17793cf69d82" class="">3.2. Qachon global funksiya kerak?</h2></div><div style="display:contents" dir="auto"><p id="0c1b93f1-2b38-4ffc-a1d4-b5a177ad3837" class="">Eng muhim holat: <strong>chap tomondagi operand sizning sinfingiz bo&#x27;lmasa</strong>. Masalan, <code>10 + p1</code> yozganda <code>int</code> (10) bu oddiy son, uning ichida <code>operator+</code> funksiyasi yo&#x27;q. Shuning uchun <code>10.operator+(p1)</code> deya olmaymiz. Bunday holatda <strong>global funksiya</strong> kerak.</p></div><div style="display:contents" dir="auto"><pre id="d96d2899-50b4-4047-aa32-e375aaf28899" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class Point {
+private:
+    int x, y;
+
+public:
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    // 1. MEMBER FUNCTION: Point + Point
+    Point operator+(const Point&amp; obj) {
+        return Point(this-&gt;x + obj.x, this-&gt;y + obj.y);
+    }
+
+    void show() { std::cout &lt;&lt; &quot;(&quot; &lt;&lt; x &lt;&lt; &quot;, &quot; &lt;&lt; y &lt;&lt; &quot;)\n&quot;; }
+
+    // Friend e&#x27;loni (private ma&#x27;lumotlarga kirish uchun)
+    friend Point operator+(int son, const Point&amp; obj);
+};
+
+// 2. GLOBAL FUNCTION: int + Point
+Point operator+(int son, const Point&amp; obj) {
+    return Point(son + obj.x, son + obj.y);
+}
+
+int main() {
+    Point p1(5, 5);
+    Point p2(10, 10);
+
+    // Member function: p1.operator+(p2)
+    Point p3 = p1 + p2;
+    std::cout &lt;&lt; &quot;p1 + p2 = &quot;; p3.show();  // (15, 15)
+
+    // Global function: operator+(10, p1)
+    Point p4 = 10 + p1;
+    std::cout &lt;&lt; &quot;10 + p1 = &quot;; p4.show();  // (15, 15)
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="855e40b7-17f4-4eb2-8a21-9c3c5e7dd0dc" class="">3.3. <code>friend</code> kalit so&#x27;zi</h2></div><div style="display:contents" dir="auto"><p id="391af478-a166-4ac5-a7fe-8af73e1d0462" class=""><code>friend</code> — bu sinfning &quot;do&#x27;sti&quot; degan ma&#x27;noni anglatadi. <code>friend</code> deb e&#x27;lon qilingan funksiya sinf a&#x27;zosi bo&#x27;lmasa ham, uning <code>private</code> maydonlariga kira oladi. Bu ayniqsa global operator funksiyalari uchun zarur:</p></div><div style="display:contents" dir="auto"><pre id="45bace98-87c8-4204-a75c-ccd058d17d7c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Point {
+private:
+    int x, y;  // Private maydonlar
+
+public:
+    // friend e&#x27;loni — bu funksiya x va y ni o&#x27;qiy oladi
+    friend Point operator+(int son, const Point&amp; obj);
+};</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2381097f-ad99-4981-a02b-b78b4ca3b675"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><ul id="ed8f8a3b-3419-4e05-9586-39b805cf2ab0" class="bulleted-list"><li style="list-style-type:disc">Agar operatorning <strong>chap tomoni</strong> sizning sinfingiz bo&#x27;lsa (<code>Point + ...</code>), <strong>Member function</strong> qulayroq (1 ta argument).</li></ul></div><div style="display:contents" dir="auto"><ul id="f439168e-cedf-4115-a904-fde07531c6eb" class="bulleted-list"><li style="list-style-type:disc">Agar operatorning <strong>chap tomoni</strong> boshqa tur bo&#x27;lsa (<code>10 + Point</code> yoki <code>cout &lt;&lt; Point</code>), majburan <strong>Global funksiya</strong> ishlatasiz (2 ta argument).</li></ul></div></div></figure></div><div style="display:contents" dir="auto"><hr id="f2f72bed-1f76-4c1b-92eb-ccfe31d37c79"/></div><div style="display:contents" dir="auto"><h1 id="38b3da57-4679-4d7c-a159-0bd2abf74ae0" class="">4-bob. <code>&lt;&lt;</code> va <code>&gt;&gt;</code> operatorlari — oqimlar bilan ishlash</h1></div><div style="display:contents" dir="auto"><h2 id="39cb5740-42ae-4425-8db0-24be518d13fd" class="">4.1. <code>cout</code> bilan ishlash (<code>&lt;&lt;</code> operatori)</h2></div><div style="display:contents" dir="auto"><p id="ddefaaa3-b326-4ee0-9fdd-efc28b2bc314" class="">O&#x27;zimiz yaratgan ob&#x27;yektni <code>std::cout &lt;&lt; obyekt;</code> deb chiqarmoqchi bo&#x27;lsak, <code>&lt;&lt;</code> operatorini qayta yuklashimiz kerak. Lekin bu yerda muhim muammo bor:</p></div><div style="display:contents" dir="auto"><p id="3708ffc3-f56a-4bb2-bf64-ec6338b1fb12" class=""><code>cout &lt;&lt; p1;</code> deb yozganimizda, operatorning <strong>chap tomonida</strong> <code>std::cout</code> (bu <code>ostream</code> sinfiga tegishli ob&#x27;yekt) turadi. Bu bizning sinfimiz emas! Shuning uchun <code>&lt;&lt;</code> operatori <strong>doimo global funksiya</strong> sifatida yoziladi.</p></div><div style="display:contents" dir="auto"><pre id="cc9fe9a8-b2fe-4385-af80-54cf475843f7" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class Point {
+private:
+    int x, y;
+
+public:
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    // friend e&#x27;loni
+    friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Point&amp; obj);
+    friend std::istream&amp; operator&gt;&gt;(std::istream&amp; is, Point&amp; obj);
+};
+
+// &lt;&lt; operatori (chiqarish)
+std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Point&amp; obj) {
+    os &lt;&lt; &quot;Nuqta(&quot; &lt;&lt; obj.x &lt;&lt; &quot;, &quot; &lt;&lt; obj.y &lt;&lt; &quot;)&quot;;
+    return os;  // Zanjir uchun oqimni qaytarish
+}
+
+// &gt;&gt; operatori (kiritish)
+std::istream&amp; operator&gt;&gt;(std::istream&amp; is, Point&amp; obj) {
+    std::cout &lt;&lt; &quot;x ni kiriting: &quot;;
+    is &gt;&gt; obj.x;
+    std::cout &lt;&lt; &quot;y ni kiriting: &quot;;
+    is &gt;&gt; obj.y;
+    return is;
+}
+
+int main() {
+    Point p1(10, 20);
+    Point p2(5, 5);
+
+    // Chiqarish
+    std::cout &lt;&lt; p1 &lt;&lt; std::endl;              // Nuqta(10, 20)
+    std::cout &lt;&lt; p1 &lt;&lt; &quot; va &quot; &lt;&lt; p2 &lt;&lt; std::endl; // Zanjir
+
+    // Kiritish
+    Point p3;
+    std::cin &gt;&gt; p3;  // Foydalanuvchidan so&#x27;raydi
+    std::cout &lt;&lt; &quot;Kiritildi: &quot; &lt;&lt; p3 &lt;&lt; std::endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="49b9576f-4521-44de-92f1-f5c96a349b8a" class="">4.2. Nima uchun <code>ostream&amp;</code> qaytarish kerak?</h2></div><div style="display:contents" dir="auto"><p id="e1e4510b-cc31-4410-ab8e-678e1c2bd2fc" class="">Agar funksiya <code>void</code> qaytarsa, faqat <code>cout &lt;&lt; p1;</code> yozish mumkin bo&#x27;lardi. Lekin <code>cout &lt;&lt; p1 &lt;&lt; p2;</code> yozish uchun birinchi qismdan <code>cout</code> qaytib kelishi kerak. <code>ostream&amp;</code> qaytarish <strong>zanjirli chiqarish (chain)</strong> ni ta&#x27;minlaydi:</p></div><div style="display:contents" dir="auto"><pre id="d0f32f90-b2c9-452c-86c6-01756803df71" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">std::cout &lt;&lt; p1 &lt;&lt; &quot; va &quot; &lt;&lt; p2 &lt;&lt; std::endl;
+// 1. (cout &lt;&lt; p1)  → cout qaytadi
+// 2. (cout &lt;&lt; &quot; va &quot;) → cout qaytadi
+// 3. (cout &lt;&lt; p2)  → cout qaytadi
+// 4. (cout &lt;&lt; endl) → yangi satr</code></pre></div><div style="display:contents" dir="auto"><hr id="843bb112-8f58-4a67-bb86-c7ec4fd90f03"/></div><div style="display:contents" dir="auto"><h1 id="15043527-0dcb-4ac2-b6b0-d5ae5827464e" class="">5-bob. Taqqoslash operatorlari</h1></div><div style="display:contents" dir="auto"><h2 id="bb136087-357d-4cce-9685-a1b1565835ae" class="">5.1. <code>==</code> va <code>!=</code> operatorlari</h2></div><div style="display:contents" dir="auto"><p id="59bbba49-7388-4a32-ae7f-c6742b7d7a86" class="">Taqqoslash operatorlari har doim <code><strong>bool</strong></code> turi qaytaradi, chunki natija faqat <code>true</code> yoki <code>false</code> bo&#x27;lishi mumkin:</p></div><div style="display:contents" dir="auto"><pre id="959bc2a0-514c-4c10-a8a1-49c5c5d7b98d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Point {
+private:
+    int x, y;
+
+public:
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    // TENGLIK OPERATORI
+    bool operator==(const Point&amp; obj) const {
+        return (x == obj.x) &amp;&amp; (y == obj.y);
+    }
+
+    // TENG EMASLIK OPERATORI
+    bool operator!=(const Point&amp; obj) const {
+        return !(*this == obj);  // == natijasini teskari qilish
+    }
+
+    // KICHIKLIK OPERATORI (masalan, masofasi bo&#x27;yicha)
+    bool operator&lt;(const Point&amp; obj) const {
+        double masofa1 = x * x + y * y;       // Boshlanish nuqtadan masofa^2
+        double masofa2 = obj.x * obj.x + obj.y * obj.y;
+        return masofa1 &lt; masofa2;
+    }
+};
+
+int main() {
+    Point p1(10, 20);
+    Point p2(10, 20);
+    Point p3(5, 5);
+
+    if (p1 == p2) std::cout &lt;&lt; &quot;p1 va p2 teng!&quot; &lt;&lt; std::endl;
+    if (p1 != p3) std::cout &lt;&lt; &quot;p1 va p3 har xil.&quot; &lt;&lt; std::endl;
+    if (p3 &lt; p1)  std::cout &lt;&lt; &quot;p3 boshlanishga yaqinroq.&quot; &lt;&lt; std::endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="0484d2c6-624e-41ee-bb1c-cdd61fde9967" class="">5.2. <code>const</code> ning ahamiyati</h2></div><div style="display:contents" dir="auto"><p id="3df75539-6cf9-4c92-ad70-8810bf387323" class=""><code>bool operator==(const Point&amp; obj) const</code> deklaratsiyasida ikkita <code>const</code> bor:</p></div><div style="display:contents" dir="auto"><ul id="b3924d49-b71d-488b-9e09-e885319614e8" class="bulleted-list"><li style="list-style-type:disc"><strong>Argumentdagi </strong><code><strong>const</strong></code><strong>:</strong> Biz solishtiriyotgan ikkinchi ob&#x27;yektni o&#x27;zgartirib qo&#x27;ymasligimiz kerak.</li></ul></div><div style="display:contents" dir="auto"><ul id="6bac0c81-a88f-4f39-8a5c-686ab2944d38" class="bulleted-list"><li style="list-style-type:disc"><strong>Funksiya oxiridagi </strong><code><strong>const</strong></code><strong>:</strong> Solishtirish jarayonida <code>this</code> (birinchi ob&#x27;yekt) ham o&#x27;zgarmasligi kerak. Taqqoslash — bu faqat o&#x27;qish amali.</li></ul></div><div style="display:contents" dir="auto"><hr id="6d4888e7-e73d-4cbf-9158-b13e910d1102"/></div><div style="display:contents" dir="auto"><h1 id="4403710f-a4bc-40a9-8659-266b78a3e381" class="">6-bob. O&#x27;zlashtirish operatori (<code>=</code>) va nusxalash</h1></div><div style="display:contents" dir="auto"><h2 id="9c708821-6433-48e6-bba4-b3a7f29c448b" class="">6.1. Standart o&#x27;zlashtirish operatori</h2></div><div style="display:contents" dir="auto"><p id="48973fc9-ea22-4191-8393-57632862aa8c" class="">C++ kompilyatori har bir sinf uchun <strong>standart o&#x27;zlashtirish operatorini</strong> avtomatik yaratadi. U barcha maydonlarni birma-bir nusxalaydi (shallow copy). Ko&#x27;p hollarda bu yetarli, lekin <strong>dinamik xotira</strong> ishlatilganda muammo kelib chiqadi.</p></div><div style="display:contents" dir="auto"><h2 id="b7f45d01-0d92-4359-a9bc-22cc7b1098e3" class="">6.2. Muammo: Shallow Copy</h2></div><div style="display:contents" dir="auto"><p id="21697576-3867-4a73-89ef-cf0b2e24d5b6" class="">Agar sinf ichida <code>new</code> bilan ajratilgan xotira bo&#x27;lsa, standart o&#x27;zlashtirish operatori faqat <strong>ko&#x27;rsatkichni</strong> nusxalaydi, xotirani emas. Natijada ikki ob&#x27;yekt bitta xotira blokiga ishora qiladi — bu xavfli:</p></div><div style="display:contents" dir="auto"><pre id="5f968bf4-d2d1-402a-9305-3d73cc611304" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Massiv {
+    int* data;
+    int hajm;
+public:
+    Massiv(int n) : hajm(n) { data = new int[n]; }
+    ~Massiv() { delete[] data; }
+};
+
+Massiv a(5);
+Massiv b = a;  // ❌ Xavfli! b.data va a.data bitta joyga ishora qiladi
+// Destruktor ikki marta bir xil xotirani o&#x27;chiradi → xato!</code></pre></div><div style="display:contents" dir="auto"><h2 id="05a8ac43-02c4-46d2-8c91-0f3ad5d8fad2" class="">6.3. Yechim: O&#x27;z o&#x27;zlashtirish operatorimizni yozish</h2></div><div style="display:contents" dir="auto"><pre id="bb1a9fc6-4db1-4dbf-bf65-0fb41c45439d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+
+class Massiv {
+    int* data;
+    int hajm;
+
+public:
+    Massiv(int n) : hajm(n) {
+        data = new int[n];
+        for (int i = 0; i &lt; n; i++) data[i] = 0;
+    }
+
+    // Destruktor
+    ~Massiv() { delete[] data; }
+
+    // Nusxalash konstruktori
+    Massiv(const Massiv&amp; boshqa) : hajm(boshqa.hajm) {
+        data = new int[hajm];
+        for (int i = 0; i &lt; hajm; i++) data[i] = boshqa.data[i];
+    }
+
+    // O&#x27;zlashtirish operatori
+    Massiv&amp; operator=(const Massiv&amp; boshqa) {
+        if (this == &amp;boshqa) return *this;  // O&#x27;ziga o&#x27;zini tekshirish
+
+        delete[] data;  // Eski xotirani bo&#x27;shatish
+
+        hajm = boshqa.hajm;
+        data = new int[hajm];  // Yangi xotira ajratish
+        for (int i = 0; i &lt; hajm; i++) data[i] = boshqa.data[i];
+
+        return *this;  // Zanjir uchun
+    }
+
+    // [] operatori
+    int&amp; operator[](int index) {
+        return data[index];
+    }
+
+    int olcham() const { return hajm; }
+
+    friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Massiv&amp; m);
+};
+
+std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Massiv&amp; m) {
+    os &lt;&lt; &quot;[&quot;;
+    for (int i = 0; i &lt; m.hajm; i++) {
+        os &lt;&lt; m.data[i];
+        if (i &lt; m.hajm - 1) os &lt;&lt; &quot;, &quot;;
+    }
+    os &lt;&lt; &quot;]&quot;;
+    return os;
+}
+
+int main() {
+    Massiv a(5);
+    a[0] = 10; a[1] = 20; a[2] = 30;
+
+    Massiv b(3);
+    b = a;  // ✅ O&#x27;zlashtirish operatori ishladi (deep copy)
+
+    b[0] = 999;  // b ni o&#x27;zgartirish a ga ta&#x27;sir qilmaydi!
+
+    std::cout &lt;&lt; &quot;a: &quot; &lt;&lt; a &lt;&lt; std::endl;  // [10, 20, 30, 0, 0]
+    std::cout &lt;&lt; &quot;b: &quot; &lt;&lt; b &lt;&lt; std::endl;  // [999, 20, 30, 0, 0]
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="78bde5bb-13e4-4351-93c1-45c2b97c72f8" class="">6.4. O&#x27;ziga o&#x27;zini o&#x27;zlashtirish tekshiruvi</h2></div><div style="display:contents" dir="auto"><p id="cf387a8f-43fd-4312-95e5-3c28b7eb689e" class=""><code>if (this == &amp;boshqa) return *this;</code> qatori juda muhim. Agar bu tekshiruv bo&#x27;lmasa va <code>a = a;</code> yozilsa, avval <code>delete[] data</code> eski xotirani o&#x27;chiradi, keyin o&#x27;sha o&#x27;chirilgan xotiradan nusxalashga urinadi — bu xatoga olib keladi.</p></div><div style="display:contents" dir="auto"><hr id="fd6c73f8-81aa-45e7-ad92-273f89138cd9"/></div><div style="display:contents" dir="auto"><h1 id="ef34250c-1a3d-412c-8876-2397bd5abacf" class="">7-bob. Inkrement va dekrement operatorlari (<code>++</code>, <code>--</code>)</h1></div><div style="display:contents" dir="auto"><h2 id="b87cb53e-f550-4b96-a961-79a6bb9ef1f1" class="">7.1. Prefiks va postfiks farqi</h2></div><div style="display:contents" dir="auto"><p id="a66abffc-75d4-4b4c-9f04-cc22a527a475" class="">C++ da <code>++</code> operatorining ikki xil ko&#x27;rinishi bor: <strong>prefiks</strong> (<code>++a</code> — avval oshiradi) va <strong>postfiks</strong> (<code>a++</code> — keyin oshiradi). Ularni ajratish uchun maxsus usul qo&#x27;llaniladi:</p></div><div style="display:contents" dir="auto"><pre id="2d1622c0-5744-40f0-8971-dd572b6e5e36" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Counter {
+    int qiymat;
+
+public:
+    Counter(int v = 0) : qiymat(v) {}
+
+    // PREFIKS: ++counter (avval oshiradi, keyin qaytaradi)
+    Counter&amp; operator++() {
+        ++qiymat;
+        return *this;
+    }
+
+    // POSTFIKS: counter++ (avval eski qiymatni qaytaradi, keyin oshiradi)
+    // Parametrdagi &#x27;int&#x27; — faqat farqlash uchun (ishlatilmaydi)
+    Counter operator++(int) {
+        Counter eski = *this;  // Eski qiymatni saqlash
+        ++qiymat;              // Hozirgi qiymatni oshirish
+        return eski;           // Eski qiymatni qaytarish
+    }
+
+    // Xuddi shu tartibda -- uchun
+    Counter&amp; operator--() {
+        --qiymat;
+        return *this;
+    }
+
+    Counter operator--(int) {
+        Counter eski = *this;
+        --qiymat;
+        return eski;
+    }
+
+    friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Counter&amp; c) {
+        os &lt;&lt; c.qiymat;
+        return os;
+    }
+};
+
+int main() {
+    Counter c(10);
+
+    std::cout &lt;&lt; &quot;Boshlang&#x27;ich: &quot; &lt;&lt; c &lt;&lt; std::endl;  // 10
+    std::cout &lt;&lt; &quot;Prefiks ++c: &quot; &lt;&lt; ++c &lt;&lt; std::endl;  // 11
+    std::cout &lt;&lt; &quot;Postfiks c++: &quot; &lt;&lt; c++ &lt;&lt; std::endl; // 11 (eski qiymat)
+    std::cout &lt;&lt; &quot;Keyin: &quot; &lt;&lt; c &lt;&lt; std::endl;          // 12
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="e5eb5383-2c06-41b0-a2d6-8611c0eaf297" class="">7.2. Nima uchun postfiksda <code>int</code> parametr bor?</h2></div><div style="display:contents" dir="auto"><p id="00339ace-91bc-4e7d-a263-a2df94eafc70" class="">Prefiks va postfiks <code>++</code> ning funksiya nomi bir xil — <code>operator++</code>. Ularni ajratish uchun C++ maxsus qoida qo&#x27;llaydi: postfiks versiyasiga <strong>ishlatilmaydigan </strong><code><strong>int</strong></code><strong> parametri</strong> qo&#x27;shiladi. Bu faqat kompilyatorga &quot;bu postfiks&quot; deb aytish uchun kerak.</p></div><div style="display:contents" dir="auto"><hr id="b25f579b-3d28-4b04-a043-4c80b4a9aa21"/></div><div style="display:contents" dir="auto"><h1 id="4dfaf8e0-bd6f-4bdc-900d-8a254a14c637" class="">8-bob. <code>[]</code> va <code>()</code> operatorlari</h1></div><div style="display:contents" dir="auto"><h2 id="03e58cc8-d93c-423a-a98d-16a35c202e75" class="">8.1. <code>[]</code> — indeks operatori</h2></div><div style="display:contents" dir="auto"><p id="dd0c6f51-8675-455f-9fa6-da08e2247da7" class=""><code>[]</code> operatori sinfingizni massivga o&#x27;xshash qilib ishlatish imkonini beradi:</p></div><div style="display:contents" dir="auto"><pre id="f07bacf8-5b5e-4f09-a223-ee01ea9d0078" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class XavfsizMassiv {
+    int data[100];
+    int hajm;
+
+public:
+    XavfsizMassiv(int n) : hajm(n) {
+        for (int i = 0; i &lt; 100; i++) data[i] = 0;
+    }
+
+    // [] operatori — chegarani tekshiradi
+    int&amp; operator[](int index) {
+        if (index &lt; 0 || index &gt;= hajm) {
+            throw std::out_of_range(&quot;Indeks chegaradan chiqdi: &quot; + std::to_string(index));
+        }
+        return data[index];
+    }
+
+    // const versiya — faqat o&#x27;qish uchun
+    const int&amp; operator[](int index) const {
+        if (index &lt; 0 || index &gt;= hajm) {
+            throw std::out_of_range(&quot;Indeks chegaradan chiqdi!&quot;);
+        }
+        return data[index];
+    }
+};
+
+int main() {
+    XavfsizMassiv arr(5);
+    arr[0] = 10;   // Yozish
+    arr[1] = 20;
+    std::cout &lt;&lt; arr[0] &lt;&lt; std::endl;  // O&#x27;qish: 10
+
+    // arr[100] = 5;  // out_of_range xatosi!
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="618a9201-c94b-471e-b7f9-62d4f13ffefb" class="">8.2. <code>()</code> — funksiya chaqirish operatori (Funktor)</h2></div><div style="display:contents" dir="auto"><p id="467ced85-6155-4673-96f2-213ed1e45b06" class="">Ob&#x27;yektni funksiya kabi chaqirish imkonini beradi. Bunday ob&#x27;yektlar <strong>funktor</strong> deb ataladi:</p></div><div style="display:contents" dir="auto"><pre id="762d6472-29da-4267-8c53-bb784bee5d06" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Kopaytiruvchi {
+    int koeffitsient;
+public:
+    Kopaytiruvchi(int k) : koeffitsient(k) {}
+
+    int operator()(int qiymat) const {
+        return qiymat * koeffitsient;
+    }
+};
+
+int main() {
+    Kopaytiruvchi ikkilantrish(2);
+    Kopaytiruvchi uchlantrish(3);
+
+    std::cout &lt;&lt; ikkilantrish(10) &lt;&lt; std::endl;  // 20
+    std::cout &lt;&lt; uchlantrish(10) &lt;&lt; std::endl;  // 30
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="b168366a-ce7a-4328-8849-74b06378bd12" class="">Funktorlar STL algoritmlari (<code>sort</code>, <code>for_each</code>) bilan ishlashda juda foydali.</p></div><div style="display:contents" dir="auto"><hr id="91ca1f03-c7ca-40ed-b140-3095ed9cc80a"/></div><div style="display:contents" dir="auto"><h1 id="200d923b-fe74-43f3-b191-6433d58c3cb1" class="">9-bob. <code>+=</code> va boshqa qisqartirilgan operatorlar</h1></div><div style="display:contents" dir="auto"><h2 id="b49def61-61ec-414f-b0d7-6ef4cda7ec20" class="">9.1. <code>+=</code>, <code>-=</code>, <code>*=</code> operatorlari</h2></div><div style="display:contents" dir="auto"><p id="2400e02d-3e3a-4cc6-b0f0-f6cace69e2a7" class="">Bu operatorlar ob&#x27;yektning o&#x27;zini o&#x27;zgartiradi va <code>*this</code> ni qaytaradi:</p></div><div style="display:contents" dir="auto"><pre id="ab01b59c-f243-41b0-b5e8-f24b3b1db34f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Point {
+    int x, y;
+public:
+    Point(int xVal = 0, int yVal = 0) : x(xVal), y(yVal) {}
+
+    // += operatori
+    Point&amp; operator+=(const Point&amp; obj) {
+        x += obj.x;
+        y += obj.y;
+        return *this;  // O&#x27;zgartirilgan ob&#x27;yektni qaytarish
+    }
+
+    // -= operatori
+    Point&amp; operator-=(const Point&amp; obj) {
+        x -= obj.x;
+        y -= obj.y;
+        return *this;
+    }
+
+    // + operatorini += orqali yozish (DRY tamoyili)
+    Point operator+(const Point&amp; obj) const {
+        Point natija = *this;  // Nusxa yaratish
+        natija += obj;         // += ni ishlatish
+        return natija;
+    }
+
+    friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Point&amp; p) {
+        os &lt;&lt; &quot;(&quot; &lt;&lt; p.x &lt;&lt; &quot;, &quot; &lt;&lt; p.y &lt;&lt; &quot;)&quot;;
+        return os;
+    }
+};
+
+int main() {
+    Point p1(10, 20);
+    Point p2(5, 5);
+
+    p1 += p2;
+    std::cout &lt;&lt; &quot;p1 += p2: &quot; &lt;&lt; p1 &lt;&lt; std::endl;  // (15, 25)
+
+    Point p3 = p1 + p2;
+    std::cout &lt;&lt; &quot;p1 + p2: &quot; &lt;&lt; p3 &lt;&lt; std::endl;    // (20, 30)
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="6451bffb-dff3-44ca-949d-0e58c3eb050b"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="cf8673ac-c6bf-4246-9316-a76560fc965c" class="">Yaxshi amaliyot: Avval <code>+=</code> ni yozing, keyin <code>+</code> ni <code>+=</code> orqali ifodalang. Bu kodni takrorlanishdan saqlaydi (DRY — Don&#x27;t Repeat Yourself).</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="7d14f364-0173-4bc1-a2c2-d60904ec4b4c"/></div><div style="display:contents" dir="auto"><h1 id="78bc5fbf-bb05-448a-9836-f457e7df4b91" class="">10-bob. Amaliy loyiha — Kasrlar (Fraction) sinfi</h1></div><div style="display:contents" dir="auto"><p id="31454852-1d72-4d16-9400-e9c6b7efe372" class="">Keling, barcha o&#x27;rgangan operatorlarimizni bitta loyihada qo&#x27;llaymiz. Bu sinf matematik kasrlar (<code>1/2</code>, <code>3/4</code>) bilan ishlaydi:</p></div><div style="display:contents" dir="auto"><pre id="95b528ae-0e14-4869-b7e8-b02e80d5361e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+class Fraction {
+    int surat;   // Numerator
+    int maxraj;  // Denominator
+
+    // Eng katta umumiy bo&#x27;luvchi (GCD)
+    int ekub(int a, int b) const {
+        a = abs(a); b = abs(b);
+        while (b) { int t = b; b = a % b; a = t; }
+        return a;
+    }
+
+    // Qisqartirish
+    void qisqartir() {
+        int ek = ekub(surat, maxraj);
+        surat /= ek;
+        maxraj /= ek;
+        if (maxraj &lt; 0) { surat = -surat; maxraj = -maxraj; }
+    }
+
+public:
+    Fraction(int s = 0, int m = 1) : surat(s), maxraj(m) {
+        if (maxraj == 0) throw invalid_argument(&quot;Maxraj 0 bo&#x27;lishi mumkin emas!&quot;);
+        qisqartir();
+    }
+
+    // ===== ARIFMETIK OPERATORLAR =====
+    Fraction operator+(const Fraction&amp; f) const {
+        return Fraction(surat * f.maxraj + f.surat * maxraj, maxraj * f.maxraj);
+    }
+
+    Fraction operator-(const Fraction&amp; f) const {
+        return Fraction(surat * f.maxraj - f.surat * maxraj, maxraj * f.maxraj);
+    }
+
+    Fraction operator*(const Fraction&amp; f) const {
+        return Fraction(surat * f.surat, maxraj * f.maxraj);
+    }
+
+    Fraction operator/(const Fraction&amp; f) const {
+        if (f.surat == 0) throw invalid_argument(&quot;Nolga bo&#x27;lish!&quot;);
+        return Fraction(surat * f.maxraj, maxraj * f.surat);
+    }
+
+    // ===== TAQQOSLASH OPERATORLARI =====
+    bool operator==(const Fraction&amp; f) const {
+        return surat == f.surat &amp;&amp; maxraj == f.maxraj;
+    }
+
+    bool operator!=(const Fraction&amp; f) const { return !(*this == f); }
+
+    bool operator&lt;(const Fraction&amp; f) const {
+        return surat * f.maxraj &lt; f.surat * maxraj;
+    }
+
+    bool operator&gt;(const Fraction&amp; f) const { return f &lt; *this; }
+    bool operator&lt;=(const Fraction&amp; f) const { return !(f &lt; *this); }
+    bool operator&gt;=(const Fraction&amp; f) const { return !(*this &lt; f); }
+
+    // ===== INKREMENT =====
+    Fraction&amp; operator++() {
+        surat += maxraj;  // 1 qo&#x27;shish: surat/maxraj + maxraj/maxraj
+        return *this;
+    }
+
+    Fraction operator++(int) {
+        Fraction eski = *this;
+        ++(*this);
+        return eski;
+    }
+
+    // ===== OQIM OPERATORLARI =====
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Fraction&amp; f) {
+        if (f.maxraj == 1)
+            os &lt;&lt; f.surat;
+        else
+            os &lt;&lt; f.surat &lt;&lt; &quot;/&quot; &lt;&lt; f.maxraj;
+        return os;
+    }
+
+    friend istream&amp; operator&gt;&gt;(istream&amp; is, Fraction&amp; f) {
+        char belgi;
+        is &gt;&gt; f.surat &gt;&gt; belgi &gt;&gt; f.maxraj;
+        if (f.maxraj == 0) throw invalid_argument(&quot;Maxraj 0!&quot;);
+        f.qisqartir();
+        return is;
+    }
+};
+
+int main() {
+    Fraction a(1, 2);  // 1/2
+    Fraction b(1, 3);  // 1/3
+
+    cout &lt;&lt; a &lt;&lt; &quot; + &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; (a + b) &lt;&lt; endl;  // 5/6
+    cout &lt;&lt; a &lt;&lt; &quot; - &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; (a - b) &lt;&lt; endl;  // 1/6
+    cout &lt;&lt; a &lt;&lt; &quot; * &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; (a * b) &lt;&lt; endl;  // 1/6
+    cout &lt;&lt; a &lt;&lt; &quot; / &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; (a / b) &lt;&lt; endl;  // 3/2
+
+    cout &lt;&lt; a &lt;&lt; &quot; == &quot; &lt;&lt; b &lt;&lt; &quot;? &quot; &lt;&lt; (a == b ? &quot;Ha&quot; : &quot;Yo&#x27;q&quot;) &lt;&lt; endl;
+    cout &lt;&lt; a &lt;&lt; &quot; &gt; &quot; &lt;&lt; b &lt;&lt; &quot;? &quot; &lt;&lt; (a &gt; b ? &quot;Ha&quot; : &quot;Yo&#x27;q&quot;) &lt;&lt; endl;
+
+    Fraction c(3, 4);
+    cout &lt;&lt; &quot;\nc = &quot; &lt;&lt; c &lt;&lt; endl;
+    cout &lt;&lt; &quot;++c = &quot; &lt;&lt; ++c &lt;&lt; endl;  // 7/4
+    cout &lt;&lt; &quot;c++ = &quot; &lt;&lt; c++ &lt;&lt; endl;  // 7/4 (eski)
+    cout &lt;&lt; &quot;keyin = &quot; &lt;&lt; c &lt;&lt; endl;  // 11/4
+
+    // Kasrni kiritish
+    cout &lt;&lt; &quot;\nKasr kiriting (surat/maxraj): &quot;;
+    Fraction d;
+    cin &gt;&gt; d;
+    cout &lt;&lt; &quot;Kiritildi: &quot; &lt;&lt; d &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><hr id="1ec1a65b-7689-463f-9b91-f23335ec5f4c"/></div><div style="display:contents" dir="auto"><h1 id="b8ab3d07-483c-4b00-9e30-ef16daf06bb3" class="">11-bob. Xulosa va tavsiyalar</h1></div><div style="display:contents" dir="auto"><h2 id="6f46549d-7cad-45a0-af98-0970e9af2d6c" class="">11.1. Qayta yuklanishi mumkin bo&#x27;lgan operatorlar xulosa jadvali</h2></div><div style="display:contents" dir="ltr"><table id="d4983738-52db-4447-928e-bec4c6b2a08c" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="a7c82f94-2815-4ff2-9308-f4e9ec97ee23"><td id=";L?U" class=""><strong>Operator</strong></td><td id="rWNJ" class=""><strong>Tur</strong></td><td id="l[&lt;&gt;" class=""><strong>Qaytarish turi</strong></td><td id="jMI&lt;" class=""><strong>Tavsiya</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="4b667802-0163-48d7-b5bc-fbf621739e34"><td id=";L?U" class=""><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td><td id="rWNJ" class="">Arifmetik</td><td id="l[&lt;&gt;" class="">Yangi ob&#x27;yekt</td><td id="jMI&lt;" class="">Member yoki Global</td></tr></div><div style="display:contents" dir="ltr"><tr id="7ddcddaa-9f24-4212-bd80-c645c2dcf34a"><td id=";L?U" class=""><code>+=</code>, <code>-=</code>, <code>*=</code></td><td id="rWNJ" class="">Qisqartirilgan</td><td id="l[&lt;&gt;" class=""><code>SinfNomi&amp;</code> (reference)</td><td id="jMI&lt;" class="">Member</td></tr></div><div style="display:contents" dir="ltr"><tr id="3ff809c7-d649-416a-aaca-c7e1d5ac85df"><td id=";L?U" class=""><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code></td><td id="rWNJ" class="">Taqqoslash</td><td id="l[&lt;&gt;" class=""><code>bool</code></td><td id="jMI&lt;" class="">Member (const)</td></tr></div><div style="display:contents" dir="ltr"><tr id="09926bd4-8fc9-42f0-8edd-6b12ba471412"><td id=";L?U" class=""><code>=</code></td><td id="rWNJ" class="">O&#x27;zlashtirish</td><td id="l[&lt;&gt;" class=""><code>SinfNomi&amp;</code> (reference)</td><td id="jMI&lt;" class="">Faqat Member</td></tr></div><div style="display:contents" dir="ltr"><tr id="89b5ebc1-16f6-466b-bcb9-9c29a339ef60"><td id=";L?U" class=""><code>++</code>, <code>--</code> (prefiks)</td><td id="rWNJ" class="">Inkrement</td><td id="l[&lt;&gt;" class=""><code>SinfNomi&amp;</code> (reference)</td><td id="jMI&lt;" class="">Member</td></tr></div><div style="display:contents" dir="ltr"><tr id="137b38f9-7bcf-4687-9814-7f6baecf891c"><td id=";L?U" class=""><code>++</code>, <code>--</code> (postfiks)</td><td id="rWNJ" class="">Inkrement</td><td id="l[&lt;&gt;" class="">Yangi ob&#x27;yekt (eski qiymat)</td><td id="jMI&lt;" class="">Member + <code>int</code> parametr</td></tr></div><div style="display:contents" dir="ltr"><tr id="bc373ec3-cabd-4855-a7a0-d6b9829572dd"><td id=";L?U" class=""><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td><td id="rWNJ" class="">Oqim</td><td id="l[&lt;&gt;" class=""><code>ostream&amp;</code> / <code>istream&amp;</code></td><td id="jMI&lt;" class="">Faqat Global + friend</td></tr></div><div style="display:contents" dir="ltr"><tr id="93ee29ac-21ef-4403-8045-72369716ea34"><td id=";L?U" class=""><code>[]</code></td><td id="rWNJ" class="">Indeks</td><td id="l[&lt;&gt;" class="">Reference</td><td id="jMI&lt;" class="">Faqat Member</td></tr></div><div style="display:contents" dir="ltr"><tr id="f8f12760-6a84-43cb-bd91-3397c7ac4315"><td id=";L?U" class=""><code>()</code></td><td id="rWNJ" class="">Funktor</td><td id="l[&lt;&gt;" class="">Istalgan tur</td><td id="jMI&lt;" class="">Faqat Member</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="580a8991-2c7b-40e0-9e10-18ddb12e18e2" class="">11.2. Eng ko&#x27;p yo&#x27;l qo&#x27;yiladigan xatolar</h2></div><div style="display:contents" dir="auto"><ol type="1" id="5b827c3c-5431-431b-9c57-3e55f2a636f5" class="numbered-list" start="1"><li><code><strong>&lt;&lt;</strong></code><strong> operatorini member function sifatida yozish</strong> — bu <code>p1 &lt;&lt; cout;</code> deb yozishga majbur qiladi. <code>&lt;&lt;</code> har doim global funksiya bo&#x27;lishi kerak.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7ef333d7-44b1-4983-ad3e-2b817f76953a" class="numbered-list" start="2"><li><strong>Taqqoslash operatorlarida </strong><code><strong>const</strong></code><strong> ni unutish</strong> — <code>bool operator==(const Point&amp; obj) const</code> — ikkala <code>const</code> ham kerak.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="252e6033-ca26-423b-9d28-1c9ac1530f3b" class="numbered-list" start="3"><li><strong>O&#x27;zlashtirish operatorida o&#x27;ziga o&#x27;zini tekshirmaslik</strong> — <code>if (this == &amp;boshqa) return *this;</code> yozmaslik <code>a = a;</code> da xatoga olib keladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c3ff7e0-5a16-48a1-a42f-935730480a91" class="numbered-list" start="4"><li><strong>Postfiks </strong><code><strong>++</strong></code><strong> da </strong><code><strong>int</strong></code><strong> parametrini unutish</strong> — kompilyator prefiks va postfiksni ajrata olmaydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="c20a749f-8104-4571-9fe6-5a4f72ce1a86" class="numbered-list" start="5"><li><strong>Operatorning mantiqini buzish</strong> — <code>operator+</code> ichiga ayirish yozish texnik jihatdan ishlaydi, lekin dasturni tushunish imkonsiz bo&#x27;ladi.</li></ol></div><div style="display:contents" dir="auto"><h2 id="d1bcad27-e098-479f-9a3c-f299501b5e43" class="">11.3. Mustaqil mashqlar</h2></div><div style="display:contents" dir="auto"><p id="abe75d2c-be8a-444e-98d6-bd0d3105a949" class=""><strong>1-mashq (oson):</strong> <code>Vektor2D</code> sinfi yarating (<code>x</code>, <code>y</code> maydonlari). Unga <code>+</code>, <code>-</code>, <code>==</code>, <code>!=</code> va <code>&lt;&lt;</code> operatorlarini qayta yuklang.</p></div><div style="display:contents" dir="auto"><p id="1f27f6dd-583a-48a7-92f7-0dec9f925a3a" class=""><strong>2-mashq (o&#x27;rta):</strong> <code>Vaqt</code> sinfi yarating (<code>soat</code>, <code>daqiqa</code>, <code>soniya</code> maydonlari). Unga <code>+</code>, <code>-</code>, <code>++</code> (prefiks/postfiks), <code>&lt;</code>, <code>&gt;</code>, <code>==</code> va <code>&lt;&lt;</code> operatorlarini qayta yuklang. 60 soniyadan oshganda daqiqaga, 60 daqiqadan oshganda soatga o&#x27;tishni to&#x27;g&#x27;ri amalga oshiring.</p></div><div style="display:contents" dir="auto"><p id="3e58535a-8092-497d-9def-a480fffc4119" class=""><strong>3-mashq (murakkab):</strong> <code>Matritsa</code> (2x2) sinfi yarating. Unga <code>+</code>, <code>-</code>, <code>*</code> (matritsa ko&#x27;paytirish), <code>==</code>, <code>[]</code> (qatorga murojaat), <code>&lt;&lt;</code> operatorlarini qayta yuklang.</p></div><div style="display:contents" dir="auto"><p id="515736bf-6c1a-4c6c-9f33-c1e6071d18ef" class=""><strong>4-mashq (qo&#x27;shimcha):</strong> 10-bobdagi <code>Fraction</code> sinfiga <code>double</code> ga aylantirish operatorini (<code>operator double()</code>) va <code>string</code> bilan qo&#x27;shish imkoniyatini qo&#x27;shing.</p></div><div style="display:contents" dir="auto"><p id="350bf1d8-d31f-80c2-87b4-d51838c6b319" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,1457 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Funksiya va Class shablonlari (Templates)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="33abf1d8-d31f-8145-92d5-f5a31eb304d7" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/dna_green.svg"/></div><h1 class="page-title" dir="auto">Funksiya va Class shablonlari (Templates)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="aaaf70dd-1d6f-4786-b6ac-3f6d5a9c8287" class="">C++ dasturlash tilida <strong>shablonlar (templates)</strong> — bu bir xil mantiqiy algoritmni turli ma&#x27;lumot turlari bilan ishlatish imkonini beradigan kuchli mexanizmdir. Shablonlar yordamida dasturchi bir marta umumiy kod yozadi va kompilyator kerakli tiplarga moslashtirilgan nusxalarni avtomatik ravishda yaratib beradi. Shablonlar zamonaviy C++ ning eng muhim xususiyatlaridan biri bo&#x27;lib, STL (Standard Template Library) to&#x27;liq shablonlar asosida qurilgan.</p></div><div style="display:contents" dir="auto"><hr id="e78f4030-a725-42fc-83cc-09eb009b83d9"/></div><div style="display:contents" dir="auto"><h2 id="4f4f575a-58a4-4d9c-a1bd-2a8e802d1258" class="block-color-blue">Shablonlarga kirish</h2></div><div style="display:contents" dir="auto"><h3 id="6076894e-0c4c-40dc-97e0-6b1037136485" class="">1.1. Muammo: nima uchun shablonlar kerak?</h3></div><div style="display:contents" dir="auto"><p id="23b363e4-a360-484f-8f18-24f04147b66a" class="">Dasturlash jarayonida ko&#x27;pincha bir xil mantiqiy amalni turli ma&#x27;lumot turlari uchun bajarish zaruriyati tug&#x27;iladi. Masalan, ikkita sonning kattasini topish funksiyasi <code>int</code>, <code>double</code>, <code>float</code> turlari uchun bir xil ishlaydi - faqat tur nomi farq qiladi.</p></div><div style="display:contents" dir="auto"><p id="3dab133e-acd4-4d34-b7ab-be782e21ca11" class="">Shablonlar bo&#x27;lmagan holatda dasturchi har bir tur uchun alohida funksiya yozishga majbur bo&#x27;ladi:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="f22aa42d-fdb9-4c03-8f05-a9a28ad90fe8" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// int uchun
+int maksimal(int a, int b) {
+    return (a &gt; b) ? a : b;
+}
+
+// double uchun
+double maksimal(double a, double b) {
+    return (a &gt; b) ? a : b;
+}
+
+// float uchun
+float maksimal(float a, float b) {
+    return (a &gt; b) ? a : b;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="88f7c493-3f1e-47f4-9f2a-93b65c52c0fc" class="">Ko&#x27;rib turganingizdek, uchta funksiyaning tanasi (body) mutlaqo bir xil - faqat qaytarish turi va parametr turlari farq qiladi. Bu yondashuv bir nechta jiddiy muammolarni keltirib chiqaradi:</p></div><div style="display:contents" dir="auto"><ul id="5cf10133-b7cc-4454-9df4-2e801553df48" class="bulleted-list"><li style="list-style-type:disc"><strong>Kodni takrorlash:</strong> Bir xil mantiq qayta-qayta yoziladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="f932933d-3f14-4c7d-b6d9-59ba2090e1ad" class="bulleted-list"><li style="list-style-type:disc"><strong>Xatolik ehtimoli:</strong> Bitta funksiyada xato topsangiz, qolgan barcha nusxalarni ham qo&#x27;lda tuzatishingiz kerak.</li></ul></div><div style="display:contents" dir="auto"><ul id="cce7d48c-339f-4fa0-9d7a-bfd491011430" class="bulleted-list"><li style="list-style-type:disc"><strong>Kengaytirish qiyinligi:</strong> Yangi tur qo&#x27;shmoqchi bo&#x27;lsangiz (masalan, <code>long long</code>), yana bitta funksiya yozishingiz shart.</li></ul></div><div style="display:contents" dir="auto"><h3 id="81679aaa-58d3-4fa6-a309-ea29315ed714" class="">1.2. DRY tamoyili va shablonlarning paydo bo&#x27;lish sababi</h3></div><div style="display:contents" dir="auto"><p id="e8fda8b7-2ca9-4be5-ba37-4c0811749af8" class="">Dasturlashda <strong>DRY (Don&#x27;t Repeat Yourself — O&#x27;zingni takrorlama)</strong> tamoyili mavjud. Bu tamoyilga ko&#x27;ra, dasturda har qanday ma&#x27;lumot yoki mantiq faqat bitta joyda ifodalanishi kerak. Agar bir xil kod ikki va undan ortiq joyda takrorlansa, demak arxitekturada muammo bor.</p></div><div style="display:contents" dir="auto"><p id="87e2f6f8-fd25-4dd5-a6a2-f57d0f7aecf2" class="">Aynan shu muammoni hal qilish uchun C++ tiliga <strong>shablonlar (templates)</strong> mexanizmi kiritilgan. Shablon yordamida dasturchi algoritmni <strong>ma&#x27;lumot turidan mustaqil (type-independent)</strong> holda bir marta yozadi. Kompilyator esa dastur kodida qaysi turlar bilan foydalanilganini tahlil qilib, kerakli nusxalarni o&#x27;zi avtomatik yaratadi.</p></div><div style="display:contents" dir="auto"><h3 id="e205ad9b-eaf6-4c59-a502-29d1efe94537" class="">1.3. Shablon tushunchasi va <code>template &lt;typename T&gt;</code> sintaksisi</h3></div><div style="display:contents" dir="auto"><p id="9539ba9b-1ca3-4eda-87a2-f5939d1b4c55" class="">Shablon yaratish uchun funksiya yoki sinf deklaratsiyasi oldidan <code>template</code> kalit so&#x27;zi yoziladi va burchakli qavslar ichida <strong>tip parametri</strong> ko&#x27;rsatiladi:</p></div><div style="display:contents" dir="auto"><pre id="4e2a1550-8f56-421c-8579-c51fc796951e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+T maksimal(T a, T b) {
+    return (a &gt; b) ? a : b;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="32164b24-7b0b-4e45-aa54-69123d7ceebd" class="">Bu yerda:</p></div><div style="display:contents" dir="auto"><ul id="7ecde171-0712-456f-8193-22b11af21c54" class="bulleted-list"><li style="list-style-type:disc"><code>template</code> — kompilyatorga &quot;bu shablon&quot; ekanligini bildiruvchi kalit so&#x27;z.</li></ul></div><div style="display:contents" dir="auto"><ul id="57efc016-533a-45e9-8934-f62ff03fa0aa" class="bulleted-list"><li style="list-style-type:disc"><code>&lt;typename T&gt;</code> — <code>T</code> bu <strong>tip parametri</strong> (type parameter). U har qanday ma&#x27;lumot turini ifodalash uchun xizmat qiladigan &quot;joy egallash belgisi&quot; (placeholder) dir.</li></ul></div><div style="display:contents" dir="auto"><ul id="b96305e4-812e-40da-a48e-973e21babeff" class="bulleted-list"><li style="list-style-type:disc">Funksiya tanasida <code>T</code> qaerda ishlatilsa, kompilyator uni haqiqiy tur bilan almashtiradi.</li></ul></div><div style="display:contents" dir="auto"><p id="8dba7179-f332-4f5c-a7e5-869d152fb73f" class="">Endi yuqoridagi uchta funksiya o&#x27;rniga faqat bitta shablon yozish kifoya:</p></div><div style="display:contents" dir="auto"><pre id="38b7a7eb-3634-40bd-aa4f-b6ce0a53eef2" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int natija1 = maksimal(10, 20);       // T = int
+double natija2 = maksimal(3.14, 2.71); // T = double</code></pre></div><div style="display:contents" dir="auto"><h3 id="4cc20a30-acb0-4aac-8491-eac6e79b91ab" class="">1.4. <code>typename</code> va <code>class</code> kalit so&#x27;zlarining farqi</h3></div><div style="display:contents" dir="auto"><p id="3cbeaa90-a8c7-498f-b2dc-85f9ce5f25be" class="">Shablon parametrini e&#x27;lon qilishda <code>typename</code> va <code>class</code> kalit so&#x27;zlarini ishlatish mumkin. Ular shablon kontekstida <strong>mutlaqo bir xil</strong> ma&#x27;noni anglatadi:</p></div><div style="display:contents" dir="auto"><pre id="8b2bc172-bdb6-4998-8c19-74a8f25a05fb" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;  // Usul 1
+template &lt;class T&gt;     // Usul 2 — xuddi shu ma&#x27;no</code></pre></div><div style="display:contents" dir="auto"><p id="9222f330-23b4-4a9b-9d67-5fd2f64f0b44" class="">Ikkala yozuv ham to&#x27;g&#x27;ri va bir xil natija beradi. Tarixiy sabablarga ko&#x27;ra <code>class</code> avvalroq kiritilgan, keyinchalik <code>typename</code> qo&#x27;shilgan. Zamonaviy amaliyotda <code>typename</code> ishlatish tavsiya etiladi, chunki <code>class</code> so&#x27;zi sinf (class) deklaratsiyasi bilan chalkashishi mumkin.</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="24c68d15-382a-4ef2-9b09-03d0d4d9540d"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="26ff03ae-95e2-4eaa-8ffd-b920a6b2cd0a" class="">Muhim: <code>typename</code> va <code>class</code> faqat shablon parametri e&#x27;lonida bir xil ma&#x27;noga ega. Boshqa kontekstlarda ularning vazifalari butunlay farq qiladi.</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="6e55de62-1a48-406f-9d93-b7e5e55d9fb5"/></div><div style="display:contents" dir="auto"><h2 id="7ea2ca10-08d5-4465-9013-0191df0f4664" class="">Funksiya shablonlari (Function Templates)</h2></div><div style="display:contents" dir="auto"><h3 id="d98d97a8-4d2c-4841-9eee-a2e2701e3fae" class="">2.1. Funksiya shablonining sintaksisi va ishlash mexanizmi</h3></div><div style="display:contents" dir="auto"><p id="e68283a5-0505-468a-a146-db309610e13c" class="">Funksiya shabloni — bu kompilyatorga berilgan &quot;retsept&quot; dir. U hali tayyor funksiya emas, balki kompilyator uchun ko&#x27;rsatmadir: &quot;Agar mening kodimda shu shablon biror aniq tur bilan chaqirilsa, shu turga mos funksiyani yaratib ber.&quot;</p></div><div style="display:contents" dir="auto"><p id="85f4f4e6-a9b3-4d68-8577-24f72ead083a" class="">Umumiy sintaksis:</p></div><div style="display:contents" dir="auto"><pre id="ce6a0f2b-9117-4758-a94e-e15db8feb2e9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+qaytarish_turi funksiya_nomi(parametrlar) {
+    // funksiya tanasi
+}</code></pre></div><div style="display:contents" dir="auto"><p id="249faecd-ec6d-4cb0-923b-b4a9061150cb" class="">Kompilyator shablon kodini o&#x27;zi bajarishga harakat qilmaydi. U faqat dastur kodida shu shablon qaysi turlar bilan chaqirilganini tekshiradi va har bir tur uchun alohida funksiya nusxasini generatsiya qiladi. Bu jarayonni <strong>shablon instantsiyalash (template instantiation)</strong> deb ataladi.</p></div><div style="display:contents" dir="auto"><h3 id="46104c2a-5405-4986-8fcb-ef532d49372d" class="">2.2. Birinchi misol: <code>swap</code>, <code>max</code>, <code>min</code> funksiyalari</h3></div><div style="display:contents" dir="auto"><p id="139794d2-88a5-487f-92b2-d9ef630e2c00" class="">Keling, shablonlarning eng klassik qo&#x27;llanilishini ko&#x27;rib chiqamiz — ikkita qiymatni almashtirish:</p></div><div style="display:contents" dir="auto"><pre id="964e571b-d004-45fc-8af5-6e364899411a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+// Ikki qiymatni almashtirish shabloni
+template &lt;typename T&gt;
+void almashtiruv(T &amp;a, T &amp;b) {
+    T vaqtinchalik = a;
+    a = b;
+    b = vaqtinchalik;
+}
+
+// Katta qiymatni topish
+template &lt;typename T&gt;
+T kattasi(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+// Kichik qiymatni topish
+template &lt;typename T&gt;
+T kichigi(T a, T b) {
+    return (a &lt; b) ? a : b;
+}
+
+int main() {
+    int x = 5, y = 10;
+    cout &lt;&lt; &quot;Oldin: x=&quot; &lt;&lt; x &lt;&lt; &quot;, y=&quot; &lt;&lt; y &lt;&lt; endl;
+    almashtiruv(x, y);  // T = int deb aniqlanadi
+    cout &lt;&lt; &quot;Keyin: x=&quot; &lt;&lt; x &lt;&lt; &quot;, y=&quot; &lt;&lt; y &lt;&lt; endl;
+
+    cout &lt;&lt; &quot;Kattasi: &quot; &lt;&lt; kattasi(3.14, 2.71) &lt;&lt; endl;   // T = double
+    cout &lt;&lt; &quot;Kichigi: &quot; &lt;&lt; kichigi(&#x27;A&#x27;, &#x27;Z&#x27;) &lt;&lt; endl;     // T = char
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="74bf7979-d70d-404f-94b7-d9250ebecc59" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="833235ae-abec-4614-9e8a-3e060fe5da4d" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Oldin: x=5, y=10
+Keyin: x=10, y=5
+Kattasi: 3.14
+Kichigi: A</code></pre></div><div style="display:contents" dir="auto"><h3 id="94a24364-a1ec-4f8e-9b9f-e624b4e58f6b" class="">2.3. Shablon instantsiyalash (Template Instantiation)</h3></div><div style="display:contents" dir="auto"><p id="eaf9decb-ebe0-48c0-9a3d-1c388366bf4e" class="">Qachonki dastur kodida <code>almashtiruv(x, y)</code> deb yozilsa (bu yerda <code>x</code> va <code>y</code> <code>int</code> turiga mansub), kompilyator quyidagi ishni bajaradi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="fa30a98b-90d6-4bdc-917a-304b7c3dd234" class="numbered-list" start="1"><li>Shablon ta&#x27;rifini topadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8c0c867a-3285-4ad7-aa22-64928a29d443" class="numbered-list" start="2"><li><code>T</code> ni <code>int</code> ga almashtiradi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="aa54967a-c86d-4801-981c-83090f8c486c" class="numbered-list" start="3"><li>Quyidagi funksiyani <strong>avtomatik generatsiya</strong> qiladi:</li></ol></div><div style="display:contents" dir="auto"><pre id="e33f6c20-2346-4f32-b02d-1740256c4da3" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">void almashtiruv(int &amp;a, int &amp;b) {
+    int vaqtinchalik = a;
+    a = b;
+    b = vaqtinchalik;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="e161910f-0012-4976-8c69-dbed52301c5a" class="">Agar dasturda <code>almashtiruv(d1, d2)</code> ham chaqirilsa (bu yerda <code>d1</code>, <code>d2</code> <code>double</code>), kompilyator yana alohida <code>double</code> versiyasini generatsiya qiladi.</p></div><div style="display:contents" dir="auto"><p id="737b2dab-7934-4c81-9e3c-44fe647a96c4" class="">Bu jarayon <strong>kompilyatsiya vaqtida</strong> sodir bo&#x27;ladi, shuning uchun dastur ishlash tezligiga hech qanday salbiy ta&#x27;sir ko&#x27;rsatmaydi.</p></div><div style="display:contents" dir="auto"><h3 id="1e4c3b51-1d23-47a0-87e9-24851ede45f3" class="">2.4. Argument deduction — kompilyator T tipini qanday aniqlaydi?</h3></div><div style="display:contents" dir="auto"><p id="64ca49ac-8f8c-4661-b65f-6b2cddfba90d" class="">Kompilyator funksiyaga berilgan argumentlar turidan <code>T</code> ning haqiqiy turini <strong>avtomatik ravishda aniqlash</strong> qobiliyatiga ega. Bu jarayon <strong>Template Argument Deduction</strong> (Shablon argumentini chiqarish) deb ataladi.</p></div><div style="display:contents" dir="auto"><pre id="01e5a98a-c2ae-4316-b397-c903d4600a55" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+T kvadrat(T x) {
+    return x * x;
+}
+
+int main() {
+    cout &lt;&lt; kvadrat(5) &lt;&lt; endl;     // T = int (5 butun son)
+    cout &lt;&lt; kvadrat(2.5) &lt;&lt; endl;   // T = double (2.5 haqiqiy son)
+    cout &lt;&lt; kvadrat(3.0f) &lt;&lt; endl;  // T = float (3.0f float literali)
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="3a5cc4cc-20bc-4a4c-85e1-2846fc9efc58" class="">Kompilyator har bir chaqiruvda argumentning turini tahlil qilib, <code>T</code> ni shu turga moslashtiradi. Dasturchi turni aniq ko&#x27;rsatishi shart emas — kompilyator buni o&#x27;zi hal qiladi.</p></div><div style="display:contents" dir="auto"><p id="99873fbc-07d9-4611-aec1-f6e0ec36c540" class=""><strong>Muhim holat:</strong> Agar bir funksiyada ikki parametr bo&#x27;lsa va ularning turlari har xil bo&#x27;lsa, kompilyator xato beradi:</p></div><div style="display:contents" dir="auto"><pre id="55bf23a8-4392-493b-942e-9cb6e1fd04bd" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+T qoshish(T a, T b) { return a + b; }
+
+// qoshish(5, 2.5);  // XATO! T bir vaqtda int ham, double ham bo&#x27;la olmaydi</code></pre></div><div style="display:contents" dir="auto"><p id="e06ac75c-45aa-485a-af69-7edc9c248135" class="">Bu muammoni hal qilish yo&#x27;llari keyingi bo&#x27;limlarda ko&#x27;rsatiladi.</p></div><div style="display:contents" dir="auto"><h3 id="3100c1a1-2048-4c38-8f25-c0bd2229a37c" class="">2.5. Aniq tip ko&#x27;rsatish (Explicit Template Argument)</h3></div><div style="display:contents" dir="auto"><p id="a4b88c98-2dd3-49f8-a6af-5e7602f5f5de" class="">Ba&#x27;zida kompilyatorga turni avtomatik aniqlashiga ishonmasdan, dasturchi o&#x27;zi aniq ko&#x27;rsatishi mumkin yoki kerak bo&#x27;ladi. Buning uchun funksiya nomidan keyin burchakli qavslar ichida tur yoziladi:</p></div><div style="display:contents" dir="auto"><pre id="6e0943cd-faa5-4493-9123-67ea65e00859" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+T qoshish(T a, T b) { return a + b; }
+
+int main() {
+    // Aniq tip ko&#x27;rsatish
+    cout &lt;&lt; qoshish&lt;double&gt;(5, 2.5) &lt;&lt; endl;  // T = double, 5 ham double ga aylanadi
+    cout &lt;&lt; qoshish&lt;int&gt;(3.7, 2.1) &lt;&lt; endl;   // T = int, natija: 5 (kasr qismi kesiladi)
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="9fdae0ab-1181-4690-9c23-13e2d659a16a" class="">Aniq tip ko&#x27;rsatish quyidagi hollarda foydali:</p></div><div style="display:contents" dir="auto"><ul id="fce5c7d6-e22d-4452-b8ab-51fac4274d45" class="bulleted-list"><li style="list-style-type:disc">Kompilyator turni aniqlay olmagan paytda.</li></ul></div><div style="display:contents" dir="auto"><ul id="9c884979-fbed-4dad-b8f6-eb80260c96d2" class="bulleted-list"><li style="list-style-type:disc">Boshqa turga majburiy  o’tish paytida.</li></ul></div><div style="display:contents" dir="auto"><ul id="d8dfe006-2258-454c-86f2-8661cf79e21b" class="bulleted-list"><li style="list-style-type:disc">Qaytarish turi parametrlardan farq qilgan paytda.</li></ul></div><div style="display:contents" dir="auto"><h3 id="034b8f08-d293-4656-8215-32598e6d8a58" class="">2.6. Bir nechta shablon parametrlari</h3></div><div style="display:contents" dir="auto"><p id="fad715cc-7aa6-4c0e-a6e1-01afb4482efc" class="">Shablon faqat bitta <code>T</code> bilan cheklanmaydi. Bir nechta mustaqil tip parametrlarini ko&#x27;rsatish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="ee05881b-0669-4adb-981e-ac2e3c4eab63" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T, typename U&gt;
+void chiqar(T birinchi, U ikkinchi) {
+    cout &lt;&lt; &quot;Birinchi: &quot; &lt;&lt; birinchi &lt;&lt; &quot; (turi: &quot; &lt;&lt; typeid(birinchi).name() &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Ikkinchi: &quot; &lt;&lt; ikkinchi &lt;&lt; &quot; (turi: &quot; &lt;&lt; typeid(ikkinchi).name() &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+}
+
+int main() {
+    chiqar(42, &quot;Salom&quot;);          // T = int, U = const char*
+    chiqar(3.14, &#x27;A&#x27;);            // T = double, U = char
+    chiqar(string(&quot;test&quot;), 100);  // T = string, U = int
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="829a9035-c1a1-4d6b-8fb6-ec02768129d0" class="">Ikki xil turdan katta qiymatni qaytarish uchun esa <code>auto</code> (C++14) yoki <code>decltype</code> ishlatish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="1116a39f-2fd7-42ab-a1bf-89768cec2495" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T, typename U&gt;
+auto kattasi(T a, U b) -&gt; decltype((a &gt; b) ? a : b) {
+    return (a &gt; b) ? a : b;
+}
+
+int main() {
+    cout &lt;&lt; kattasi(10, 3.14) &lt;&lt; endl;  // T=int, U=double, natija: 10
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="b47cfd20-71c6-41e5-8004-f9604ddc2033" class="">2.7. Non-type (qiymat) shablon parametrlari</h3></div><div style="display:contents" dir="auto"><p id="22f1121b-e484-42ab-a7e9-6c641047fc20" class="">Shablon parametri faqat tip bo&#x27;lishi shart emas. U <strong>aniq qiymat</strong> ham bo&#x27;lishi mumkin. Bunday parametrlar <strong>non-type template parameters</strong> deb ataladi. Bu qiymat kompilyatsiya vaqtida ma&#x27;lum bo&#x27;lishi (konstanta bo&#x27;lishi) shart.</p></div><div style="display:contents" dir="auto"><pre id="cf4b22e5-831b-4299-a5eb-dbe63ded83ce" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T, int N&gt;
+void massivniChiqar(T (&amp;arr)[N]) {
+    cout &lt;&lt; &quot;Massiv (&quot; &lt;&lt; N &lt;&lt; &quot; ta element): &quot;;
+    for (int i = 0; i &lt; N; i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; endl;
+}
+
+int main() {
+    int sonlar[] = {10, 20, 30, 40, 50};
+    double kasrlar[] = {1.1, 2.2, 3.3};
+
+    massivniChiqar(sonlar);   // T=int, N=5
+    massivniChiqar(kasrlar);  // T=double, N=3
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="79527960-080a-4f53-ac29-1f5e5dade733" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="fe0d6ac6-2af9-4def-a91e-b5da6151188c" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Massiv (5 ta element): 10 20 30 40 50
+Massiv (3 ta element): 1.1 2.2 3.3</code></pre></div><div style="display:contents" dir="auto"><p id="5a4262d3-2b07-4759-b638-25bd9ac35878" class="">Bu yerda <code>N</code> kompilyatsiya vaqtida aniqlanadi — kompilyator massivning uzunligini avtomatik ravishda hisoblab, <code>N</code> parametriga o&#x27;rnatadi. Bu <code>sizeof</code> dan ko&#x27;ra xavfsizroq va qulay usuldir.</p></div><div style="display:contents" dir="auto"><h3 id="49a8da50-df9a-4b91-9e4b-da90dabe4dec" class="">2.8. Funksiya shabloni va oddiy funksiya overloading bilan birga ishlashi</h3></div><div style="display:contents" dir="auto"><p id="efb17bf1-b91c-4e5d-97a3-7bb03896d439" class="">Agar bitta nomli oddiy (non-template) funksiya va shablon funksiya bir vaqtda mavjud bo&#x27;lsa, kompilyator quyidagi ustuvorlik tartibiga amal qiladi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="73bde852-7e7a-4c22-bc50-e344477764ae" class="numbered-list" start="1"><li>Avval <strong>aniq mos keluvchi oddiy funksiya</strong> qidiriladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9a5615f3-5dd6-4000-ae8b-96dbe1a17dcd" class="numbered-list" start="2"><li>Agar topilmasa, <strong>shablon</strong> dan mos versiya generatsiya qilinadi.</li></ol></div><div style="display:contents" dir="auto"><pre id="1da10be7-8b51-44c0-a87b-1377c2a82534" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+// Shablon funksiya
+template &lt;typename T&gt;
+void chiqar(T qiymat) {
+    cout &lt;&lt; &quot;Shablon: &quot; &lt;&lt; qiymat &lt;&lt; endl;
+}
+
+// Oddiy funksiya — const char* uchun maxsus
+void chiqar(const char* qiymat) {
+    cout &lt;&lt; &quot;Maxsus (const char*): &quot; &lt;&lt; qiymat &lt;&lt; endl;
+}
+
+int main() {
+    chiqar(42);         // Shablon: 42
+    chiqar(3.14);       // Shablon: 3.14
+    chiqar(&quot;Salom&quot;);    // Maxsus (const char*): Salom
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="56fe1150-6d8e-4d82-bfb0-071a3d9c8cae" class="">Uchinchi chaqiruvda <code>&quot;Salom&quot;</code> ning turi <code>const char*</code> bo&#x27;lgani uchun kompilyator shablonni emas, aniq mos keluvchi oddiy funksiyani tanlaydi.</p></div><div style="display:contents" dir="auto"><hr id="32aa5cd3-d227-4031-b768-c205647ab50e"/></div><div style="display:contents" dir="auto"><h2 id="dcd04d4c-0606-4879-89d5-2319ec38bcd6" class="block-color-blue">Class shablonlari (Class Templates)</h2></div><div style="display:contents" dir="auto"><h3 id="41a577aa-ed9b-4f1d-8a7f-a6b2c0534311" class="">3.1. Class shablonining sintaksisi va tuzilishi</h3></div><div style="display:contents" dir="auto"><p id="ee5feace-1caf-46bc-83a3-e7f5a48fd32f" class="">Funksiya shablonlari faqat bitta funksiyani umumlashtiradi. Lekin ko&#x27;pincha butun bir sinf — uning barcha o&#x27;zgaruvchilari va metodlari — turli ma&#x27;lumot turlari bilan ishlashi kerak bo&#x27;ladi. Bunday holatlarda <strong>class shabloni</strong> ishlatiladi.</p></div><div style="display:contents" dir="auto"><p id="b3fe005f-58bc-4a3c-b1a0-e119e97e14db" class="">Class shabloni ham funksiya shabloni kabi <code>template</code> kalit so&#x27;zi bilan boshlanadi:</p></div><div style="display:contents" dir="auto"><pre id="ce65fa91-c9c6-48b2-aa85-40ed92fa6b34" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+class SinfNomi {
+    T o&#x27;zgaruvchi;
+public:
+    SinfNomi(T qiymat);
+    T qiymatniOl();
+    void qiymatniOzgartir(T yangi);
+};</code></pre></div><div style="display:contents" dir="auto"><p id="bc405739-e59c-4890-98c1-d96ab9176f41" class="">Class shabloni kompilyatorga quyidagicha buyruq beradi: &quot;Bu sinfni men qaysi tur bilan ishlatishimni ko&#x27;rsatganimda, shu turga moslashtirilgan alohida sinf versiyasini yarat.&quot;</p></div><div style="display:contents" dir="auto"><h3 id="cdaac05d-37ea-4119-aa6c-24f952d67359" class="">3.2. Birinchi misol: <code>Quti&lt;T&gt;</code> — universal saqlash sinfi</h3></div><div style="display:contents" dir="auto"><p id="7fedd16b-cbf9-441c-8938-f36a73543418" class="">Keling, har qanday turdagi bitta qiymatni saqlaydigan oddiy sinf yaratamiz:</p></div><div style="display:contents" dir="auto"><pre id="10487aee-7f27-43e3-82bf-d3b04026f3f9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+class Quti {
+    T qiymat;
+public:
+    Quti(T q) : qiymat(q) {}
+
+    T ochish() const {
+        return qiymat;
+    }
+
+    void yangilash(T yangiQiymat) {
+        qiymat = yangiQiymat;
+    }
+
+    void malumotniBerish() const {
+        cout &lt;&lt; &quot;Qutidagi qiymat: &quot; &lt;&lt; qiymat &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Quti&lt;int&gt; butunSonQuti(42);
+    butunSonQuti.malumotniBerish();   // Qutidagi qiymat: 42
+
+    Quti&lt;string&gt; matnQuti(&quot;Salom Dunyo&quot;);
+    matnQuti.malumotniBerish();        // Qutidagi qiymat: Salom Dunyo
+
+    Quti&lt;double&gt; kasrQuti(3.14159);
+    kasrQuti.malumotniBerish();        // Qutidagi qiymat: 3.14159
+
+    // Qiymatni yangilash
+    butunSonQuti.yangilash(100);
+    butunSonQuti.malumotniBerish();   // Qutidagi qiymat: 100
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="a29ee56d-b813-41d9-836a-31900b08e1c8" class=""><strong>Muhim:</strong> Funksiya shablonidan farqli o&#x27;laroq, class shablonidan obyekt yaratishda turni <strong>albatta aniq ko&#x27;rsatish kerak</strong>: <code>Quti&lt;int&gt;</code>, <code>Quti&lt;string&gt;</code>. Kompilyator bu yerda turni avtomatik aniqlay olmaydi (C++17 dagi CTAD bundan mustasno — bu haqda keyinroq).</p></div><div style="display:contents" dir="auto"><h3 id="cf64ab07-a354-43a6-b2a3-744f423c1e41" class="">3.3. A&#x27;zo funksiyalarni sinf ichida va tashqarisida aniqlash</h3></div><div style="display:contents" dir="auto"><p id="a696ce77-8b1a-4446-9786-35578099f54e" class="">Shablon sinf a&#x27;zo funksiyalarini ikki usulda yozish mumkin:</p></div><div style="display:contents" dir="auto"><p id="87575eea-6318-4c5e-90db-6d0b84584e4e" class=""><strong>1. Sinf ichida (inline):</strong></p></div><div style="display:contents" dir="auto"><pre id="21a7efbb-be11-4915-b5bc-4a1867bf43bd" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+class Hisob {
+    T qiymat;
+public:
+    Hisob(T q) : qiymat(q) {}
+    T olish() const { return qiymat; }  // Sinf ichida
+};</code></pre></div><div style="display:contents" dir="auto"><p id="61ff8ffc-6057-4fd3-866f-381a2cf282d6" class=""><strong>2. Sinf tashqarisida:</strong></p></div><div style="display:contents" dir="auto"><pre id="3a690ec6-72bc-452d-999e-906a4f0a2969" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+class Hisob {
+    T qiymat;
+public:
+    Hisob(T q);
+    T olish() const;
+    void qoshish(T mikdor);
+};
+
+// Har bir metod oldida template &lt;typename T&gt; va SinfNomi&lt;T&gt;:: yoziladi
+template &lt;typename T&gt;
+Hisob&lt;T&gt;::Hisob(T q) : qiymat(q) {}
+
+template &lt;typename T&gt;
+T Hisob&lt;T&gt;::olish() const {
+    return qiymat;
+}
+
+template &lt;typename T&gt;
+void Hisob&lt;T&gt;::qoshish(T mikdor) {
+    qiymat += mikdor;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="d8654775-21ca-403d-9460-51aa3514e6a4" class="">Sinf tashqarisida yozishda har bir metod oldiga <code>template &lt;typename T&gt;</code> qayta yozilishi va sinf nomi <code>Hisob&lt;T&gt;::</code> shaklida ko&#x27;rsatilishi shart. Bu sintaksis dastlab murakkab ko&#x27;rinishi mumkin, lekin amaliyotda tez o&#x27;rganiladi.</p></div><div style="display:contents" dir="auto"><h3 id="786e76d9-d71e-40fe-a38a-a48999ce8efa" class="">3.4. Shablon klass obyektini yaratish</h3></div><div style="display:contents" dir="auto"><p id="d56033d1-67ed-4694-8307-f39a81701c85" class="">Shablon sinfdan obyekt yaratishda tur burchakli qavslar ichida ko&#x27;rsatiladi:</p></div><div style="display:contents" dir="auto"><pre id="2746e23e-8c4c-47aa-8659-cbc4db8c8925" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Hisob&lt;int&gt; butunHisob(1000);        // T = int
+Hisob&lt;double&gt; kasrHisob(1500.50);   // T = double
+Hisob&lt;long long&gt; kattaHisob(999999999999LL); // T = long long
+
+butunHisob.qoshish(500);
+cout &lt;&lt; butunHisob.olish() &lt;&lt; endl; // 1500</code></pre></div><div style="display:contents" dir="auto"><p id="dc9f2da2-ed51-4481-8c2c-4dc29feec99a" class="">Har bir <code>Hisob&lt;int&gt;</code>, <code>Hisob&lt;double&gt;</code> va <code>Hisob&lt;long long&gt;</code> — bular kompilyator tomonidan yaratilgan <strong>alohida mustaqil sinflardir</strong>. Ular xotirada bir-biridan butunlay ajralgan holda mavjud bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><h3 id="f342bb5e-d50a-4587-8996-5363ee13eb24" class="">3.5. Bir nechta shablon parametrlari: <code>Juftlik&lt;K, V&gt;</code></h3></div><div style="display:contents" dir="auto"><p id="d4668398-a1ab-4014-998d-4520e2664e3f" class="">Class shabloni ham bir nechta tip parametrlarini qabul qilishi mumkin. Klassik misol — kalit-qiymat juftligi:</p></div><div style="display:contents" dir="auto"><pre id="a797da25-fbe4-4ad2-a998-99dac9c8ebb0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;typename K, typename V&gt;
+class Juftlik {
+    K kalit;
+    V qiymat;
+public:
+    Juftlik(K k, V v) : kalit(k), qiymat(v) {}
+
+    K kalitniOl() const { return kalit; }
+    V qiymatniOl() const { return qiymat; }
+
+    void chiqar() const {
+        cout &lt;&lt; kalit &lt;&lt; &quot; : &quot; &lt;&lt; qiymat &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Juftlik&lt;string, int&gt; yosh(&quot;Ali&quot;, 20);
+    yosh.chiqar();  // Ali : 20
+
+    Juftlik&lt;int, double&gt; natija(1, 95.5);
+    natija.chiqar();  // 1 : 95.5
+
+    Juftlik&lt;string, string&gt; tarjima(&quot;hello&quot;, &quot;salom&quot;);
+    tarjima.chiqar();  // hello : salom
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="5aa684a7-4b86-49c1-9f88-329a828748c2" class="">Bu tuzilma STL dagi <code>std::pair&lt;T1, T2&gt;</code> ning soddalashtirilgan versiyasidir.</p></div><div style="display:contents" dir="auto"><h3 id="52800f80-5b0e-4628-bed1-41df7eb84fcd" class="">3.6. Non-type parametrlar class shablonida</h3></div><div style="display:contents" dir="auto"><p id="bb295346-7f18-4251-8796-bd3795582358" class="">Class shablonlarida ham qiymat parametrlari (non-type parameters) ishlatish mumkin. Bu ayniqsa massiv o&#x27;lchamini kompilyatsiya vaqtida belgilashda juda qulay:</p></div><div style="display:contents" dir="auto"><pre id="47ef8596-5744-482c-9752-10aa90ad79bf" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;typename T, int Hajm&gt;
+class StatikMassiv {
+    T elementlar[Hajm];  // O&#x27;lcham kompilyatsiya vaqtida belgilanadi
+    int joriyHajm = 0;
+
+public:
+    void qoshish(T element) {
+        if (joriyHajm &lt; Hajm) {
+            elementlar[joriyHajm++] = element;
+        } else {
+            cout &lt;&lt; &quot;Massiv to&#x27;lgan!&quot; &lt;&lt; endl;
+        }
+    }
+
+    void chiqarish() const {
+        cout &lt;&lt; &quot;[&quot;;
+        for (int i = 0; i &lt; joriyHajm; i++) {
+            cout &lt;&lt; elementlar[i];
+            if (i &lt; joriyHajm - 1) cout &lt;&lt; &quot;, &quot;;
+        }
+        cout &lt;&lt; &quot;]&quot; &lt;&lt; &quot; (sig&#x27;im: &quot; &lt;&lt; Hajm &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+    }
+
+    int olcham() const { return joriyHajm; }
+    int sigim() const { return Hajm; }
+};
+
+int main() {
+    StatikMassiv&lt;int, 5&gt; sonlar;
+    sonlar.qoshish(10);
+    sonlar.qoshish(20);
+    sonlar.qoshish(30);
+    sonlar.chiqarish();  // [10, 20, 30] (sig&#x27;im: 5)
+
+    StatikMassiv&lt;string, 3&gt; ismlar;
+    ismlar.qoshish(&quot;Ali&quot;);
+    ismlar.qoshish(&quot;Vali&quot;);
+    ismlar.chiqarish();  // [Ali, Vali] (sig&#x27;im: 3)
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="096e5fbf-d5e2-4bfb-a157-dc71f04865c5" class=""><code>Hajm</code> parametri kompilyatsiya vaqtida aniqlanadi, shuning uchun massiv stek xotirasida (stack) joylashadi va dinamik xotira ajratish (heap allocation) talab qilinmaydi. Bu esa dasturning ishlash tezligini oshiradi.</p></div><div style="display:contents" dir="auto"><h3 id="fe16187c-1fc6-47e4-9081-d31bdce98db0" class="">3.7. Default shablon argumentlari class shablonida</h3></div><div style="display:contents" dir="auto"><p id="918993bf-d9da-4f98-8d92-182d1a071415" class="">Class shablonlarida ham standart (default) tip argumentlarini berish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="1d5e30fe-baea-4584-a40a-85b12b69c637" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T = int, int Hajm = 10&gt;
+class Bufer {
+    T massiv[Hajm];
+public:
+    void malumot() {
+        cout &lt;&lt; &quot;Bufer: tip hajmi = &quot; &lt;&lt; sizeof(T)
+             &lt;&lt; &quot; bayt, sig&#x27;im = &quot; &lt;&lt; Hajm &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Bufer&lt;&gt; standart;              // T=int, Hajm=10
+    Bufer&lt;double&gt; kasrBufer;       // T=double, Hajm=10
+    Bufer&lt;char, 256&gt; charBufer;    // T=char, Hajm=256
+
+    standart.malumot();   // Bufer: tip hajmi = 4 bayt, sig&#x27;im = 10
+    kasrBufer.malumot();  // Bufer: tip hajmi = 8 bayt, sig&#x27;im = 10
+    charBufer.malumot();  // Bufer: tip hajmi = 1 bayt, sig&#x27;im = 256
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="73465d27-1233-42b1-9cfb-a2cc30b25122" class=""><strong>Diqqat:</strong> Default argumentlar ishlatilganda ham burchakli qavslar (<code>&lt;&gt;</code>) yozilishi shart — bo&#x27;sh bo&#x27;lsa ham: <code>Bufer&lt;&gt;</code> ✅, <code>Bufer</code> ❌.</p></div><div style="display:contents" dir="auto"><hr id="49af140f-edc4-4488-8b79-454b0f8a9850"/></div><div style="display:contents" dir="auto"><h2 id="230766d6-79a5-4f2a-a7b4-8160ea49d78c" class="">Shablonlarni ixtisoslashtirish (Template Specialization)</h2></div><div style="display:contents" dir="auto"><h3 id="ef40deaa-cec7-4868-8b90-df72da07aff2" class="">4.1. Nima uchun ixtisoslashtirish kerak?</h3></div><div style="display:contents" dir="auto"><p id="11d9fc81-84d7-496e-9cab-a952e699c44d" class="">Shablon umumiy holat uchun yoziladi, lekin ba&#x27;zan ma&#x27;lum bir tur uchun <strong>butunlay boshqacha mantiq</strong> kerak bo&#x27;ladi. Masalan, umumiy shablon sonlarni taqqoslaydi, lekin <code>const char*</code> (C-string) uchun <code>strcmp</code> ishlatish kerak — chunki ko&#x27;rsatkichlarni <code>&gt;</code> bilan taqqoslash manzillarni taqqoslaydi, satr mazmunini emas.</p></div><div style="display:contents" dir="auto"><p id="e3c6d8a1-e63b-416d-87f4-cc59e1af593c" class="">Bunday hollarda shu muayyan tur uchun shablonning <strong>maxsus versiyasini</strong> yozish mumkin. Bu jarayon <strong>Template Specialization</strong> (Shablonni ixtisoslashtirish) deb ataladi.</p></div><div style="display:contents" dir="auto"><h3 id="751d8216-a4be-4f2d-a14a-38e4db27d866" class="">4.2. To&#x27;liq ixtisoslashtirish (Full/Explicit Specialization)</h3></div><div style="display:contents" dir="auto"><p id="98cc8c84-3073-4a98-b4f2-ee06a6bee32b" class="">To&#x27;liq ixtisoslashtirishda shablon parametrining <strong>aniq bir qiymati</strong> uchun alohida versiya yoziladi:</p></div><div style="display:contents" dir="auto"><pre id="c9d326db-2aa1-4899-93b4-054ab7fd21d8" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+// Umumiy shablon
+template &lt;typename T&gt;
+T kattasi(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+// const char* uchun to&#x27;liq ixtisoslashtirish
+template &lt;&gt;
+const char* kattasi&lt;const char*&gt;(const char* a, const char* b) {
+    return (strcmp(a, b) &gt; 0) ? a : b;
+}
+
+int main() {
+    cout &lt;&lt; kattasi(10, 20) &lt;&lt; endl;              // 20 (umumiy shablon)
+    cout &lt;&lt; kattasi(3.14, 2.71) &lt;&lt; endl;          // 3.14 (umumiy shablon)
+    cout &lt;&lt; kattasi(&quot;olma&quot;, &quot;banan&quot;) &lt;&lt; endl;     // olma (maxsus versiya)
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="b1b23374-5775-4b18-b90c-5bf9415ec4eb" class="">Sintaksisga e&#x27;tibor bering: <code>template &lt;&gt;</code> bo&#x27;sh burchakli qavslar — bu kompilyatorga &quot;bu shablonning ixtisoslashtirilgan versiyasi&quot; ekanligini bildiradi. <code>kattasi&lt;const char*&gt;</code> esa qaysi tur uchun ixtisoslashtirish qilinganini ko&#x27;rsatadi.</p></div><div style="display:contents" dir="auto"><h3 id="5161f385-c581-4877-a0fd-cf8a7fde75b2" class="">4.3. Qisman ixtisoslashtirish (Partial Specialization)</h3></div><div style="display:contents" dir="auto"><p id="bc026fa0-824f-4e72-8a81-e19cc7dadc7c" class="">Qisman ixtisoslashtirish <strong>faqat class shablonlari</strong> uchun ishlaydi (funksiya shablonlari uchun emas). Bunda shablon parametrlarining faqat bir qismi aniqlanadi.</p></div><div style="display:contents" dir="auto"><p id="49b72f27-2296-4394-911c-5bbd66a97632" class="">Misol — umumiy <code>Juftlik&lt;K,V&gt;</code> sinfining <code>V = bool</code> bo&#x27;lgan holati uchun maxsus versiya:</p></div><div style="display:contents" dir="auto"><pre id="bfec73a1-b6e8-490a-b67f-6057d47ced70" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+// Umumiy versiya
+template &lt;typename K, typename V&gt;
+class Juftlik {
+public:
+    K kalit;
+    V qiymat;
+    void chiqar() {
+        cout &lt;&lt; kalit &lt;&lt; &quot; = &quot; &lt;&lt; qiymat &lt;&lt; endl;
+    }
+};
+
+// Qisman ixtisoslashtirish: V = bool bo&#x27;lganda
+template &lt;typename K&gt;
+class Juftlik&lt;K, bool&gt; {
+public:
+    K kalit;
+    bool qiymat;
+    void chiqar() {
+        cout &lt;&lt; kalit &lt;&lt; &quot; = &quot; &lt;&lt; (qiymat ? &quot;HA&quot; : &quot;YO&#x27;Q&quot;) &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Juftlik&lt;string, int&gt; yosh;
+    yosh.kalit = &quot;Ali&quot;;
+    yosh.qiymat = 20;
+    yosh.chiqar();  // Ali = 20
+
+    Juftlik&lt;string, bool&gt; faol;
+    faol.kalit = &quot;Ali&quot;;
+    faol.qiymat = true;
+    faol.chiqar();  // Ali = HA  (maxsus versiya ishladi)
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="8c343250-1572-4e73-a748-88f5eeaededa" class="">4.4. Amaliy misol: <code>Printer&lt;T&gt;</code> sinfi</h3></div><div style="display:contents" dir="auto"><p id="3e747724-cc3c-4144-b020-67b9cf93a812" class="">Quyidagi misolda turli tiplar uchun chop etish uslubini ixtisoslashtirish ko&#x27;rsatilgan:</p></div><div style="display:contents" dir="auto"><pre id="45eed83d-a19d-44a1-b9af-8f5daf168c35" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+// Umumiy shablon
+template &lt;typename T&gt;
+class Printer {
+public:
+    static void chop(const T&amp; qiymat) {
+        cout &lt;&lt; &quot;[Umumiy] &quot; &lt;&lt; qiymat &lt;&lt; endl;
+    }
+};
+
+// string uchun ixtisoslashtirish
+template &lt;&gt;
+class Printer&lt;string&gt; {
+public:
+    static void chop(const string&amp; qiymat) {
+        cout &lt;&lt; &quot;[Satr] \&quot;&quot; &lt;&lt; qiymat &lt;&lt; &quot;\&quot; (uzunlik: &quot; &lt;&lt; qiymat.size() &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+    }
+};
+
+// bool uchun ixtisoslashtirish
+template &lt;&gt;
+class Printer&lt;bool&gt; {
+public:
+    static void chop(const bool&amp; qiymat) {
+        cout &lt;&lt; &quot;[Bool] &quot; &lt;&lt; (qiymat ? &quot;TRUE&quot; : &quot;FALSE&quot;) &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Printer&lt;int&gt;::chop(42);              // [Umumiy] 42
+    Printer&lt;double&gt;::chop(3.14);         // [Umumiy] 3.14
+    Printer&lt;string&gt;::chop(&quot;Salom&quot;);      // [Satr] &quot;Salom&quot; (uzunlik: 5)
+    Printer&lt;bool&gt;::chop(true);           // [Bool] TRUE
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><hr id="0ec541cb-2456-4996-bde6-6c41eab2fa2e"/></div><div style="display:contents" dir="auto"><h1 id="9a2e1ef6-2b4a-494d-bc43-85d415b7afb6" class="">Shablonlar bilan ishlashda muhim qoidalar</h1></div><div style="display:contents" dir="auto"><h3 id="4b0e2456-d216-4cba-bbcf-3ca6ab279398" class="">5.1. Shablonlar va header fayllar — nima uchun <code>.h</code> da yozish kerak?</h3></div><div style="display:contents" dir="auto"><p id="0d923007-3253-42a8-8abe-7a193055348b" class="">Oddiy sinf va funksiyalarni yozishda ko&#x27;pincha deklaratsiyani <code>.h</code> faylga, realizatsiyani esa <code>.cpp</code> faylga joylaymiz. Lekin <strong>shablonlar bilan bu yondashuv ishlamaydi.</strong></p></div><div style="display:contents" dir="auto"><p id="143044d4-b907-4957-8d64-57ef9eef1cdb" class="">Sababi: kompilyator shablondan aniq funksiya yoki sinf yaratish uchun <strong>shablon ta&#x27;rifining to&#x27;liq matnini</strong> ko&#x27;rishi kerak. Agar ta&#x27;rif <code>.cpp</code> faylda bo&#x27;lsa, boshqa <code>.cpp</code> fayllar uni ko&#x27;ra olmaydi.</p></div><div style="display:contents" dir="auto"><p id="7b313ad8-3a53-4d29-9963-8a44382337bb" class=""><strong>To&#x27;g&#x27;ri yondashuv:</strong></p></div><div style="display:contents" dir="auto"><pre id="b1e2da04-cc74-4b82-8817-51970f349d70" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// shablon.h — ta&#x27;rif to&#x27;liq shu yerda
+#ifndef SHABLON_H
+#define SHABLON_H
+
+template &lt;typename T&gt;
+class Quti {
+    T qiymat;
+public:
+    Quti(T q) : qiymat(q) {}
+    T ochish() const { return qiymat; }
+};
+
+#endif</code></pre></div><div style="display:contents" dir="auto"><p id="1846292b-cc5d-458b-b2c1-4559bcdabd7c" class=""><strong>Noto&#x27;g&#x27;ri yondashuv (kompilyatsiya xatosi beradi):</strong></p></div><div style="display:contents" dir="auto"><pre id="5ac6ef17-8726-4dde-a357-cc0e99f02542" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// shablon.h
+template &lt;typename T&gt;
+class Quti {
+    T qiymat;
+public:
+    Quti(T q);
+    T ochish() const;
+};
+
+// shablon.cpp — Boshqa fayllar bu ta&#x27;rifni ko&#x27;rmaydi!
+template &lt;typename T&gt;
+Quti&lt;T&gt;::Quti(T q) : qiymat(q) {}
+
+template &lt;typename T&gt;
+T Quti&lt;T&gt;::ochish() const { return qiymat; }</code></pre></div><div style="display:contents" dir="auto"><p id="02f6df6e-3b5d-456b-99b6-0879e2e63157" class="">Bu C++ shablonlarining eng ko&#x27;p xato qilinadigan joylaridan biri. Qoida oddiy: <strong>shablon kodi to&#x27;liq header (</strong><code><strong>.h</strong></code><strong>) faylda yozilishi kerak.</strong></p></div><div style="display:contents" dir="auto"><h3 id="f1d987f8-2fbe-44c1-991c-50cb172b563e" class="">5.2. Kompilyatsiya modeli: Inclusion Model</h3></div><div style="display:contents" dir="auto"><p id="69efb070-1e34-4512-8536-9c4ccc00456b" class="">Yuqoridagi qoida C++ ning <strong>Inclusion Model</strong> (Qo&#x27;shish modeli) deb ataladigan kompilyatsiya yondashuviga asoslanadi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="ed4bc582-4b71-44a0-88a8-2ef9f65e4407" class="numbered-list" start="1"><li>Har bir <code>.cpp</code> fayl mustaqil ravishda kompilyatsiya qilinadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bc2740c1-f602-4298-a01a-7eee4943e405" class="numbered-list" start="2"><li>Kompilyator <code>.cpp</code> fayldagi <code>#include</code> lar orqali header fayllarni o&#x27;qiydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="d70ff1c9-f036-49fe-9f8e-7d60fb9841b6" class="numbered-list" start="3"><li>Shablon instantsiyalash faqat kompilyator shablon ta&#x27;rifini to&#x27;liq ko&#x27;rgan paytda amalga oshiriladi.</li></ol></div><div style="display:contents" dir="auto"><p id="13420a81-62d0-46b9-9ad4-027f722c5f9c" class="">Shuning uchun shablon ta&#x27;rifini <code>.cpp</code> faylda qoldirish — kompilyatorning &quot;ko&#x27;r&quot; qolishiga olib keladi.</p></div><div style="display:contents" dir="auto"><h3 id="197220c2-b471-411a-bf7e-a8d8f72c5eb6" class="">5.3. Eng ko&#x27;p uchraydigan xatolar va ularning yechimlari</h3></div><div style="display:contents" dir="auto"><p id="b68402c6-d502-4176-af11-eff650f8bc2f" class=""><strong>Xato 1: Shablon ta&#x27;rifini </strong><code><strong>.cpp</strong></code><strong> faylga qo&#x27;yish</strong></p></div><div style="display:contents" dir="auto"><p id="3e67935e-5894-477e-8115-00e041bb05bb" class="">Yuqorida tushuntirilgandek, bu linker xatosiga olib keladi: &quot;undefined reference to...&quot; xabarini ko&#x27;rasiz. Yechim: barcha shablon kodini <code>.h</code> faylga ko&#x27;chiring.</p></div><div style="display:contents" dir="auto"><p id="6033b4dc-e00e-4c14-9928-5978d703662f" class=""><strong>Xato 2: Tip nomuvofiqligi (Type mismatch)</strong></p></div><div style="display:contents" dir="auto"><pre id="82354698-890d-41d4-86c7-fad7f4f44694" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+T qoshish(T a, T b) { return a + b; }
+
+qoshish(5, 2.5);  // XATO! T bir vaqtda int ham, double ham bo&#x27;la olmaydi</code></pre></div><div style="display:contents" dir="auto"><p id="995c9d57-ccba-4c7f-b7c4-e71e34afb5c7" class="">Yechim: <code>qoshish&lt;double&gt;(5, 2.5)</code> deb aniq tur ko&#x27;rsating yoki ikki parametrli shablon ishlating.</p></div><div style="display:contents" dir="auto"><p id="30ee5015-6a35-4416-982a-771540de95c6" class=""><strong>Xato 3: </strong><code><strong>&gt;</strong></code><strong> belgisining noto&#x27;g&#x27;ri talqini</strong></p></div><div style="display:contents" dir="auto"><p id="966204a9-1e00-4e38-b1f2-ff42192c9ba5" class="">Ichma-ich shablonlarda C++11 dan oldingi standardalarda <code>&gt;&gt;</code> belgisi siljitish operatori sifatida talqin qilinishi mumkin edi:</p></div><div style="display:contents" dir="auto"><pre id="06692245-9969-4847-a0d5-c266f4285499" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">vector&lt;vector&lt;int&gt;&gt; matritsa;   // C++11 da to&#x27;g&#x27;ri
+vector&lt;vector&lt;int&gt; &gt; matritsa;  // C++03 da bo&#x27;sh joy kerak edi</code></pre></div><div style="display:contents" dir="auto"><p id="38990727-86a7-47e6-b3a6-e155c6028b82" class="">Zamonaviy kompilyatorlarda bu muammo hal qilingan, lekin eski kodlar bilan ishlashda bilish foydali.</p></div><div style="display:contents" dir="auto"><h3 id="90eb6d7c-b03d-4628-a0a6-ac9bf8d3c50c" class="">5.4. <code>static</code> a&#x27;zolar shablon klasslarda</h3></div><div style="display:contents" dir="auto"><p id="c204df56-62f6-4a39-b2cc-cf595c9dd414" class="">Shablon sinfda <code>static</code> a&#x27;zo e&#x27;lon qilinsa, <strong>har bir instantsiya o&#x27;zining alohida </strong><code><strong>static</strong></code><strong> nusxasiga</strong> ega bo&#x27;ladi:</p></div><div style="display:contents" dir="auto"><pre id="2dea32b7-c86a-4888-a57e-eef0626979f9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">template &lt;typename T&gt;
+class Hisoblagich {
+public:
+    static int soni;
+    Hisoblagich() { soni++; }
+};
+
+template &lt;typename T&gt;
+int Hisoblagich&lt;T&gt;::soni = 0;
+
+int main() {
+    Hisoblagich&lt;int&gt; a, b, c;
+    Hisoblagich&lt;double&gt; d, e;
+
+    cout &lt;&lt; &quot;int soni: &quot; &lt;&lt; Hisoblagich&lt;int&gt;::soni &lt;&lt; endl;     // 3
+    cout &lt;&lt; &quot;double soni: &quot; &lt;&lt; Hisoblagich&lt;double&gt;::soni &lt;&lt; endl; // 2
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="67ca9eaa-2be7-40cc-87d9-a2fd0a951cf4" class=""><code>Hisoblagich&lt;int&gt;</code> va <code>Hisoblagich&lt;double&gt;</code> — bular alohida sinflar, shuning uchun ularning <code>soni</code> o&#x27;zgaruvchilari ham alohida.</p></div><div style="display:contents" dir="auto"><h3 id="5f059e1e-2fb8-4497-90e5-5261895b1cd2" class="">5.5. <code>typedef</code> va <code>using</code> bilan shablon turlarini soddalashtirish</h3></div><div style="display:contents" dir="auto"><p id="6c5ee1fa-393c-4e4f-b269-ca1279a96d61" class="">Shablon turlari ko&#x27;pincha uzun va o&#x27;qishga qiyin bo&#x27;ladi. <code>typedef</code> va <code>using</code> (C++11) yordamida ularni soddalashtirish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="3fa95bf3-78e2-4b2f-8c54-07e7ed04542f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// C++03 usuli — typedef
+typedef vector&lt;int&gt; IntVektor;
+typedef pair&lt;string, int&gt; YoshJuftlik;
+
+// C++11 usuli — using (afzalroq, chunki shablonlar bilan ham ishlaydi)
+using IntVektor = vector&lt;int&gt;;
+using YoshJuftlik = pair&lt;string, int&gt;;
+
+// Shablon alias (faqat using bilan mumkin!)
+template &lt;typename T&gt;
+using Juftliklar = vector&lt;pair&lt;string, T&gt;&gt;;
+
+int main() {
+    IntVektor sonlar = {1, 2, 3};
+    Juftliklar&lt;int&gt; yoshlar = {{&quot;Ali&quot;, 20}, {&quot;Vali&quot;, 22}};
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="90ac9e3d-2391-42a3-85ab-a8423e2cff83" class=""><code>using</code> ning <code>typedef</code> dan afzalligi shundaki, <code>using</code> bilan <strong>shablon aliaslar</strong> ham yaratish mumkin, <code>typedef</code> bilan esa bu imkonsiz.</p></div><div style="display:contents" dir="auto"><hr id="171187aa-0824-484c-94de-a741d45ad652"/></div><div style="display:contents" dir="auto"><h2 id="6923763f-3570-497b-a88f-bb1a8d7460fe" class="">STL bilan bog&#x27;liqlik</h2></div><div style="display:contents" dir="auto"><h3 id="201380d6-2c6d-498e-97e0-439efc66d09b" class="">6.1. STL nima va u shablonlarga qanday asoslangan?</h3></div><div style="display:contents" dir="auto"><p id="45e6fd51-8d94-4d62-ba77-582a6802bb15" class=""><strong>STL (Standard Template Library)</strong> — C++ standart kutubxonasining asosiy qismi bo&#x27;lib, u <strong>to&#x27;liq shablonlar asosida</strong> qurilgan. STL dagi har bir konteyner, iterator va algoritm — bular aslida shablon sinf yoki shablon funksiyalardir.</p></div><div style="display:contents" dir="auto"><p id="67f6a326-0ca9-4263-bb6a-0c3642b8efb7" class="">STL ning uchta asosiy tarkibiy qismi:</p></div><div style="display:contents" dir="auto"><ul id="d06d92c5-4b49-48ee-8269-9cd77f22abb4" class="bulleted-list"><li style="list-style-type:disc"><strong>Konteynerlar (Containers):</strong> <code>vector&lt;T&gt;</code>, <code>list&lt;T&gt;</code>, <code>map&lt;K,V&gt;</code>, <code>set&lt;T&gt;</code> — bular class shablonlari.</li></ul></div><div style="display:contents" dir="auto"><ul id="0a28e6a4-df6f-4021-bc8c-f1ce30a40c7a" class="bulleted-list"><li style="list-style-type:disc"><strong>Algoritmlar (Algorithms):</strong> <code>sort()</code>, <code>find()</code>, <code>count()</code> — bular funksiya shablonlari.</li></ul></div><div style="display:contents" dir="auto"><ul id="6d4f61c9-e470-4388-b424-79e8cf5c962e" class="bulleted-list"><li style="list-style-type:disc"><strong>Iteratorlar (Iterators):</strong> Konteyner elementlarini ko&#x27;rib chiqish uchun umumlashtirilgan ko&#x27;rsatkichlar.</li></ul></div><div style="display:contents" dir="auto"><h3 id="5e6b83d8-428a-41d3-af39-9606dfe670e8" class="">6.2. STL konteynerlari — class shablonlariga misollar</h3></div><div style="display:contents" dir="auto"><p id="5308aea7-79b0-4d78-8735-6d9aa31f5435" class="">Quyidagi STL konteynerlari aslida bizning o&#x27;rgangan class shablonlarimizning professional versiyalaridir:</p></div><div style="display:contents" dir="auto"><pre id="c88a86b2-029c-4673-ad68-9983dd7b88d1" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;utility&gt; // pair uchun
+using namespace std;
+
+int main() {
+    // vector&lt;T&gt; — dinamik massiv shabloni
+    vector&lt;int&gt; sonlar = {5, 3, 8, 1, 9};
+    vector&lt;string&gt; ismlar = {&quot;Ali&quot;, &quot;Vali&quot;, &quot;Sami&quot;};
+
+    // map&lt;K, V&gt; — kalit-qiymat juftligi shabloni
+    map&lt;string, int&gt; yoshlar;
+    yoshlar[&quot;Ali&quot;] = 20;
+    yoshlar[&quot;Vali&quot;] = 22;
+
+    // pair&lt;T1, T2&gt; — ikki qiymatli juftlik shabloni
+    pair&lt;string, double&gt; talaba = make_pair(&quot;Aziz&quot;, 4.5);
+    cout &lt;&lt; talaba.first &lt;&lt; &quot;: &quot; &lt;&lt; talaba.second &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="ec1340cd-edbe-47e7-ae4e-3497961dc3ab" class="">6.3. STL algoritmlari — funksiya shablonlariga misollar</h3></div><div style="display:contents" dir="auto"><p id="12239f1a-7722-49bf-bb06-cfccaf125129" class="">STL algoritmlari ham shablonlar asosida ishlaydi. Ular har qanday konteyner va har qanday tur bilan ishlash qobiliyatiga ega:</p></div><div style="display:contents" dir="auto"><pre id="6b8ddd36-0ff5-4de7-b319-42ad6008515a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; sonlar = {5, 3, 8, 1, 9, 2};
+
+    // sort — funksiya shabloni
+    sort(sonlar.begin(), sonlar.end());
+    // Natija: 1 2 3 5 8 9
+
+    // find — funksiya shabloni
+    auto natija = find(sonlar.begin(), sonlar.end(), 8);
+    if (natija != sonlar.end()) {
+        cout &lt;&lt; &quot;8 topildi!&quot; &lt;&lt; endl;
+    }
+
+    // count — funksiya shabloni
+    vector&lt;string&gt; mevalar = {&quot;olma&quot;, &quot;banan&quot;, &quot;olma&quot;, &quot;anor&quot;};
+    int soni = count(mevalar.begin(), mevalar.end(), &quot;olma&quot;);
+    cout &lt;&lt; &quot;Olma soni: &quot; &lt;&lt; soni &lt;&lt; endl; // 2
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="54faecaf-7f7c-41fb-afc2-fd4ccda247fc" class="">6.4. O&#x27;z shablon klassimizni STL uslubida yozish</h3></div><div style="display:contents" dir="auto"><p id="5f49bb47-8b48-4d20-acce-972c2cf11c99" class="">Endi biz STL dagi <code>vector</code> ga o&#x27;xshash soddalashtirilgan dinamik massivni o&#x27;zimiz yozamiz:</p></div><div style="display:contents" dir="auto"><pre id="4c5e5b96-3d26-49a3-978d-a4e666686607" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+class MiniVector {
+    T* data;
+    int hajm;     // joriy elementlar soni
+    int sigim;    // ajratilgan xotira sig&#x27;imi
+
+    void kengaytirish() {
+        sigim *= 2;
+        T* yangi = new T[sigim];
+        for (int i = 0; i &lt; hajm; i++) {
+            yangi[i] = data[i];
+        }
+        delete[] data;
+        data = yangi;
+    }
+
+public:
+    MiniVector() : hajm(0), sigim(4) {
+        data = new T[sigim];
+    }
+
+    ~MiniVector() {
+        delete[] data;
+    }
+
+    void push_back(const T&amp; element) {
+        if (hajm &gt;= sigim) kengaytirish();
+        data[hajm++] = element;
+    }
+
+    T&amp; operator[](int index) {
+        return data[index];
+    }
+
+    int size() const { return hajm; }
+
+    void chiqar() const {
+        cout &lt;&lt; &quot;[&quot;;
+        for (int i = 0; i &lt; hajm; i++) {
+            cout &lt;&lt; data[i];
+            if (i &lt; hajm - 1) cout &lt;&lt; &quot;, &quot;;
+        }
+        cout &lt;&lt; &quot;]&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    MiniVector&lt;int&gt; sonlar;
+    sonlar.push_back(10);
+    sonlar.push_back(20);
+    sonlar.push_back(30);
+    sonlar.push_back(40);
+    sonlar.push_back(50);  // sig&#x27;im avtomatik kengayadi
+    sonlar.chiqar();       // [10, 20, 30, 40, 50]
+
+    MiniVector&lt;string&gt; ismlar;
+    ismlar.push_back(&quot;Ali&quot;);
+    ismlar.push_back(&quot;Vali&quot;);
+    ismlar.chiqar();       // [Ali, Vali]
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><hr id="e1d4ebbb-6459-48d2-ae01-55a1762adc19"/></div><div style="display:contents" dir="auto"><h2 id="5420393f-6d14-443e-93f1-394f70f78395" class="">Amaliy loyiha</h2></div><div style="display:contents" dir="auto"><h3 id="92427714-7150-4dab-90e6-7799f8dc4f07" class="">7.1. <code>Stack&lt;T&gt;</code> — universal stek klassi</h3></div><div style="display:contents" dir="auto"><p id="f375a024-cee3-4f27-99cd-21424ca6d9b3" class="">Stek — bu LIFO (Last In, First Out — Oxirgi kirgan birinchi chiqadi) tamoyili asosida ishlaydigan ma&#x27;lumotlar tuzilmasi. Keling, uni shablon sinf sifatida yozamiz:</p></div><div style="display:contents" dir="auto"><pre id="b5e41c50-a3bd-4b95-a462-e7285ec5091a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;typename T, int MaxHajm = 100&gt;
+class Stack {
+    T elementlar[MaxHajm];
+    int tepa;  // stekning eng ustki elementi indeksi
+
+public:
+    Stack() : tepa(-1) {}
+
+    bool boshmi() const {
+        return tepa == -1;
+    }
+
+    bool tolganmi() const {
+        return tepa == MaxHajm - 1;
+    }
+
+    void push(const T&amp; element) {
+        if (tolganmi()) {
+            cout &lt;&lt; &quot;Xato: Stek to&#x27;lgan!&quot; &lt;&lt; endl;
+            return;
+        }
+        elementlar[++tepa] = element;
+    }
+
+    void pop() {
+        if (boshmi()) {
+            cout &lt;&lt; &quot;Xato: Stek bo&#x27;sh!&quot; &lt;&lt; endl;
+            return;
+        }
+        tepa--;
+    }
+
+    T top() const {
+        if (boshmi()) {
+            cout &lt;&lt; &quot;Xato: Stek bo&#x27;sh!&quot; &lt;&lt; endl;
+            return T(); // default qiymat
+        }
+        return elementlar[tepa];
+    }
+
+    int hajm() const {
+        return tepa + 1;
+    }
+
+    void chiqar() const {
+        cout &lt;&lt; &quot;Stek (&quot; &lt;&lt; hajm() &lt;&lt; &quot; ta): &quot;;
+        for (int i = tepa; i &gt;= 0; i--) {
+            cout &lt;&lt; elementlar[i];
+            if (i &gt; 0) cout &lt;&lt; &quot; | &quot;;
+        }
+        cout &lt;&lt; endl;
+    }
+};
+
+int main() {
+    cout &lt;&lt; &quot;=== int Stek ===&quot; &lt;&lt; endl;
+    Stack&lt;int, 5&gt; sonStek;
+    sonStek.push(10);
+    sonStek.push(20);
+    sonStek.push(30);
+    sonStek.chiqar();      // Stek (3 ta): 30 | 20 | 10
+    cout &lt;&lt; &quot;Tepa: &quot; &lt;&lt; sonStek.top() &lt;&lt; endl;  // 30
+    sonStek.pop();
+    sonStek.chiqar();      // Stek (2 ta): 20 | 10
+
+    cout &lt;&lt; &quot;\n=== string Stek ===&quot; &lt;&lt; endl;
+    Stack&lt;string&gt; satrStek;
+    satrStek.push(&quot;Salom&quot;);
+    satrStek.push(&quot;Dunyo&quot;);
+    satrStek.push(&quot;C++&quot;);
+    satrStek.chiqar();     // Stek (3 ta): C++ | Dunyo | Salom
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="9925b091-c665-46b1-991f-ebb9452d1149" class="">7.2. <code>Calculator&lt;T&gt;</code> — universal kalkulyator</h3></div><div style="display:contents" dir="auto"><p id="fe853a43-7995-437d-9a05-2672e5a539d1" class="">Turli sonli turlar bilan ishlaydigan kalkulyator sinfi:</p></div><div style="display:contents" dir="auto"><pre id="4f4a5c08-8219-457e-91ca-6e284a8483fa" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+class Calculator {
+    T natija;
+
+public:
+    Calculator() : natija(T()) {}
+    Calculator(T boshlangich) : natija(boshlangich) {}
+
+    Calculator&amp; qoshish(T qiymat) {
+        natija += qiymat;
+        return *this;  // zanjirli chaqiruv uchun
+    }
+
+    Calculator&amp; ayirish(T qiymat) {
+        natija -= qiymat;
+        return *this;
+    }
+
+    Calculator&amp; kopaytirish(T qiymat) {
+        natija *= qiymat;
+        return *this;
+    }
+
+    Calculator&amp; bolish(T qiymat) {
+        if (qiymat == T()) {
+            cout &lt;&lt; &quot;Xato: Nolga bo&#x27;lish mumkin emas!&quot; &lt;&lt; endl;
+            return *this;
+        }
+        natija /= qiymat;
+        return *this;
+    }
+
+    T olish() const {
+        return natija;
+    }
+
+    void tozalash() {
+        natija = T();
+    }
+
+    void chiqar() const {
+        cout &lt;&lt; &quot;Natija: &quot; &lt;&lt; natija &lt;&lt; endl;
+    }
+};
+
+int main() {
+    // int kalkulyator
+    Calculator&lt;int&gt; intCalc(100);
+    intCalc.qoshish(50).ayirish(30).kopaytirish(2);
+    intCalc.chiqar();  // Natija: 240
+
+    // double kalkulyator
+    Calculator&lt;double&gt; dblCalc(0);
+    dblCalc.qoshish(10.5).kopaytirish(3).ayirish(1.5);
+    dblCalc.chiqar();  // Natija: 30
+
+    // Nolga bo&#x27;lishni tekshirish
+    dblCalc.bolish(0);  // Xato: Nolga bo&#x27;lish mumkin emas!
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="bee23c90-3d7c-4a0c-b84b-4f114b824c57" class="">Bu loyihada <strong>zanjirli chaqiruv</strong> (method chaining) usuli qo&#x27;llangan: <code>qoshish(50).ayirish(30).kopaytirish(2)</code> — bu har bir metod <code>*this</code> ga reference qaytargani uchun ishlaydi.</p></div><div style="display:contents" dir="auto"><hr id="fba4ced1-efaa-4245-b215-96c190a80bfe"/></div><div style="display:contents" dir="auto"><h2 id="53f4f2b0-1e46-46e3-952d-fb26cb297f3d" class="">Xulosa va tavsiyalar</h2></div><div style="display:contents" dir="auto"><h3 id="d063d73f-55f6-420a-a625-9358323792e9" class="">8.1. Shablonlar qachon ishlatilishi kerak, qachon kerak emas</h3></div><div style="display:contents" dir="auto"><p id="1a55eb16-4bfe-407b-be41-ac02491196be" class=""><strong>Ishlating:</strong></p></div><div style="display:contents" dir="auto"><ul id="6790bd88-960b-4ba2-805c-1f37bafa91a8" class="bulleted-list"><li style="list-style-type:disc">Bir xil algoritmni turli ma&#x27;lumot turlari uchun yozishingiz kerak bo&#x27;lganda.</li></ul></div><div style="display:contents" dir="auto"><ul id="6568787c-0873-420d-a6db-8a1175790b41" class="bulleted-list"><li style="list-style-type:disc">Ma&#x27;lumotlar tuzilmalari (stek, navbat, bog&#x27;langan ro&#x27;yxat) yaratayotganda.</li></ul></div><div style="display:contents" dir="auto"><ul id="e03c0572-b4d9-45dc-b18b-da71f7c24538" class="bulleted-list"><li style="list-style-type:disc">Kutubxona yoki qayta ishlatiladigan komponentlar yozayotganda.</li></ul></div><div style="display:contents" dir="auto"><p id="2b9e0cda-9936-4c62-8a64-8ca155b5972f" class=""><strong>Ishlatmang:</strong></p></div><div style="display:contents" dir="auto"><ul id="24ab5fed-acd7-4012-bde8-218669820cf3" class="bulleted-list"><li style="list-style-type:disc">Faqat bitta tur bilan ishlash kerak bo&#x27;lganda (ortiqcha murakkablik).</li></ul></div><div style="display:contents" dir="auto"><ul id="c0bc7c06-f440-46f9-874a-a369426e327c" class="bulleted-list"><li style="list-style-type:disc">Xato xabarlarini tushunish qiyin bo&#x27;lib qolganda (shablon xatolari juda uzun bo&#x27;lishi mumkin).</li></ul></div><div style="display:contents" dir="auto"><ul id="d9c309f7-1a01-4454-b1b3-06b09e85f2ad" class="bulleted-list"><li style="list-style-type:disc">Kompilyatsiya vaqti muhim bo&#x27;lganda (ko&#x27;p shablonlar kompilyatsiyani sekinlashtiradi).</li></ul></div><div style="display:contents" dir="auto"><h3 id="06e84ef0-9706-4a06-96bf-728399841c61" class="">8.2. Funksiya vs Class shablonlari — qiyosiy jadval</h3></div><div style="display:contents" dir="ltr"><table id="70d0c146-9277-464b-8fff-a7bbd603430b" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="0a417fbc-84e8-425f-8728-e8b8a1f78ce3"><td id="_zci" class=""><strong>Xususiyat</strong></td><td id="PdAh" class=""><strong>Funksiya shabloni</strong></td><td id="&lt;hCF" class=""><strong>Class shabloni</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="3cd52d49-14bb-46fa-a4f1-3b01d4295210"><td id="_zci" class=""><strong>Nima uchun?</strong></td><td id="PdAh" class="">Bitta funksiyani umumlashtirish</td><td id="&lt;hCF" class="">Butun sinfni umumlashtirish</td></tr></div><div style="display:contents" dir="ltr"><tr id="f4298315-fdf3-470a-9656-b33d11a7595e"><td id="_zci" class=""><strong>Tip aniqlash</strong></td><td id="PdAh" class="">Avtomatik (argument deduction)</td><td id="&lt;hCF" class="">Aniq ko&#x27;rsatish kerak (C++17 dan oldin)</td></tr></div><div style="display:contents" dir="ltr"><tr id="ac88aec3-e705-4118-b080-275b250fe0ac"><td id="_zci" class=""><strong>Qisman ixtisoslashtirish</strong></td><td id="PdAh" class="">Mumkin emas</td><td id="&lt;hCF" class="">Mumkin</td></tr></div><div style="display:contents" dir="ltr"><tr id="935c03ce-eff9-4f97-9ff9-f3a1c179cb5b"><td id="_zci" class=""><strong>Default argumentlar</strong></td><td id="PdAh" class="">C++11 dan boshlab</td><td id="&lt;hCF" class="">Doim mavjud</td></tr></div><div style="display:contents" dir="ltr"><tr id="369e59d1-e8ca-4a5b-9c9b-053cfbc69c7b"><td id="_zci" class=""><strong>Misol (STL)</strong></td><td id="PdAh" class=""><code>sort()</code>, <code>find()</code>, <code>swap()</code></td><td id="&lt;hCF" class=""><code>vector&lt;T&gt;</code>, <code>map&lt;K,V&gt;</code>, <code>stack&lt;T&gt;</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="04802736-8770-417a-aaab-c563bf81fc4d" class="">8.3. Eng ko&#x27;p yo&#x27;l qo&#x27;yiladigan xatolar</h3></div><div style="display:contents" dir="auto"><ol type="1" id="c219df2f-078c-4e0e-8a53-55e585835ec3" class="numbered-list" start="1"><li><strong>Shablon kodini </strong><code><strong>.cpp</strong></code><strong> faylga qo&#x27;yish</strong> — linker xatosi kelib chiqadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2406f442-4bfb-4ba7-860d-b91350531629" class="numbered-list" start="2"><li><strong>Tip nomuvofiqligini e&#x27;tiborsiz qoldirish</strong> — <code>shablon(int, double)</code> kabi chaqiruvlar xato beradi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f366b3d0-ba6b-4bec-bb36-e0a73ed590c1" class="numbered-list" start="3"><li><strong>Default argument bo&#x27;lsa ham </strong><code><strong>&lt;&gt;</strong></code><strong> qavslarni unutish</strong> — <code>Bufer standart;</code> emas, <code>Bufer&lt;&gt; standart;</code> to&#x27;g&#x27;ri.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7a86e5a6-3e14-4d2f-a600-48f5d9b8aac5" class="numbered-list" start="4"><li><strong>Shablon xato xabarlaridan cho&#x27;chish</strong> — ularni oxiridan o&#x27;qish va &quot;required from here&quot; qatorini topish foydali.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="a183e851-0c72-4062-ad8e-84fa88b5174a" class="numbered-list" start="5"><li><code><strong>static</strong></code><strong> a&#x27;zolarning har bir instantsiyada alohida ekanini unutish</strong> — <code>Sinf&lt;int&gt;::soni</code> va <code>Sinf&lt;double&gt;::soni</code> bular ikki xil o&#x27;zgaruvchi.</li></ol></div><div style="display:contents" dir="auto"><h3 id="a2f02276-59fa-407c-b51f-0003a25d5676" class="">8.4. Mustaqil mashqlar</h3></div><div style="display:contents" dir="auto"><p id="d785a8cb-6013-434a-b764-aaef3e1bc51a" class=""><strong>1-mashq (oson):</strong> <code>minimum</code> va <code>maximum</code> shablonlarini yozing. Ularni <code>int</code>, <code>double</code>, <code>char</code> va <code>string</code> turlari bilan sinab ko&#x27;ring.</p></div><div style="display:contents" dir="auto"><p id="6d8e7808-d559-4b31-ac35-4f05f1fbcf5f" class=""><strong>2-mashq (o&#x27;rta):</strong> <code>Massiv&lt;T, N&gt;</code> shablon sinfini yarating. Unda <code>qoshish()</code>, <code>olish(index)</code>, <code>hajm()</code> va <code>chiqar()</code> metodlari bo&#x27;lsin. Non-type parametr <code>N</code> massiv sig&#x27;imini belgilasin.</p></div><div style="display:contents" dir="auto"><p id="075026cb-8732-4203-a017-a4e1c0884e00" class=""><strong>3-mashq (murakkab):</strong> <code>Dictionary&lt;K, V&gt;</code> shablon sinfini yarating — bu kalit-qiymat juftliklari to&#x27;plamidir. Unda <code>qoshish(kalit, qiymat)</code>, <code>qidirish(kalit)</code>, <code>ochirish(kalit)</code> va <code>chiqar()</code> metodlarini amalga oshiring.</p></div><div style="display:contents" dir="auto"><p id="11925cb0-7c0c-4ef8-a361-5f648f030dd3" class=""><strong>4-mashq (qo&#x27;shimcha):</strong> <code>Printer&lt;T&gt;</code> sinfini <code>vector&lt;T&gt;</code> uchun qisman ixtisoslashtirib, vektor elementlarini chiroyli formatda chop etadigan versiyasini yozing.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

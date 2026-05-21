@@ -1,0 +1,945 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Obyektga yo‘naltirilgan dasturlash tushunchasi. public, private modifikatorlari. Konstruktor va destruktor. </title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="338bf1d8-d31f-805b-8fc4-c6d075c3e891" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/window_green.svg"/></div><h1 class="page-title" dir="auto">Obyektga yo‘naltirilgan dasturlash tushunchasi. public, private modifikatorlari. Konstruktor va destruktor. </h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="338bf1d8-d31f-80d8-8adf-e052aa9fdbc9" class="block-color-blue">Obyektga Yo&#x27;naltirilgan Dasturlash (OOP) falsafasi va asosiy tushunchalar</h2></div><div style="display:contents" dir="auto"><h3 id="338bf1d8-d31f-8055-8f4d-d3d25f397d69" class="">1.1. OOP nima va u nima uchun kerak?</h3></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8059-9575-c6d385c763c1" class="">Dasturlashni o&#x27;rganishni boshlaganingizda, odatda kodni yuqoridan pastga qarab qadamma-qadam bajariladigan buyruqlar ketma-ketligi sifatida yozasiz. Bunga <strong>Protsedurali dasturlash</strong> deyiladi. Protsedurali yondashuvda asosiy e&#x27;tibor funksiyalarga (harakatlarga) qaratiladi, ma&#x27;lumotlar (o&#x27;zgaruvchilar) esa bu funksiyalardan alohida yashaydi.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-809d-9f69-e864f035c147" class="">Kichik dasturlar uchun bu juda yaxshi usul. Ammo dastur kattalashgani sari (masalan, yuzlab fayllar va minglab qator kodlardan iborat loyihalarda) ma&#x27;lumotlar va funksiyalarni alohida boshqarish qiyinlashib ketadi. Xatolar ko&#x27;payadi, kodni o&#x27;zgartirish esa azobga aylanadi.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8072-ac24-e98a6446e616" class="">Aynan shu muammoni hal qilish uchun <strong>Obyektga Yo&#x27;naltirilgan Dasturlash (Object-Oriented Programming - OOP)</strong> yuzaga kelgan. OOP — bu shunchaki yangi kod yozish usuli emas, balki muammoga butunlay yangicha qarash falsafasidir.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8033-bf2c-f12d0a49f402" class=""><strong>Protsedurali dasturlashdan asosiy farqi:</strong></p></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-807b-9d60-e2206943992c" class="bulleted-list"><li style="list-style-type:disc"><strong>Protsedurali dasturlashda:</strong> &quot;Dastur nima ish qilishi kerak?&quot; degan savol birinchi o&#x27;rinda turadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-80f8-b8d8-c3725ed55e87" class="bulleted-list"><li style="list-style-type:disc"><strong>OOP da:</strong> &quot;Dastur qanday obyektlar ustida ishlaydi va ular bir-biri bilan qanday aloqa qiladi?&quot; degan savol muhimroq.</li></ul></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8085-9e17-f53c3b053a26" class="">OOP da biz ma&#x27;lumotlar (xususiyatlar) va shu ma&#x27;lumotlar bilan ishlaydigan funksiyalarni (xatti-harakatlarni) bitta &quot;quti&quot; ichiga joylaymiz. Bu quti <strong>Obyekt</strong> deb ataladi. Zamonaviy dasturlashda (o&#x27;yinlar yaratish, yirik veb-tizimlar, mobil ilovalar) OOP eng asosiy standart hisoblanadi, chunki u kodni tartibli saqlash, qayta ishlatish va jamoa bo&#x27;lib ishlash imkonini beradi.</p></div><div style="display:contents" dir="auto"><h3 id="338bf1d8-d31f-808a-a2b0-f88c45b869e5" class="">1.2. Sinf (Class) va Obyekt (Object) tushunchalari</h3></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-80ea-8648-cc67802122e2" class="">OOP ning yuragi — bu Sinf va Obyekt tushunchalaridir. Ularning farqini tushunish OOP ni o&#x27;zlashtirishning eng muhim qadami hisoblanadi.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-80c0-ae91-db52014ac62f" class=""><strong>Sinf (Class) — bu Qolip (Chizma)</strong><br/>Tasavvur qiling, siz avtomobil zavodida muhandissiz. Avtomobilni yaratishdan oldin, uning chizmasini chizasiz. Chizmada mashinaning rangi qanday bo&#x27;lishi mumkinligi, motor hajmi, shuningdek, uning yurishi yoki to&#x27;xtashi kabi xususiyatlari yozilgan bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-8003-a470-cd4a5c430686" class="bulleted-list"><li style="list-style-type:disc">Sinf bu — xuddi shu chizma yoki qolip.</li></ul></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-803f-9bb8-c1e9c817aa4e" class="bulleted-list"><li style="list-style-type:disc">Sinf xotiradan (RAM) joy egallamaydi (chunki u faqat qog&#x27;ozdagi reja).</li></ul></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-80b1-93ea-dae3952b45a8" class="bulleted-list"><li style="list-style-type:disc">Sinf o&#x27;zida ikkita narsani saqlaydi: <strong>Atributlar</strong> (ma&#x27;lumotlar/o&#x27;zgaruvchilar) va <strong>Metodlar</strong> (funksiyalar/harakatlar).</li></ul></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-809c-9e3c-fc31d5a1a0ad" class=""><strong>Obyekt (Object) — bu nusxa (haqiqiy mahsulot)</strong><br/>Endi o&#x27;sha chizma asosida zavoddan haqiqiy mashinalar ishlab chiqarishni boshlaymiz. Biri qizil Tracker, ikkinchisi oq Cobalt bo&#x27;lishi mumkin. Chizma bitta, lekin undan chiqqan mashinalar ko&#x27;p va har xil.</p></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-80a4-8397-c7d6d123efc7" class="bulleted-list"><li style="list-style-type:disc">Obyekt — bu sinf asosida yaratilgan haqiqiy nusxa.</li></ul></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-807a-bf7c-c4d0078ea1fe" class="bulleted-list"><li style="list-style-type:disc">Obyekt kompyuter xotirasidan aniq joy egallaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-80e4-b801-f253c13183e6" class="bulleted-list"><li style="list-style-type:disc">Dastur ishlashi davomida biz asosan sinflar bilan emas, obyektlar bilan ishlaymiz.</li></ul></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-80d6-882a-fb89f7822b54" class="">Sinfni aniqlash uchun <code>class</code> kalit so‘zidan foydalaniladi va undan keyin sinf nomi yoziladi:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="338bf1d8-d31f-8096-be74-ed38d14c7816" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class sinf_nomi
+{
+// sinf komponentlari
+};</code></pre></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-80e1-ab18-df00055fff94" class="">Sinf nomidan keyin jingalak qavslar ichida sinf komponentlari joylashadi. E’tibor berish kerakki, yopuvchi jingalak qavsdan keyin <strong>nuqta-vergul (</strong><code><strong>;</strong></code><strong>) qo‘yiladi</strong>.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8087-a582-c87a174bf269" class="">Masalan, eng sodda sinfni aniqlaymiz:</p></div><div style="display:contents" dir="auto"><pre id="338bf1d8-d31f-8094-be73-fc93be4d8031" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Person
+{
+
+};
+
+int main()
+{
+    Person person;
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="338bf1d8-d31f-800e-bf12-fc9a3db03798" class="">1.3. Sinf a&#x27;zolari: atributlar va metodlar</h3></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8002-a25f-d4a935878161" class="">Har qanday sinf o&#x27;z ichida ikkita asosiy qismni birlashtiradi. Bular obyektning qanday tuzilganligini va nima qila olishini belgilab beradi.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8090-9285-ec348b78a8b9" class=""><strong>1. Atributlar (o&#x27;zgaruvchilar)</strong>.<br/>Atributlar — bu obyektning xususiyatlari yoki holatini bildiruvchi ma&#x27;lumotlar. Ular oddiy o&#x27;zgaruvchilarga o&#x27;xshaydi, lekin faqat shu sinf ichida yashaydi. Masalan, C++ da mashina obyekti uchun atributlar uning rangi, rusumi yoki yoqilg&#x27;i miqdori bo&#x27;lishi mumkin. Dasturlashda bularni ma&#x27;lumotlar a&#x27;zolari deb ham ataymiz.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8097-9544-e6a4d9c5de3c" class=""><strong>2. Metodlar (funksiyalar)</strong>.<br/>Metodlar — bu obyekt bajara oladigan xatti-harakatlar yoki amallar. Ular ham oddiy funksiya, faqat sinf ichida yoziladi va o&#x27;sha sinfning atributlari bilan to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri ishlay oladi. Masalan, mashina obyekti uchun yurish yoki to&#x27;xtash kabi metodlar bo&#x27;lishi mumkin. C++ tilida bu funksiyalar sinf a&#x27;zosi bo&#x27;lgan funksiyalar deb yuritiladi.</p></div><div style="display:contents" dir="auto"><h3 id="338bf1d8-d31f-8048-a2ff-ed5579af347c" class="">C++ da sinf va obyekt yaratish (sodda misol)</h3></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-804c-b675-e4c5e9af081f" class="">Keling, yuqoridagi nazariyani talabalar ro&#x27;yxatini yurituvchi dastur misolida ko&#x27;rib chiqamiz. Buning uchun <code>Talaba</code> nomli sinf yaratamiz.</p></div><div style="display:contents" dir="auto"><pre id="338bf1d8-d31f-80b6-8ec4-c9d29699d68b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+// 1. Sinf (Qolip) yaratish
+class Talaba {
+public: // Ruxsat berish modifikatori (hamma joydan murojaat qilish mumkin)
+    
+    // Atributlar (Obyektning xususiyatlari)
+    string ism;
+    int yosh;
+    double ball;
+
+    // Metodlar (Obyektning xatti-harakatlari)
+    void salomlashish() {
+        cout &lt;&lt; &quot;Salom, mening ismim &quot; &lt;&lt; ism &lt;&lt; &quot; va men &quot; &lt;&lt; yosh &lt;&lt; &quot; yoshdaman.&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    // 2. Obyekt yaratish (Nusxa olish)
+    Talaba talaba1; 
+    
+    // Obyektning xususiyatlariga qiymat berish
+    talaba1.ism = &quot;Aziz&quot;;
+    talaba1.yosh = 20;
+    talaba1.ball = 85.5;
+
+    // Yana bir obyekt yaratish
+    Talaba talaba2;
+    talaba2.ism = &quot;Malika&quot;;
+    talaba2.yosh = 19;
+    talaba2.ball = 90.0;
+
+    // Obyektlarning metodlarini chaqirish
+    talaba1.salomlashish(); // Natija: Salom, mening ismim Aziz va men 20 yoshdaman.
+    talaba2.salomlashish(); // Natija: Salom, mening ismim Malika va men 19 yoshdaman.
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8088-bea6-fc6d5fdf58a6" class=""><strong>Koddagi muhim izohlar:</strong></p></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-803d-85a7-d308b4886e3d" class="bulleted-list"><li style="list-style-type:disc"><code>class</code> kalit so&#x27;zi yordamida sinf e&#x27;lon qilinadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-80f7-b1b7-fd288aab41a5" class="bulleted-list"><li style="list-style-type:disc">Sinf tanasi yopilgandan keyin nuqtali vergul (<code>;</code>) qo&#x27;yilishi shart. Bu C++ da ko&#x27;p uchraydigan xatolardan biridir.</li></ul></div><div style="display:contents" dir="auto"><ul id="338bf1d8-d31f-80a7-877d-d4bb7ced1df7" class="bulleted-list"><li style="list-style-type:disc">Obyektning ma&#x27;lumotlariga yoki funksiyalariga murojaat qilish uchun nuqta (<code>.</code>) operatoridan foydalanamiz (masalan, <code>talaba1.ism</code>).</li></ul></div><div style="display:contents" dir="auto"><h3 id="338bf1d8-d31f-80ae-8487-db32d6ed8f51" class="">1.4. Ma&#x27;lumotlarni himoyalash (Inkapsulyatsiyaga qisqacha nazar)</h3></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8099-a07e-fde1db90c4a5" class="">Yuqoridagi misolda biz <code>public:</code> degan yozuvdan foydalandik. Bu degani, obyektdagi ma&#x27;lumotlarni (masalan ism yoki yoshni) dasturning istalgan joyidan turib to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri o&#x27;zgartirish mumkin.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8065-abe1-faada3c20aa0" class="">Lekin real dasturlarda bu xavfli! Kimdir xatolik bilan <code>talaba1.yosh = -5;</code> deb manfiy yosh kiritib qo&#x27;yishi mumkin. Bunday mantiqiy xatolarning oldini olish uchun OOP da <strong>Inkapsulyatsiya</strong> tushunchasi mavjud. Uning yordamida biz ma&#x27;lumotlarni yashirib qo&#x27;yamiz (<code>private</code>) va ularga faqat maxsus funksiyalar (Getter va Setter&#x27;lar) orqaligina xavfsiz murojaat qilishga ruxsat beramiz. Bu haqida alohida bobda batafsil to&#x27;xtalib o&#x27;tamiz, hozircha esa asosiy e&#x27;tiborni obyektlar qanday ishlashiga qaratamiz.</p></div><div style="display:contents" dir="auto"><h2 id="338bf1d8-d31f-80da-a21d-e60faa393407" class="block-color-blue">Obyektning hayot sikli: Konstruktor, Destruktor va <code>this</code> ko&#x27;rsatkichi</h2></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-80fe-975a-c958a5f5fd29" class="">Oldingi bobda biz obyektni qanday yaratishni o&#x27;rgandik. Lekin tasavvur qiling, zavoddan yangi mashina chiqdi. Uni haydashdan oldin unga raqam taqish, rangini belgilash va motoriga moy quyish kerak. Bularni zavodning o&#x27;zidayoq, mashina &quot;tug&#x27;ilgan&quot; zahoti qilish ancha qulay emasmi?</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-808f-9dcf-eef634c28647" class="">OOP da bu jarayon <strong>Konstruktorlar</strong> yordamida amalga oshiriladi. Har bir obyektning o&#x27;z yashash davri (hayot sikli) bor: u tug&#x27;iladi (xotiradan joy oladi) va dastur ishlashni to&#x27;xtatganda o&#x27;ladi (xotiradan o&#x27;chiriladi).</p></div><div style="display:contents" dir="auto"><h3 id="304bf1d8-d31f-8091-a898-d1274b76994e" class="">2.1. Konstruktor nima va u oddiy funksiyadan qanday farq qiladi?</h3></div><div style="display:contents" dir="auto"><p id="69cdb7c2-1ce9-4bf1-97fb-64ff46c5acae" class=""><strong>Konstruktor</strong> — bu obyekt yaratilayotgan vaqtda avtomatik ravishda ishga tushadigan va obyektning boshlang&#x27;ich holatini sozlab beradigan maxsus funksiyadir.</p></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-8092-a9c9-fc1c3240534d" class="">O&#x27;rganuvchilar ko&#x27;pincha &quot;Nima uchun oddiy funksiya bilan ham qiymat bersa bo&#x27;ladi-ku?&quot; deb so&#x27;rashadi. Keling, farqlarni jadval ko&#x27;rinishida ko&#x27;ramiz:</p></div><div style="display:contents" dir="ltr"><table id="304bf1d8-d31f-8057-bb3d-faaa9d53b293" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="304bf1d8-d31f-80d2-ab7a-c306f2d3db55"><td id="G=cw" class=""><strong>Xususiyat</strong></td><td id="_XKj" class=""><strong>Konstruktor</strong></td><td id="wczJ" class="" style="width:289px"><strong>Oddiy funksiya (Metod)</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="304bf1d8-d31f-80de-a676-f1efbf994e6e"><td id="G=cw" class=""><strong>Nomi</strong></td><td id="_XKj" class="">Har doim <strong>klass nomi</strong> bilan bir xil bo&#x27;ladi.</td><td id="wczJ" class="" style="width:289px">Ixtiyoriy nom berish mumkin (<code>print</code>, <code>calculate</code>).</td></tr></div><div style="display:contents" dir="ltr"><tr id="304bf1d8-d31f-8022-b57c-c58b1428411e"><td id="G=cw" class=""><strong>Qaytaruvchi qiymati</strong></td><td id="_XKj" class="">Hech qanday qiymat qaytarmaydi (hatto <code>void</code> ham yozilmaydi).</td><td id="wczJ" class="" style="width:289px">Albatta turi bo&#x27;lishi kerak (<code>int</code>, <code>void</code>, <code>double</code>).</td></tr></div><div style="display:contents" dir="ltr"><tr id="304bf1d8-d31f-807b-b4a2-c20a0572ecf9"><td id="G=cw" class=""><strong>Chaqirilishi</strong></td><td id="_XKj" class="">Obyekt yaratilgan zahoti <strong>avtomatik</strong> chaqiriladi.</td><td id="wczJ" class="" style="width:289px">Obyekt nomi orqali <strong>qo&#x27;lda</strong> chaqiriladi (<code>obj.func()</code>).</td></tr></div><div style="display:contents" dir="ltr"><tr id="304bf1d8-d31f-80f8-9b05-caf516f0ec5a"><td id="G=cw" class=""><strong>Maqsadi</strong></td><td id="_XKj" class="">Obyektni initsializatsiya qilish (tayyorlash).</td><td id="wczJ" class="" style="width:289px">Ma&#x27;lum bir amalni bajarish.</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-80a8-9bfe-cc4b694fee65" class=""><strong>Kod misolida tushuntirish.</strong></p></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-803f-a182-c93f0ab49ccf" class="">Keling, oddiy funksiya va konstruktorni solishtiramiz:</p></div><div style="display:contents" dir="auto"><pre id="304bf1d8-d31f-802e-a8b5-f798667db70e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Robot {
+public:
+    string name;
+
+    // 1. KONSTRUKTOR
+    // Nomi klass bilan bir xil, qaytaruvchi turi yo&#x27;q
+    Robot() {
+        name = &quot;Noma&#x27;lum Robot&quot;;
+        cout &lt;&lt; &quot;Konstruktor ishladi! Robot yaratildi.&quot; &lt;&lt; endl;
+    }
+
+    // 2. ODDIY FUNKSIYA
+    void sayHello() {
+        cout &lt;&lt; &quot;Salom, mening ismim &quot; &lt;&lt; name &lt;&lt; endl;
+    }
+};
+
+int main() {
+    // Obyekt yaratilgan zahoti konstruktor o&#x27;zi ishga tushadi
+    Robot bot1; 
+
+    // Oddiy funksiyani esa o&#x27;zimiz chaqirishimiz shart
+    bot1.sayHello(); 
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="304bf1d8-d31f-80b5-980f-c581e3736f07"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-80c2-891d-f1608f2fcf00" class="">Konstruktor — bu obyektning &quot;tug&#x27;ilish&quot; jarayoni. Inson tug&#x27;ilganda unga ism berilishi kabi, obyekt yaratilganda unga boshlang&#x27;ich ma&#x27;lumotlarni berish konstruktorning vazifasidir.</p></div></div></figure></div><div style="display:contents" dir="auto"><h3 id="304bf1d8-d31f-80cc-b1fe-c73825f45338" class="">2.2. Default (standart) konstruktor nima va u qachon avtomatik yaratiladi?</h3></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-8029-a3c3-ea22a2a23353" class=""><strong>Default konstruktor</strong> — bu hech qanday argument (parametr) qabul qilmaydigan konstruktordir. Uning asosiy vazifasi obyektni &quot;shunchaki&quot; yaratishdir.</p></div><div style="display:contents" dir="auto"><p id="3796adc5-e8de-443d-9b67-fba3593b7584" class="">C++ ning o&#x27;ziga xos qoidasi bor: Agar siz klass ichida <strong>umuman konstruktor yozmasangiz</strong>, kompilyator siz uchun orqa fonda bitta bo&#x27;sh va ko&#x27;rinmas konstruktor yaratib beradi.</p></div><div style="display:contents" dir="auto"><p id="68a62018-f5fa-4ed9-a6a6-0d26c804fc0f" class="">Agar siz klass ichida <strong>o&#x27;zingizning birorta konstruktoringizni</strong> (masalan, parametr qabul qiladigan konstruktor) yozsangiz, C++: <em>&quot;Ha, sen o&#x27;zing boshqarishni boshlading, endi men senga yordam bermayman&quot;</em>, — deydi va haligi avtomatik yaratilgan standart konstruktorni <strong>o&#x27;chirib tashlaydi</strong>.</p></div><div style="display:contents" dir="auto"><p id="93ef91c7-b21f-405a-ab67-5dfd10a17300" class=""><strong>Keling, xato misolida ko&#x27;ramiz:</strong></p></div><div style="display:contents" dir="auto"><pre id="304bf1d8-d31f-8058-b512-c0ede8d529d9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Telefon {
+public:
+    string model;
+
+    // Biz o&#x27;zimiz parametrli konstruktor yozdik
+    Telefon(string m) {
+        model = m;
+    }
+};
+
+int main() {
+    Telefon t1(&quot;iPhone 15&quot;); // Bu ishlaydi!
+    
+     Telefon t2; // XATO:
+    // Bu ishlamaydi! Chunki biz konstruktor yozganimiz zahoti, 
+    // argumentlarsiz ishlaydigan standart konstruktor yo&#x27;qolib qoldi.
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="304bf1d8-d31f-80a7-b9e3-f530129ff7dd" class="">Agar bizga ikkalasi ham kerak bo&#x27;lsa-chi?</h3></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-804b-85f4-c53ac1cfd89b" class="">Agar biz ham parametrli (<code>iPhone 15</code> bilan yaratish), ham oddiy (<code>t2</code> kabi bo&#x27;sh yaratish) usuldan foydalanmoqchi bo&#x27;lsak, ikkala konstruktorni ham o&#x27;zimiz yozishimiz kerak:</p></div><div style="display:contents" dir="auto"><pre id="304bf1d8-d31f-807e-8706-e950da2e23d1" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Telefon {
+public:
+    string model;
+
+    // 1. O&#x27;zimiz yozgan standart konstruktor
+    Telefon() {
+        model = &quot;Noma&#x27;lum&quot;;
+    }
+
+    // 2. Parametrli konstruktor
+    Telefon(string m) {
+        model = m;
+    }
+};</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="304bf1d8-d31f-80ad-b92e-dd10ea41e068"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-803a-a931-c3185c44dd6b" class="bulleted-list"><li style="list-style-type:disc"><strong>Hech narsa yozmasangiz:</strong> C++ standart konstruktorni o&#x27;zi yaratadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-80db-ba07-d60700784866" class="bulleted-list"><li style="list-style-type:disc"><strong>Bitta bo&#x27;lsa ham parametrli konstruktor yozsangiz:</strong> C++ &quot;sehrli yordamchi&quot;ni olib qo&#x27;yadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-8034-982d-f42b68c471f3" class="bulleted-list"><li style="list-style-type:disc"><strong>Oqibati:</strong> Agar parametrli konstruktor yozgan bo&#x27;lsangiz-u, lekin obyektni bo&#x27;sh yaratmoqchi bo&#x27;lsangiz (<code>Telefon t2;</code>), xatolik yuz beradi.</li></ul></div></div></figure></div><div style="display:contents" dir="auto"><h3 id="304bf1d8-d31f-8049-8f65-e4b2254e9826" class="block-color-default">2.3. Constructor Overloading — konstruktorlarni qayta yuklash</h3></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-80bf-979d-c4ec5a668dca" class="">Bitta klass ichida nomi bir xil (klass nomi bilan bir xil), lekin qabul qiladigan ma&#x27;lumotlari (parametrlari) soni yoki turi har xil bo&#x27;lgan bir nechta konstruktor yozishga <strong>konstruktorlarni qayta yuklash</strong> deyiladi.</p></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-8006-8cc3-f2f1a6d185dd" class=""><strong>Nima uchun bu foydali? (Hayotiy misol)</strong></p></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-80e4-a19a-e1a9147d09fd" class="">Tasavvur qiling, siz biror saytdan ro&#x27;yxatdan o&#x27;tyapsiz.</p></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-8094-908a-ee6981197797" class="bulleted-list"><li style="list-style-type:disc"><strong>1-holat:</strong> Siz barcha ma&#x27;lumotlarni (ism, familiya, telefon) to&#x27;liq kiritasiz.</li></ul></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-807a-93df-c3491890c58d" class="bulleted-list"><li style="list-style-type:disc"><strong>2-holat:</strong> Siz faqat ismingizni kiritasiz, qolganini keyin to&#x27;ldirmoqchisiz.</li></ul></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-80d8-ad68-e7f881867b30" class="bulleted-list"><li style="list-style-type:disc"><strong>3-holat:</strong> Siz &quot;Google orqali kirish&quot;ni bosasiz va tizim sizga vaqtincha &quot;Mehmon&quot; deb nom beradi.</li></ul></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-801f-b28e-cd7d4e6a50c2" class="">Agar dasturchi har bir holat uchun alohida konstruktor yozgan bo&#x27;lsa, obyektni xohlagan usulda yaratish mumkin bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><h3 id="304bf1d8-d31f-8065-8954-fe307963c393" class="">Kod misolida ko&#x27;ramiz</h3></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-80ee-8fc8-fded0831ac1a" class="">Keling, <code>Avtomobil</code> klassini yaratamiz:</p></div><div style="display:contents" dir="auto"><pre id="304bf1d8-d31f-80f7-bde1-f2b0eee9237f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Avtomobil {
+public:
+    string model;
+    int yil;
+
+    // 1-konstruktor: Hech qanday ma&#x27;lumot berilmasa ishlaydi
+    Avtomobil() {
+        model = &quot;Noma&#x27;lum model&quot;;
+        yil = 2024;
+    }
+
+    // 2-konstruktor: Faqat model berilsa ishlaydi
+    Avtomobil(string m) {
+        model = m;
+        yil = 2024;
+    }
+
+    // 3-konstruktor: Ham model, ham yil berilsa ishlaydi
+    Avtomobil(string m, int y) {
+        model = m;
+        yil = y;
+    }
+};
+
+int main() {
+    Avtomobil moshina1;              // 1-konstruktor ishladi
+    Avtomobil moshina2(&quot;Tesla&quot;);     // 2-konstruktor ishladi
+    Avtomobil moshina3(&quot;BMW&quot;, 2022); // 3-konstruktor ishladi
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="304bf1d8-d31f-8034-9187-f58369a71264"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-8027-bdab-f8647e465d6e" class="bulleted-list"><li style="list-style-type:disc"><strong>Moslashuvchanlik:</strong> Obyektni har xil vaziyatlarda yaratish imkonini beradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-805d-b2c0-c7396ca04b58" class="bulleted-list"><li style="list-style-type:disc"><strong>Qoida:</strong> Konstruktorlar bir-biridan parametrlari <strong>soni</strong> yoki <strong>turi</strong> bilan farq qilishi shart. Masalan, ikkita <code>Avtomobil(string m)</code> yozib bo&#x27;lmaydi, chunki kompyuter qaysi birini ishlatishni bilmay qoladi.</li></ul></div></div></figure></div><div style="display:contents" dir="auto"><h3 id="304bf1d8-d31f-80df-97ec-e49c42a30013" class="block-color-default">2.4. Initializer list (initsializatsiya ro&#x27;yxati)</h3></div><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-802a-b9de-f307901ce592" class="">Oddiy usulda biz konstruktor qavslari ichida <code>{ }</code> amallarni bajaramiz. <strong>Initializer listda</strong> esa qavsdan oldin <code>:</code> (ikki nuqta) qo&#x27;yiladi va o&#x27;zgaruvchilar ro&#x27;yxati keltiriladi.</p></div><div style="display:contents" dir="auto"><p id="2b1bab09-4601-4e6a-870e-c91465ae8d91" class=""><strong>Taqqoslash:</strong></p></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-802b-8127-f2e8da3a9bf2" class="bulleted-list"><li style="list-style-type:disc"><strong>Oddiy usul (Assignment):</strong><div style="display:contents" dir="auto"><pre id="304bf1d8-d31f-80fe-acc3-fbe4585c0dff" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Student(string n, int a) {
+    name = n;
+    age = a;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-8040-8136-eae3ef7e029f" class="bulleted-list"><li style="list-style-type:disc"><strong>Initializer list usuli:</strong><div style="display:contents" dir="auto"><pre id="304bf1d8-d31f-80d2-b5dc-ec937244a06b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Student(string n, int a) : name(n), age(a) {
+    // Konstruktor tanasi bo&#x27;sh qolishi mumkin
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="304bf1d8-d31f-80ff-842b-e24df7ce3f2b" class="">Nima uchun bu usul yaxshiroq? (Afzalliklari)</h3></div><div style="display:contents" dir="auto"><ol type="1" id="304bf1d8-d31f-80da-9145-ec0878d155ae" class="numbered-list" start="1"><li><strong>Tezlik va samaradorlik:</strong><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-80cc-a858-f4eec109dfcb" class="bulleted-list"><li style="list-style-type:disc"><strong>Oddiy usulda:</strong> Avval o&#x27;zgaruvchi yaratiladi (default qiymat bilan), keyin unga yangi qiymat yuklanadi (bu ikki bosqichli ish).</li></ul></div><div style="display:contents" dir="auto"><ul id="304bf1d8-d31f-8033-adcf-fe50a21f98d4" class="bulleted-list"><li style="list-style-type:disc"><strong>Initializer listda:</strong> O&#x27;zgaruvchi yaratilayotgan vaqtning o&#x27;zidayoq unga qiymat beriladi (bir bosqichli ish). Bu ayniqsa katta hajmdagi ma&#x27;lumotlar bilan ishlaganda dasturni tezlashtiradi.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="304bf1d8-d31f-8000-8b0e-f571cf574900" class="numbered-list" start="2"><li><code><strong>const</strong></code><strong> va </strong><code><strong>reference</strong></code><strong> (&amp;) o&#x27;zgaruvchilar:</strong></li></ol></div><div style="display:contents" dir="auto"><p id="0c51619c-3204-4c0a-a52f-a59d0c84919f" class="">C++ da <code>const</code> (o&#x27;zgarmas) yoki reference turidagi o&#x27;zgaruvchilarni yaratgandan keyin ularga qiymat berib bo&#x27;lmaydi. Ularni <strong>faqat</strong> yaratilayotgan vaqtda (ya&#x27;ni Initializer list orqali) initsializatsiya qilish shart.</p></div><div style="display:contents" dir="auto"><pre id="304bf1d8-d31f-802f-96af-daadc4604628" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class MyClass {
+    const int id;
+public:
+    // BU TO&#x27;G&#x27;RI:
+    MyClass(int i) : id(i) {} 
+
+    /* BU XATO:
+    MyClass(int i) {
+        id = i; // Xatolik! const o&#x27;zgaruvchini o&#x27;zgartirib bo&#x27;lmaydi.
+    } */
+};</code></pre></div><div style="display:contents" dir="auto"><ol type="1" id="304bf1d8-d31f-8017-b548-d09eb684df77" class="numbered-list" start="3"><li><strong>Ota klass konstruktorlarini chaqirish:</strong></li></ol></div><div style="display:contents" dir="auto"><p id="a0f214a1-ccd4-489d-9249-ccb690332cb0" class="">Keyinchalik &quot;Merosxo&#x27;rlik&quot; (Inheritance) mavzusini o&#x27;rganganingizda, ota klass konstruktoriga ma&#x27;lumot yuborish uchun faqat shu usuldan foydalanasiz.</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="304bf1d8-d31f-80cb-a7ca-fee6c739587f"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="304bf1d8-d31f-80fe-8749-ca351c7ddb68" class=""><strong>Initializer list</strong> — bu o&#x27;zgaruvchilarni &quot;tug&#x27;ilmasidan oldin&quot; kiyintirishga o&#x27;xshaydi. Oddiy usul esa &quot;tug&#x27;ilgandan keyin&quot; kiyintirishdir. C++ da har doim birinchi usul (Initializer list) tavsiya etiladi.</p></div></div></figure></div><div style="display:contents" dir="auto"><h3 id="338bf1d8-d31f-800a-aa8b-c915759cf0eb" class="">2.5. <code>this</code> ko&#x27;rsatkichi (&quot;Men o&#x27;zim&quot;)</h3></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8019-a458-e428b2ebeb3b" class="">Yuqoridagi parametrli konstruktorda e&#x27;tibor bersangiz, parametr nomlarini <code>yangiIsm</code>, <code>yangiYosh</code> deb oldik. Lekin haqiqiy loyihalarda parametr nomi va atribut nomi bir xil bo&#x27;lishi kodni o&#x27;qishni osonlashtiradi. Ammo, quyidagicha yozsak kompyuter chalg&#x27;ib qoladi:</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-80c4-851b-dc3fc935db8f" class=""><code>ism = ism;</code> // Qaysi biri sinfga tegishli, qaysi biri parametrga?</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-805d-9b60-f88284707810" class="">Shu yerda sahnaga <code><strong>this</strong></code><strong> ko&#x27;rsatkichi</strong> chiqadi. <code>this</code> ingliz tilidan tarjima qilganda &quot;bu&quot; degan ma&#x27;noni anglatadi. Dasturlashda esa <code>this</code> — <strong>obyektning o&#x27;z-o&#x27;ziga murojaat qilish usuli.</strong> <code>this-&gt;ism</code> yozuvi orqali biz kompyuterga: <em>&quot;Menga tashqaridan kelgan parametrni emas, aynan shu obyektning o&#x27;ziga tegishli bo&#x27;lgan ismni ber&quot;</em>, degan bo&#x27;lamiz.</p></div><div style="display:contents" dir="auto"><pre id="338bf1d8-d31f-80bf-914f-c5c565109c8f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// this yordamida yozilgan professional parametrli konstruktor
+    Talaba(string ism, int yosh) {
+        this-&gt;ism = ism;   // this-&gt;ism bu obyektning atributi
+        this-&gt;yosh = yosh;
+    </code></pre></div><div style="display:contents" dir="auto"><h3 id="338bf1d8-d31f-80f1-9dc4-f266f80bee34" class="">2.6. Destruktor (obyektning o&#x27;lishi)</h3></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8081-8b5d-e86e16b23ec4" class="">Agar konstruktor obyekt tug&#x27;ilganda ishlasa, <strong>Destruktor</strong> obyekt o&#x27;z ishini tugatib, xotiradan o&#x27;chib ketayotganda ishlaydigan eng oxirgi funksiyadir.</p></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8066-955b-f871161682c5" class=""><strong>Destruktorning qoidalari:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="338bf1d8-d31f-80cf-b9c5-ff98006b366c" class="numbered-list" start="1"><li>Nomi sinf nomi bilan bir xil bo&#x27;ladi, faqat oldiga tilda (<code>~</code>) belgisi qo&#x27;yiladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="338bf1d8-d31f-809a-8224-f580771e6033" class="numbered-list" start="2"><li>Parametr qabul qilmaydi va qiymat qaytarmaydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="338bf1d8-d31f-8007-af80-d320e17d3af3" class="numbered-list" start="3"><li>Sinfda faqat bitta destruktor bo&#x27;lishi mumkin.</li></ol></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8038-ac29-c7ed739b9cf7" class="">Hozirgi bosqichda yozayotgan sodda dasturlarimizda destruktorning o&#x27;rni unchalik bilinmaydi. Ammo kelajakda kompyuterning operativ xotirasi (<code>new</code> va <code>delete</code> operatorlari orqali) bilan dinamik ishlaganingizda, obyekt &quot;o&#x27;layotganda&quot; u egallab turgan xotirani tozalab ketish uchun destruktor suv va havodek zarur bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><h3 id="338bf1d8-d31f-802e-b7e7-e3f9d26b47c8" class="">2.7. Umumiy amaliy mashq: </h3></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-8099-84a8-d4773503ea10" class="">Keling, o&#x27;rganganlarimizni bitta to&#x27;liq va ixcham kodda birlashtiramiz</p></div><div style="display:contents" dir="auto"><pre id="338bf1d8-d31f-803b-bda1-cb8cfee3316f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+class Mashina {
+public:
+    string rusumi;
+    int yili;
+
+    // Parametrli Konstruktor (this ko&#x27;rsatkichi bilan)
+    Mashina(string rusumi, int yili) {
+        this-&gt;rusumi = rusumi;
+        this-&gt;yili = yili;
+        cout &lt;&lt; &quot;[+] &quot; &lt;&lt; this-&gt;rusumi &lt;&lt; &quot; obyekti yaratildi .&quot; &lt;&lt; endl;
+    }
+
+    // Obyektning xatti-harakati (Metod)
+    void malumot() {
+        cout &lt;&lt; &quot;Mashina: &quot; &lt;&lt; rusumi &lt;&lt; &quot;, Ishlab chiqarilgan yili: &quot; &lt;&lt; yili &lt;&lt; endl;
+    }
+
+    // Destruktor
+    ~Mashina() {
+        cout &lt;&lt; &quot;[-] &quot; &lt;&lt; rusumi &lt;&lt; &quot; obyekti o&#x27;chirildi (Xotira tozalandi).&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    cout &lt;&lt; &quot;--- Dastur boshlandi ---&quot; &lt;&lt; endl;
+    
+    // Blok ichida obyekt yaratamiz, blok tugashi bilan u o&#x27;chib ketadi
+    {
+        Mashina m1(&quot;Malibu&quot;, 2023);
+        m1.malumot();
+    } // Shu yerda m1 o&#x27;z umrini tugatadi va Destruktor avtomatik chaqiriladi
+
+    cout &lt;&lt; &quot;--- Dastur tugadi ---&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="338bf1d8-d31f-80e3-8f4d-fdf163da6b09" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

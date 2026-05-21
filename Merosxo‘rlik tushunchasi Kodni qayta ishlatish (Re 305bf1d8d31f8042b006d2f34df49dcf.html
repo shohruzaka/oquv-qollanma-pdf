@@ -1,0 +1,929 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Merosxo‘rlik tushunchasi. Kodni qayta ishlatish (Reusability).</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="305bf1d8-d31f-8042-b006-d2f34df49dcf" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/gears_green.svg"/></div><h1 class="page-title" dir="auto">Merosxo‘rlik tushunchasi. Kodni qayta ishlatish (Reusability).</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="325bf1d8-d31f-8065-a3c5-c9ebe2a695ef" class="block-color-blue">Merosxo&#x27;rlik tushunchasi</h2></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8039-844f-f9e0523fe2f2" class="">C++ dasturlash tilida <strong>merosxo&#x27;rlik (inheritance)</strong> — bu <strong>bir klassning boshqa klassning xususiyatlari va metodlarini o&#x27;zlashtirishi</strong> imkonini beradigan mexanizm hisoblanadi. OOP (Object Oriented Programming) ning asosiy tamoyillaridan biri bo&#x27;lib, u <strong>kodni qayta ishlatish (code reuse)</strong> va <strong>klasslar o&#x27;rtasida ierarxiya yaratish</strong> imkonini beradi.</p></div><div style="display:contents" dir="auto"><p id="7787e011-ea06-44e0-8b5e-d828bbb65105" class="">Oddiy qilib aytganda, yangi klass yaratishda hamma narsani boshidan yozish shart emas. Agar oldindan yaratilgan klass sizga kerakli funksionallikning bir qismini allaqachon bajarayotgan bo&#x27;lsa, yangi klass o&#x27;sha klassdan <strong>meros olishi</strong> mumkin.</p></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-808d-a5f7-dee9fdb3f14f" class="">Bu jarayonda ikki asosiy tushuncha mavjud:</p></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-8086-9b5b-d6a0fb406c6d" class="bulleted-list"><li style="list-style-type:disc"><strong>Base class (bazaviy klass)</strong> — xususiyatlari meros qilib olinadigan klass</li></ul></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-80ee-b632-d02ff4449ff3" class="bulleted-list"><li style="list-style-type:disc"><strong>Derived class (hosila klass)</strong> — bazaviy klassdan meros oladigan klass</li></ul></div><div style="display:contents" dir="auto"><p id="c85f19a2-39e8-4f75-94d1-b5f7069c98fa" class="">Hosila klass bazaviy klassdagi <strong>o&#x27;zgaruvchilarni (fields)</strong> va <strong>metodlarni (functions)</strong> ishlata oladi.</p></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-80a5-9771-cc15618f2618" class="">1.1. U dasturlashdagi qanday asosiy muammolarni hal qiladi?</h3></div><div style="display:contents" dir="auto"><ol type="1" id="325bf1d8-d31f-80c7-be77-e08a48163e34" class="numbered-list" start="1"><li><strong>Kodni qayta ishlatish (Code Reusability):</strong> Dasturlashda ko&#x27;pincha turli xil ob&#x27;yektlar o&#x27;xshash xususiyatlarga ega bo&#x27;ladi. Har bir ob&#x27;yekt uchun bir xil kodni qayta-qayta yozavermaslik uchun, umumiy xususiyatlar bitta asosiy sinfga jamlanadi. Boshqa sinflar esa shu kodni shunchaki &quot;meros qilib&quot; oladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="325bf1d8-d31f-8002-98aa-c1323de7ef30" class="numbered-list" start="2"><li><strong>Kod takrorlanishining oldini olish (DRY - Don&#x27;t Repeat Yourself):</strong> Agar kod takrorlansa va kelajakda o&#x27;zgartirish kiritish kerak bo&#x27;lsa, uni har bir joyda alohida tahrirlab chiqishga to&#x27;g&#x27;ri keladi. Merosxo&#x27;rlikda esa faqat asosiy sinfdagi kodni o&#x27;zgartirish kifoya qiladi, bu esa xatolar (bug) kelib chiqish ehtimolini kamaytiradi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="325bf1d8-d31f-8003-b06a-cebcb1d051d0" class="numbered-list" start="3"><li><strong>Mantiqiy iyerarxiya va tartib:</strong> Dastur arxitekturasini real hayotdagi ob&#x27;yektlar munosabatiga moslashtirishga yordam beradi. Ya&#x27;ni mantiqiy &quot;is-a&quot; (bu - shunday) munosabatini quradi. Masalan, &quot;Mashina - bu Transport vositasi&quot;.</li></ol></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-8059-9910-d5c7d83c9459" class="">1.2. Asosiy sinf va Hosila sinf</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8044-a0ea-f7507a7237d5" class="">OOP  da sinflar iyerarxiyasi daraxtsimon tuzilmani tashkil qiladi. Bu tuzilmada sinflar asosan ikki turga bo&#x27;linadi:</p></div><div style="display:contents" dir="auto"><p id="d1e1facb-7947-4963-9dea-ef3786cbfac2" class=""><strong>1. Asosiy sinf (Base yoki Parent class):</strong></p></div><div style="display:contents" dir="auto"><ul id="c2f7e75e-0336-44bd-b57e-924ff7825872" class="bulleted-list"><li style="list-style-type:disc"><strong>Vazifasi:</strong> Bir nechta boshqa sinflar uchun umumiy bo&#x27;lgan xususiyat (o&#x27;zgaruvchilar) va xatti-harakatlarni (metodlar) o&#x27;zida jamlagan &quot;shablon&quot; hisoblanadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="8b3e5e43-e6f2-4b46-a0d2-28d9f1abea30" class="bulleted-list"><li style="list-style-type:disc"><strong>Xususiyati:</strong> Asosiy sinf o&#x27;zidan qaysi sinflar meros olayotganini (ya&#x27;ni o&#x27;zining &quot;farzandlarini&quot;) umuman bilmaydi. U ko&#x27;proq mavhum va umumiy tushunchani anglatadi.</li></ul></div><div style="display:contents" dir="auto"><p id="320b7a1f-7324-4ada-8788-329ec9f46abb" class=""><strong>2. Hosila sinf (Derived yoki Child class):</strong></p></div><div style="display:contents" dir="auto"><ul id="f6181283-7fde-4a92-842f-65a86e55cd40" class="bulleted-list"><li style="list-style-type:disc"><strong>Vazifasi:</strong> Asosiy sinfning barcha ruxsat etilgan xususiyat va metodlarini tayyor holda oladi hamda o&#x27;zining ustiga qo&#x27;shimcha, o&#x27;ziga xos bo&#x27;lgan yangi xususiyatlarni qo&#x27;shadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="6af04580-0fec-4814-a7a5-28779ff97f30" class="bulleted-list"><li style="list-style-type:disc"><strong>Xususiyati:</strong> Hosila sinf o&#x27;zining asosiy (ota) sinfini aniq biladi. U umumiy tushunchaning xususiylashtirilgan, aniqroq ko&#x27;rinishi hisoblanadi.</li></ul></div><div style="display:contents" dir="auto"><hr id="058ffd8f-2664-42aa-ab81-0b16f86ae17d"/></div><div style="display:contents" dir="auto"><h2 id="d2b930ec-a370-48f6-8902-e81819fb2e07" class="">C++ da merosxo&#x27;rlik sintaksisi</h2></div><div style="display:contents" dir="auto"><p id="d199ca71-48f5-4d32-a1ff-88ec59c2a6e1" class="">C++ da merosxo&#x27;rlik quyidagi sintaksis orqali yoziladi:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="325bf1d8-d31f-8097-be6a-d0e2499ff203" class="code code-wrap"><code class="language-csharp" style="white-space:pre-wrap;word-break:break-all">class DerivedClass : access_modifier BaseClass
+{
+};</code></pre></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8025-aa7d-d4e8cd2061b2" class="">Bu yerda:</p></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-80f7-a952-ea2d537f55f3" class="bulleted-list"><li style="list-style-type:disc"><strong>DerivedClass</strong> — hosila klass</li></ul></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-80c4-8f6c-f87ec7685f20" class="bulleted-list"><li style="list-style-type:disc"><strong>BaseClass</strong> — bazaviy klass</li></ul></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-80d3-9d4d-efc896563b26" class="bulleted-list"><li style="list-style-type:disc"><strong>access_modifier</strong> — meros turi (<code>public</code>, <code>protected</code>, <code>private</code>)</li></ul></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-807f-96ba-d75bd772a88b" class="">2.1. Amaliy misol</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80f2-906d-e04cc4b7f049" class="">Tasavvur qiling, sizda <code>Inson</code> va <code>Talaba</code> sinflari bor. Har bir talaba baribir inson hisoblanadi (is-a munosabati). Demak, <code>Talaba</code> sinfi <code>Inson</code> sinfidan meros olishi mantiqan to&#x27;g&#x27;ri.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="325bf1d8-d31f-808f-9f07-cb3516efdea4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// Asosiy (Base) sinf
+class Inson {
+public:
+    string ism;
+    int yosh;
+
+    void malumotKorsat() {
+        cout &lt;&lt; &quot;Ismi: &quot; &lt;&lt; ism &lt;&lt; &quot;, Yoshi: &quot; &lt;&lt; yosh &lt;&lt; endl;
+    }
+};
+
+// Hosila (Derived) sinf - Inson sinfidan meros olyapti
+class Talaba : public Inson {
+public:
+    string universitetNomi;
+
+    void oqishJoyi() {
+        cout &lt;&lt; ism &lt;&lt; &quot; &quot; &lt;&lt; universitetNomi &lt;&lt; &quot; da o&#x27;qiydi.&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Talaba talaba1;
+    // &#x27;ism&#x27; va &#x27;yosh&#x27; Inson sinfidan meros bo&#x27;lib o&#x27;tdi
+    talaba1.ism = &quot;Aziz&quot;; 
+    talaba1.yosh = 20;
+    talaba1.universitetNomi = &quot;TATU&quot;;
+
+    // Meros olingan metodni chaqirish
+    talaba1.malumotKorsat(); 
+    
+    // O&#x27;zining metodini chaqirish
+    talaba1.oqishJoyi();     
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80ee-9988-c09fb836c243" class="">Yuqoridagi misolda <code>Talaba</code> sinfi ichida <code>ism</code>, <code>yosh</code> o&#x27;zgaruvchilarini yoki <code>malumotKorsat()</code> metodini qaytadan yozib o&#x27;tirmadik. Biz ularni shunchaki <code>Inson</code> sinfidan meros qilib oldik va faqat talabaga xos bo&#x27;lgan <code>universitetNomi</code> degan yangi xususiyat qo&#x27;shdik.</p></div><div style="display:contents" dir="auto"><hr id="3979e75d-af49-4f50-a30c-9eb405df8e6a"/></div><div style="display:contents" dir="auto"><h2 id="325bf1d8-d31f-8055-b870-d2a0f56f37d8" class="">Ruxsat berish darajalari (Access Modifiers) va meros olish turlari</h2></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80e5-bf99-ec6c86482f4b" class="">Bu mavzuni to&#x27;liq tushunish uchun avvalo sinf a&#x27;zolarining (o&#x27;zgaruvchi va metodlarning) ruxsat darajalarini, so&#x27;ngra <strong>meros olish turini</strong> (Inheritance mode) farqlash kerak.</p></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-803c-9173-fd6e4d4fa148" class="">3.1. Sinf a&#x27;zolarining ruxsat darajalari</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80ac-a803-ec2571b599ff" class="">Asosiy sinf ichida ma&#x27;lumotlar 3 xil qutida saqlanishi mumkin:</p></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-805d-a93b-f18ec4c21620" class="bulleted-list"><li style="list-style-type:disc"><code><strong>public</strong></code><strong> (Ochiq):</strong> Bu a&#x27;zolarga hamma joydan (sinf ichidan, hosila sinfdan va <code>main</code> funksiyasidan) to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri murojaat qilish mumkin.</li></ul></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-8066-beeb-d6ccafe2b468" class="bulleted-list"><li style="list-style-type:disc"><code><strong>private</strong></code><strong> (Yopiq):</strong> Faqat va faqat o&#x27;sha sinfning o&#x27;z ichidan murojaat qilish mumkin. <strong>Eng muhim qoida:</strong> Hosila sinf asosiy sinfning <code>private</code> a&#x27;zolarini o&#x27;zlashtiradi, lekin ularga <em>to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri murojaat qila olmaydi</em>. Ular faqat asosiy sinfning <code>public</code> yoki <code>protected</code> metodlari orqali boshqariladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-80ee-ae93-dae577a3eab2" class="bulleted-list"><li style="list-style-type:disc"><code><strong>protected</strong></code><strong> (Himoyalangan):</strong> Bu maxsus merosxo&#x27;rlik uchun yaratilgan daraja. U tashqaridan (masalan, <code>main</code> dan) xuddi <code>private</code> kabi yopiq bo&#x27;ladi. Ammo <strong>hosila sinflar ichidan</strong> unga bemalol murojaat qilish ruxsat etiladi.</li></ul></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-807b-8740-c43780abce09" class="">3.2. Meros olish turlari (Inheritance Mode)</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80a3-8df1-e11d7b515e11" class="">Hosila sinf asosiy sinfdan meros olayotganda, qaysi yo&#x27;l bilan meros olishini ko&#x27;rsatadi (masalan, <code>class Hosila : public Asosiy</code>). Bu asosiy sinfdan kelayotgan a&#x27;zolarning hosila sinfda qanday maqomga ega bo&#x27;lishini belgilab beradi.</p></div><div style="display:contents" dir="auto"><p id="2f8b774b-b6ac-4e8d-b0f5-e48a1493400b" class="">Quyidagi jadval orqali bu jarayonni oson vizualizatsiya qilish mumkin:</p></div><div style="display:contents" dir="ltr"><table id="325bf1d8-d31f-8074-8cd9-eb693581c6e9" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="325bf1d8-d31f-8049-8adc-f09b1684024e"><td id="?Vu_" class=""><strong>Asosiy sinfdagi a&#x27;zo</strong></td><td id="jaCm" class=""><code><strong>public </strong></code><strong>meros olinganda</strong></td><td id="sGl`" class=""><code><strong>protected </strong></code><strong>meros olinganda</strong></td><td id="~z`;" class=""><code><strong>private </strong></code><strong>meros olinganda</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="325bf1d8-d31f-8075-840b-e8a01dfc7904"><td id="?Vu_" class=""><code><strong>public</strong></code> a&#x27;zolar</td><td id="jaCm" class=""><code>public</code> bo&#x27;lib qoladi</td><td id="sGl`" class=""><code>protected</code> ga aylanadi</td><td id="~z`;" class=""><code>private</code> ga aylanadi</td></tr></div><div style="display:contents" dir="ltr"><tr id="325bf1d8-d31f-800f-b4d2-f4aa740b4653"><td id="?Vu_" class=""><code><strong>protected</strong></code> a&#x27;zolar</td><td id="jaCm" class=""><code>protected</code> bo&#x27;lib qoladi</td><td id="sGl`" class=""><code>protected</code> bo&#x27;lib qoladi</td><td id="~z`;" class=""><code>private</code> ga aylanadi</td></tr></div><div style="display:contents" dir="ltr"><tr id="325bf1d8-d31f-80f8-b360-e330c9405c98"><td id="?Vu_" class=""><code><strong>private</strong></code> a&#x27;zolar</td><td id="jaCm" class="">Murojaat qilib bo&#x27;lmaydi</td><td id="sGl`" class="">Murojaat qilib bo&#x27;lmaydi</td><td id="~z`;" class="">Murojaat qilib bo&#x27;lmaydi</td></tr></div></tbody></table></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="325bf1d8-d31f-8067-b689-ee996da3b75e"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-807c-9ed6-eeb9b4610839" class="">Eslatma: Dasturlash amaliyotida 95% hollarda <code><strong>public</strong></code> meros olish turidan foydalaniladi, chunki <strong>&quot;… is a …&quot;</strong>  munosabatini faqat shu tur to&#x27;liq ifodalay oladi.</p></div></div></figure></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-80a0-867e-fdec0d47baea" class="">3.3. Amaliy kod misoli (<code>protected</code> qanday ishlaydi?)</h3></div><div style="display:contents" dir="auto"><pre id="325bf1d8-d31f-803e-8fe9-f6da76863268" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Shaxs {
+private:
+    string maxfiyParol; // Hosila sinf bunga to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri kira OLMAYDI
+    
+protected:
+    int yosh; // Hosila sinf kira oladi, lekin main() kira olmaydi
+    
+public:
+    string ism; // Hamma kira oladi
+    
+    void parolOrnat(string p) {
+        maxfiyParol = p; // private a&#x27;zoga faqat o&#x27;zining metodi orqali kiriladi
+    }
+};
+
+// public usulida meros olish
+class Oqituvchi : public Shaxs {
+public:
+    void malumotKirit() {
+        ism = &quot;Alisher&quot;;   // Ruxsat bor (public)
+        yosh = 35;         // Ruxsat bor (protected)
+        
+        // maxfiyParol = &quot;12345&quot;; // XATO! private a&#x27;zoga to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri ruxsat yo&#x27;q
+        parolOrnat(&quot;12345&quot;);      // TO&#x27;G&#x27;RI! public metod orqali qiymat berish
+    }
+    
+    void korsatish() {
+        cout &lt;&lt; &quot;Ism: &quot; &lt;&lt; ism &lt;&lt; &quot;, Yosh: &quot; &lt;&lt; yosh &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Oqituvchi ustoz;
+    ustoz.ism = &quot;Vali&quot;; // TO&#x27;G&#x27;RI: public
+    
+    // ustoz.yosh = 40; // XATO: protected a&#x27;zoga tashqaridan (main) kirib bo&#x27;lmaydi
+    
+    ustoz.malumotKirit();
+    ustoz.korsatish();
+
+    return 0;
+}
+
+</code></pre></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80d6-8cbc-e0d1265d8770" class=""><strong>Xulosa qilib aytganda:</strong> Agar biror ma&#x27;lumot tashqi dunyodan yopiq bo&#x27;lishini, lekin kelajakda undan meros oladigan sinflar uchun ochiq bo&#x27;lishini xohlasangiz, uni <code><strong>protected</strong></code> qilasiz.</p></div><div style="display:contents" dir="auto"><hr id="7fbdfb59-514a-4f15-98a5-3b97b0f8778e"/></div><div style="display:contents" dir="auto"><h2 id="e027431d-1f4f-412a-9c0b-6af0b16f6d82" class="">Konstruktor va Destruktorlarning ishlash ketma-ketligi</h2></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80a9-ab5d-f236607fb4e5" class="">Merosxo&#x27;rlik zanjirida ob&#x27;yekt yaratilganda va dastur yakunlanib ob&#x27;yekt xotiradan o&#x27;chirilayotganda, konstruktor va destruktorlar qat&#x27;iy bir qonuniyat asosida ishlaydi.</p></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80f9-86ba-c571afb2dd7e" class="">Buni bino qurish va uni buzish jarayoniga o&#x27;xshatish mumkin: binoni qurishda avval poydevor (Asosiy sinf) quyiladi, keyin ustki qavatlar (Hosila sinf) quriladi. Binoni buzishda esa avval ustki qavatlar (Hosila sinf) buziladi, eng oxirida poydevor (Asosiy sinf) buziladi.</p></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-8037-ad8c-fcab275a128f" class="">4.1. Konstruktorlarning ishlash tartibi (Yuqoridan pastga)</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80ff-955c-fadc94598214" class="">Hosila sinfdan ob&#x27;yekt yaratganingizda, avvalo uning <strong>Asosiy sinfi (Base class) konstruktori</strong> ishga tushadi. Undan keyingina <strong>Hosila sinf (Derived class) konstruktori</strong> ishlaydi.</p></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-8052-8fbf-e34059e40f34" class="bulleted-list"><li style="list-style-type:disc"><strong>Sababi:</strong> Hosila sinf o&#x27;zining ishlashi davomida Asosiy sinfdan meros qilib olingan o&#x27;zgaruvchilardan foydalanishi mumkin. Shuning uchun, avval o&#x27;sha meros olinayotgan qism to&#x27;liq tayyor bo&#x27;lishi, xotiradan joy olib, boshlang&#x27;ich qiymatlarga ega bo&#x27;lishi shart.</li></ul></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-8052-b642-c7076a7b5c33" class="">4.2. Destruktorlarning ishlash tartibi (Pastdan yuqoriga)</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8004-8c52-eac4391d1ff1" class="">Ob&#x27;yektning yashash tsikli tugab, xotiradan o&#x27;chirilayotganda jarayon teskarisiga aylanadi. Avval <strong>Hosila sinf destruktori</strong>, eng oxirida esa <strong>Asosiy sinf destruktori</strong> ishlaydi.</p></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-80b0-9dd2-eef310775285" class="bulleted-list"><li style="list-style-type:disc"><strong>Sababi:</strong> Hosila sinf o&#x27;ziga tegishli bo&#x27;lgan resurslarni (masalan, dinamik xotira, ochiq fayllar) o&#x27;zi tozalashi kerak. Agar avval Asosiy sinf o&#x27;chirilib ketsa, Hosila sinf havoda osilib qoladi va uning ichidagi meros olingan ma&#x27;lumotlarga murojaat qilib bo&#x27;lmay qoladi.</li></ul></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-804a-862d-c2725a0e1fa6" class="">4.3. Amaliy kod misoli</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8054-8921-db2367320ee0" class="">Bu jarayonni quyidagi oddiy kod orqali yaqqol ko&#x27;rish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="325bf1d8-d31f-80c2-90a5-c02658231744" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+// Asosiy sinf
+class Asosiy {
+public:
+    Asosiy() {
+        cout &lt;&lt; &quot;1. Asosiy sinf konstruktori ishladi.&quot; &lt;&lt; endl;
+    }
+    
+    ~Asosiy() {
+        cout &lt;&lt; &quot;4. Asosiy sinf destruktori ishladi.&quot; &lt;&lt; endl;
+    }
+};
+
+// Hosila sinf
+class Hosila : public Asosiy {
+public:
+    Hosila() {
+        cout &lt;&lt; &quot;2. Hosila sinf konstruktori ishladi.&quot; &lt;&lt; endl;
+    }
+    
+    ~Hosila() {
+        cout &lt;&lt; &quot;3. Hosila sinf destruktori ishladi.&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    cout &lt;&lt; &quot;--- Obyekt yaratilmoqda ---&quot; &lt;&lt; endl;
+    Hosila obyekt; // Shu yerda konstruktorlar zanjiri ishga tushadi
+    
+    cout &lt;&lt; &quot;--- Dastur tugamoqda ---&quot; &lt;&lt; endl;
+    // main funksiyasi tugashi bilan obyekt o&#x27;chiriladi va destruktorlar ishlaydi
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8045-8d48-dc4e7dcd1479" class="">Dastur natijasi quyidagicha bo&#x27;ladi:</p></div><div style="display:contents" dir="auto"><pre id="325bf1d8-d31f-8009-8677-c2f15f55bf24" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">--- Obyekt yaratilmoqda ---
+1. Asosiy sinf konstruktori ishladi.
+2. Hosila sinf konstruktori ishladi.
+--- Dastur tugamoqda ---
+3. Hosila sinf destruktori ishladi.
+4. Asosiy sinf destruktori ishladi.</code></pre></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-80c4-ae8a-e5b6df407d20" class="">4.4. Muhim qoida: parametrli konstruktorlar</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8031-9be8-fd9273214d44" class="">Agar Asosiy sinf parametrli konstruktorga ega bo&#x27;lsa (ya&#x27;ni qiymat qabul qilsa), Hosila sinf yaratilayotganda bu qiymatni qanday berish kerak? Bunda <strong>Member Initializer List</strong> (A&#x27;zolarni initsializatsiya qilish ro&#x27;yxati) dan foydalaniladi:</p></div><div style="display:contents" dir="auto"><pre id="325bf1d8-d31f-80b4-bea0-da38e1f99489" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Asosiy {
+public:
+    Asosiy(int x) { cout &lt;&lt; &quot;Asosiy qiymat: &quot; &lt;&lt; x &lt;&lt; endl; }
+};
+
+class Hosila : public Asosiy {
+public:
+    // Hosila sinf konstruktori Asosiy sinf konstruktorini maxsus chaqirmoqda
+    Hosila(int x, int y) : Asosiy(x) { 
+        cout &lt;&lt; &quot;Hosila qiymat: &quot; &lt;&lt; y &lt;&lt; endl; 
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><hr id="e7caaee7-94b6-4401-a769-fb255fb86da5"/></div><div style="display:contents" dir="auto"><h2 id="325bf1d8-d31f-8035-aace-ec4cb4324cbd" class="">Metodlarni qayta aniqlash (Method Overriding)</h2></div><div style="display:contents" dir="auto"><p id="7ecde24f-a185-4888-b357-bd11b2e3d91d" class="">Tasavvur qiling, Asosiy sinfda biror harakatni amalga oshiradigan metod bor. Hosila sinf ham shu harakatni bajarishi kerak, lekin <strong>o&#x27;ziga xos usulda</strong>. Ana shunday holatda Hosila sinf Asosiy sinfdagi metodni xuddi o&#x27;sha nom, xuddi o&#x27;sha parametrlar va xuddi o&#x27;sha qaytarish turi bilan qaytadan yozadi. Bu jarayon <strong>Method Overriding (Metodlarni qayta aniqlash)</strong> deb ataladi.</p></div><div style="display:contents" dir="auto"><p id="8f927638-e490-4876-9847-40aacb2afb86" class=""><strong>Nima uchun kerak?</strong></p></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80fc-8534-d7255b15131d" class="">Kodni umumlashtirish (Asosiy sinfda qolip yaratish) va shu bilan birga har bir ob&#x27;yektga individual xususiyat berish (Hosila sinfda aniq ishlash mantiqini yozish) uchun.</p></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-8005-8c41-f48e195a6b68" class="">5.1. Asosiy sinfdagi asl metodga qanday murojaat qilinadi?</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8043-88c4-c8e045d53349" class="">Hosila sinfda metodni qayta yozganimizdan so&#x27;ng, Asosiy sinfdagi asl metod &quot;yashirinib&quot; qoladi. Hosila sinf ob&#x27;yekti orqali chaqirilganda, faqat yangi yozilgan metod ishlaydi.</p></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8099-8620-d0631a08448d" class="">Lekin ba&#x27;zida bizga baribir Asosiy sinfdagi eski metod ham kerak bo&#x27;lib qoladi. Uni chaqirish uchun <strong>Scope Resolution Operator (</strong><code><strong>::</strong></code><strong>)</strong>(Qamrovni aniqlash operatori) dan foydalaniladi.</p></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-80fe-9e15-d9a8cfc149ad" class="">Sintaksis: </p></div><div style="display:contents" dir="auto"><pre id="325bf1d8-d31f-80e2-bce1-f65379a3c1d5" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">AsosiySinfNomi::metodNomi();</code></pre></div><div style="display:contents" dir="auto"><h3 id="325bf1d8-d31f-807c-b2ae-d571067d57ac" class="">5.2. Amaliy kod misoli</h3></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-804b-993d-ebee400262e7" class="">Talabalarga tushuntirishda ko&#x27;pincha &quot;Overloading&quot; (metodlarni yuklash) va &quot;Overriding&quot; (qayta aniqlash) tushunchalari chalkashib ketadi. Quyidagi misol ayni Overriding jarayonini va asl metodni chaqirishni yaqqol ko&#x27;rsatadi:</p></div><div style="display:contents" dir="auto"><pre id="325bf1d8-d31f-8096-a324-e6ed9ddfffe9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+// Asosiy sinf
+class Hayvon {
+public:
+    void ovozChiqarish() {
+        cout &lt;&lt; &quot;Hayvon qandaydir umumiy ovoz chiqarmoqda...&quot; &lt;&lt; endl;
+    }
+};
+
+// Hosila sinf
+class Kuchuk : public Hayvon {
+public:
+    // 1. Asosiy sinfdagi metodni override qilish (qayta aniqlash)
+    void ovozChiqarish() {
+        cout &lt;&lt; &quot;Kuchuk vovullamoqda: Vov-vov!&quot; &lt;&lt; endl;
+    }
+
+    // 2. Ichki metod orqali asl metodni chaqirish
+    void eskiOvozniChaqirish() {
+        cout &lt;&lt; &quot;Asl metodni chaqiramiz: &quot;;
+        Hayvon::ovozChiqarish(); // &#x27;::&#x27; operatori orqali murojaat
+    }
+};
+
+int main() {
+    Kuchuk oqtoy;
+    
+    // Bu Hosila sinfdagi yangi metodni ishga tushiradi
+    oqtoy.ovozChiqarish(); 
+    
+    cout &lt;&lt; &quot;----------------------&quot; &lt;&lt; endl;
+    
+    // Bu yordamchi metod orqali eski metodni ishga tushiradi
+    oqtoy.eskiOvozniChaqirish();
+    
+    cout &lt;&lt; &quot;----------------------&quot; &lt;&lt; endl;
+    
+    // Yoki main() funksiyasi ichidan to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri eski metodni chaqirish:
+    cout &lt;&lt; &quot;Main ichidan to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri: &quot;;
+    oqtoy.Hayvon::ovozChiqarish(); 
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="325bf1d8-d31f-8063-8fb0-e1eadb3479e3" class=""><strong>Dastur natijasi:</strong></p></div><div style="display:contents" dir="auto"><pre id="325bf1d8-d31f-80c5-aed6-cabf673a9104" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Kuchuk vovullamoqda: Vov-vov!
+----------------------
+Asl metodni chaqiramiz: Hayvon qandaydir umumiy ovoz chiqarmoqda...
+----------------------
+Main ichidan to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri: Hayvon qandaydir umumiy ovoz chiqarmoqda...</code></pre></div><div style="display:contents" dir="auto"><h2 id="325bf1d8-d31f-804d-ac22-dcf094c69583" class="">5.3. Muhim farq: Overloading va Overriding</h2></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-80bc-a57f-d3044db74042" class="bulleted-list"><li style="list-style-type:disc"><strong>Overloading:</strong> Bitta sinfning ichida bir xil nomli, lekin <em>parametrlari har xil</em> bo&#x27;lgan metodlar yaratish.</li></ul></div><div style="display:contents" dir="auto"><ul id="325bf1d8-d31f-8061-9a02-f788a162a6a9" class="bulleted-list"><li style="list-style-type:disc"><strong>Overriding:</strong> Asosiy va Hosila sinflar o&#x27;rtasida bir xil nomli va <em>parametrlari ham bir xil</em> bo&#x27;lgan metodni qayta yozish.</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

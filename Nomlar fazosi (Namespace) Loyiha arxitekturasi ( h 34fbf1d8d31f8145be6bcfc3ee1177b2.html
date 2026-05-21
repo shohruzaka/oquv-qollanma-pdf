@@ -1,0 +1,1096 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Nomlar fazosi (Namespace). Loyiha arxitekturasi (.h va .cpp). Kodni modullarga ajratish.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="34fbf1d8-d31f-8145-be6b-cfc3ee1177b2" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/telescope_green.svg"/></div><h1 class="page-title" dir="auto">Nomlar fazosi (Namespace). Loyiha arxitekturasi (.h va .cpp). Kodni modullarga ajratish.</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="85ef0ed5-163b-471c-b64f-fba29302e480" class="">C++ dasturlash tilida loyiha kattalashgan sayin, barcha kodni bitta faylga yozish usuli o&#x27;z samaradorligini yo&#x27;qota boshlaydi. Kodni mantiqiy bo&#x27;laklarga — <strong>modullarga</strong> ajratish zamonaviy dasturlashning eng muhim tamoyillaridan biridir. Bu jarayon C++ da asosan <strong>sarlavha fayllari (.h)</strong> va <strong>manba fayllari (.cpp)</strong> orqali amalga oshiriladi. Shuningdek, turli modullar bir-biri bilan to&#x27;qnashmasligi uchun <strong>nomlar fazosi (namespace)</strong> mexanizmi qo&#x27;llaniladi. Ushbu qo&#x27;llanmada biz kodni modullarga ajratish, loyiha arxitekturasi va nomlar fazosi tushunchalarini batafsil ko&#x27;rib chiqamiz.</p></div><div style="display:contents" dir="auto"><hr id="fb80b8c2-e89b-4e2d-87c0-66c6c69973f2"/></div><div style="display:contents" dir="auto"><h1 id="52b4b578-05b6-48cf-9072-285953f3c5ce" class="">1-bob. Nima uchun kodni bo&#x27;lish kerak?</h1></div><div style="display:contents" dir="auto"><h2 id="d19ca328-614f-4fa5-a0e6-2975f70b000c" class="">1.1. Muammo: hamma narsa bitta faylda</h2></div><div style="display:contents" dir="auto"><p id="a762310f-d72f-415e-be82-81ee50beec48" class="">Tasavvur qiling, sizda katta bir kutubxona bor. Agar hamma kitoblar bitta katta zalda aralash yotgan bo&#x27;lsa, kerakli kitobni topish azobga aylanadi. Dasturlashda ham xuddi shunday: agar barcha kodlarni — funksiyalar, o&#x27;zgaruvchilar, sinflar — faqat bitta <code>main.cpp</code> faylga yozsak, loyiha kattalashgan sayin uni boshqarish, xatosini topish va yangilash deyarli imkonsiz bo&#x27;lib qoladi.</p></div><div style="display:contents" dir="auto"><p id="a24e6d9e-2f61-4089-9052-9b6e1086cf53" class="">Bitta faylda barcha kodni saqlashning kamchiliklari:</p></div><div style="display:contents" dir="auto"><ul id="233deafd-e663-4122-85d5-577587184986" class="bulleted-list"><li style="list-style-type:disc"><strong>O&#x27;qish qiyinligi:</strong> Minglab qatorlik faylda kerakli funksiyani topish vaqt talab qiladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="40c0659c-88fa-47f7-aa20-89bc332d2774" class="bulleted-list"><li style="list-style-type:disc"><strong>Jamoaviy ishlash muammosi:</strong> Bir nechta dasturchi bitta faylda bir vaqtda ishlasa, doimo to&#x27;qnashuvlar (merge conflict) yuzaga keladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="f45aea3c-3ee0-4381-8105-48c626c92a78" class="bulleted-list"><li style="list-style-type:disc"><strong>Qayta foydalanish imkonsizligi:</strong> Bir loyiha uchun yozilgan foydali funksiyalarni boshqa loyihada ishlatish qiyinlashadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="28eb18c4-fe82-4644-9edb-49800a5c24f9" class="bulleted-list"><li style="list-style-type:disc"><strong>Kompilyatsiya sekinligi:</strong> Bitta belgini o&#x27;zgartirsangiz ham, butun fayl qaytadan kompilyatsiya qilinadi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="c224431e-da4f-4a64-b7bf-184bdd0f701e" class="">1.2. Modullarga ajratish nima?</h2></div><div style="display:contents" dir="auto"><p id="4427016c-26eb-4b3a-a42d-63d0a6ab7fa3" class=""><strong>Modullarga ajratish (Modularization)</strong> — bu dasturni mantiqiy bo&#x27;laklarga (fayllarga) bo&#x27;lib chiqishdir. Har bir modul o&#x27;ziga tegishli vazifani bajaradi va boshqa modullar bilan aniq belgilangan interfeys orqali aloqa qiladi.</p></div><div style="display:contents" dir="auto"><p id="0d664fcb-9340-4ac2-b418-200a5b1764c4" class="">Bu yondashuvning afzalliklari:</p></div><div style="display:contents" dir="auto"><ul id="9916874f-c1a2-400b-a174-8f8d28ef8ab6" class="bulleted-list"><li style="list-style-type:disc"><strong>Tartib va tuzilma:</strong> Har bir fayl aniq bir vazifaga javob beradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="6295f5a4-9d3d-4d57-9cfa-1d00b1895b66" class="bulleted-list"><li style="list-style-type:disc"><strong>Oson xato topish:</strong> Xato qaysi modulda ekanligini tezda aniqlash mumkin.</li></ul></div><div style="display:contents" dir="auto"><ul id="e9b975dc-44ec-409e-970e-ba73a6ddf82e" class="bulleted-list"><li style="list-style-type:disc"><strong>Jamoaviy ishlash:</strong> Har bir dasturchi o&#x27;z modulida mustaqil ishlaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="7061957b-dbba-4673-b50c-cf1edb3557b7" class="bulleted-list"><li style="list-style-type:disc"><strong>Qayta foydalanish:</strong> Yozilgan modulni boshqa loyihalarda to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri ishlatish mumkin.</li></ul></div><div style="display:contents" dir="auto"><ul id="de15b45f-2e35-441b-beab-7ed29cbae6c5" class="bulleted-list"><li style="list-style-type:disc"><strong>Tez kompilyatsiya:</strong> Faqat o&#x27;zgartirilgan fayl qayta kompilyatsiya qilinadi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="e5558b82-2f9d-4fb5-a694-61a5ecc526e7" class="">1.3. C++ da modullashtirish tizimi</h2></div><div style="display:contents" dir="auto"><p id="1b0b5a8a-dddc-4127-b316-bbe39f9a5bda" class="">C++ tilida modullashtirish asosan ikki turdagi fayllar orqali amalga oshiriladi:</p></div><div style="display:contents" dir="ltr"><table id="c98d4510-d146-400d-a0bd-0341c8bc0e84" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="5fabbb02-f916-44e1-bc23-0213764febef"><td id="DJt&gt;" class=""><strong>Fayl turi</strong></td><td id="bUw:" class=""><strong>Kengaytmasi</strong></td><td id="~SpI" class=""><strong>O&#x27;xshatma</strong></td><td id="^[On" class=""><strong>Vazifasi</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="071b4db1-4db7-4591-bcb4-50acf718ae15"><td id="DJt&gt;" class="">Sarlavha fayli (Header)</td><td id="bUw:" class=""><code>.h</code> yoki <code>.hpp</code></td><td id="~SpI" class="">Kitob mundarijasi</td><td id="^[On" class=""><strong>Deklaratsiya</strong> — nima borligini e&#x27;lon qilish</td></tr></div><div style="display:contents" dir="ltr"><tr id="23119509-00e4-4fbe-b538-e9c090c404d6"><td id="DJt&gt;" class="">Manba fayli (Source)</td><td id="bUw:" class=""><code>.cpp</code></td><td id="~SpI" class="">Kitob matni</td><td id="^[On" class=""><strong>Realizatsiya</strong> — qanday ishlashini yozish</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="771ee5e0-6963-40dd-a88c-2086ec28707a" class=""><strong>Deklaratsiya (Declaration)</strong> — bu kompilyatorga “shunday funksiya/sinf bor” deb xabar berish. Funksiyaning nomi, parametrlari va qaytarish turi ko&#x27;rsatiladi, lekin uning ichki mantiqi yozilmaydi.</p></div><div style="display:contents" dir="auto"><p id="c952e786-edfe-44b8-ac3c-107b0f531a46" class=""><strong>Realizatsiya (Definition/Implementation)</strong> — bu deklaratsiya qilingan funksiya yoki sinfning ichki mantiqini, ya&#x27;ni “qanday ishlashini” to&#x27;liq yozish.</p></div><div style="display:contents" dir="auto"><hr id="f591221e-56a9-4bbd-b1d0-cae7f394f475"/></div><div style="display:contents" dir="auto"><h1 id="1676db54-5021-4bb7-afc7-0274cb8a0870" class="">2-bob. Sarlavha va manba fayllari</h1></div><div style="display:contents" dir="auto"><h2 id="4a2080bb-ad2c-461b-b398-2c330e71cb37" class="">2.1. Sarlavha fayli (.h) — “Nima bor?”</h2></div><div style="display:contents" dir="auto"><p id="fc7f0346-4c88-4202-a2be-27234191f691" class="">Sarlavha fayli — bu modulning <strong>tashqi ko&#x27;rinishi (interfeysi)</strong> dir. U boshqa fayllarga “menda shunday funksiyalar va sinflar bor, ulardan foydalanishingiz mumkin” deb xabar beradi.</p></div><div style="display:contents" dir="auto"><p id="85588a46-80da-4ab7-b66d-971d534ad42c" class="">Sarlavha faylida quyidagilar yoziladi:</p></div><div style="display:contents" dir="auto"><ul id="f3141541-9f81-454a-8789-fe21e205ca5f" class="bulleted-list"><li style="list-style-type:disc">Funksiya prototiplari (deklaratsiyalari).</li></ul></div><div style="display:contents" dir="auto"><ul id="f827c652-7af0-497d-af84-8f8f891a516b" class="bulleted-list"><li style="list-style-type:disc">Sinf deklaratsiyalari (maydonlar va metod prototiplari).</li></ul></div><div style="display:contents" dir="auto"><ul id="1e72d556-2b9a-4890-ab2d-56cec714a916" class="bulleted-list"><li style="list-style-type:disc">Konstantalar va makroslar.</li></ul></div><div style="display:contents" dir="auto"><ul id="a32b21aa-4d1a-4f53-87ed-131c48bb5d83" class="bulleted-list"><li style="list-style-type:disc">Tip aliaslar (<code>typedef</code>, <code>using</code>).</li></ul></div><div style="display:contents" dir="auto"><p id="58f37952-05ea-4b26-940e-e9514c69b92b" class="">Sarlavha faylida <strong>yozilmaydigan</strong> narsalar:</p></div><div style="display:contents" dir="auto"><ul id="2bb8decf-14bd-4802-afc2-5155f0af02a8" class="bulleted-list"><li style="list-style-type:disc">Funksiya tanasi (realizatsiyasi).</li></ul></div><div style="display:contents" dir="auto"><ul id="8b69de5a-011f-4bd3-997e-504e988a3819" class="bulleted-list"><li style="list-style-type:disc">O&#x27;zgaruvchi yaratish (<code>int x = 5;</code> kabi).</li></ul></div><div style="display:contents" dir="auto"><h2 id="7ac96bc9-baae-4a4a-8cf0-09e9693654b3" class="">2.2. Manba fayli (.cpp) — “Qanday ishlaydi?”</h2></div><div style="display:contents" dir="auto"><p id="cc570b2e-03ae-4a34-a738-69404c5fa2c8" class="">Manba fayli — bu sarlavha faylida va&#x27;da berilgan funksiya va metodlarning <strong>ichki mantiqini</strong> o&#x27;z ichiga oladi. Bu faylda deklaratsiya qilingan narsalarning amalda qanday ishlashi yoziladi.</p></div><div style="display:contents" dir="auto"><p id="2fb85d52-c543-4051-b7e4-38caeead5e28" class="">Manba faylida quyidagilar yoziladi:</p></div><div style="display:contents" dir="auto"><ul id="32c8e8fd-5e46-43bf-8ff7-bceaf84dbaa9" class="bulleted-list"><li style="list-style-type:disc">O&#x27;zining sarlavha faylini ulash (<code>#include &quot;fayl.h&quot;</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="a33038c8-458e-455c-8f18-611f9ca94020" class="bulleted-list"><li style="list-style-type:disc">Kerakli standart kutubxonalarni ulash.</li></ul></div><div style="display:contents" dir="auto"><ul id="4f620000-f683-4812-aa11-8c37c686b7d8" class="bulleted-list"><li style="list-style-type:disc">Funksiya va metod tanalarini (realizatsiyasini) yozish.</li></ul></div><div style="display:contents" dir="auto"><h2 id="ab36dead-6ba5-4aa7-acd8-fb427a516f92" class="">2.3. Birinchi amaliy misol: Matematik amallar moduli</h2></div><div style="display:contents" dir="auto"><p id="45757810-50e3-4149-8aba-93f4781930f3" class="">Keling, oddiy kalkulyator funksiyalarini alohida modullarga ajratamiz. Loyihamiz 3 ta fayldan iborat bo&#x27;ladi.</p></div><div style="display:contents" dir="auto"><p id="47bdbfa9-607e-40f8-94b8-16406623106f" class=""><strong>1-qadam: </strong><code><strong>math_utils.h</strong></code><strong> — funksiyalar deklaratsiyasi:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="b7971799-8567-4a71-a741-4a6bcbd97006" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#pragma once  // Bu fayl faqat bir marta o&#x27;qilishini ta&#x27;minlaydi
+
+// Faqat funksiyalarning &quot;shaklini&quot; yozamiz — tanasi yo&#x27;q
+int qoshish(int a, int b);
+int ayirish(int a, int b);
+int kopaytirish(int a, int b);
+double bolish(int a, int b);</code></pre></div><div style="display:contents" dir="auto"><p id="ef997ee0-2145-4ed0-a389-8db7af9f1dc3" class=""><strong>2-qadam: </strong><code><strong>math_utils.cpp</strong></code><strong> — funksiyalar realizatsiyasi:</strong></p></div><div style="display:contents" dir="auto"><pre id="0ed638ab-81f7-4e0b-bf94-44dce77e592e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &quot;math_utils.h&quot;  // O&#x27;zining sarlavha faylini ulash shart!
+#include &lt;stdexcept&gt;      // Xatoliklar uchun
+
+// Funksiyalarning qanday ishlashini yozamiz
+int qoshish(int a, int b) {
+    return a + b;
+}
+
+int ayirish(int a, int b) {
+    return a - b;
+}
+
+int kopaytirish(int a, int b) {
+    return a * b;
+}
+
+double bolish(int a, int b) {
+    if (b == 0) {
+        throw std::invalid_argument(&quot;Nolga bo&#x27;lib bo&#x27;lmaydi!&quot;);
+    }
+    return static_cast&lt;double&gt;(a) / b;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="732a5949-f78f-4083-8b29-f560861451ff" class=""><strong>3-qadam: </strong><code><strong>main.cpp</strong></code><strong> — asosiy dastur:</strong></p></div><div style="display:contents" dir="auto"><pre id="d0e88020-8e02-4353-8061-5373d3604a24" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &quot;math_utils.h&quot;  // O&#x27;zimiz yaratgan modulni ulaymiz
+
+int main() {
+    int x = 10, y = 5;
+
+    std::cout &lt;&lt; &quot;Yig&#x27;indi: &quot; &lt;&lt; qoshish(x, y) &lt;&lt; std::endl;      // 15
+    std::cout &lt;&lt; &quot;Ayirma: &quot; &lt;&lt; ayirish(x, y) &lt;&lt; std::endl;        // 5
+    std::cout &lt;&lt; &quot;Ko&#x27;paytma: &quot; &lt;&lt; kopaytirish(x, y) &lt;&lt; std::endl; // 50
+    std::cout &lt;&lt; &quot;Bo&#x27;linma: &quot; &lt;&lt; bolish(x, y) &lt;&lt; std::endl;       // 2.0
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="57f2f893-83c4-4fdc-a9bb-7222291fc363" class="">2.4. <code>#include</code> direktivi — <code>&lt; &gt;</code> va <code>&quot; &quot;</code> farqi</h2></div><div style="display:contents" dir="auto"><p id="1130e569-843a-4e84-9a63-5896be288b88" class="">C++ da ikki xil <code>#include</code> sintaksisi bor va ular o&#x27;rtasida muhim farq mavjud:</p></div><div style="display:contents" dir="auto"><pre id="7402a70f-3100-4684-bf07-97df0d77fce0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;       // Standart kutubxona — tizim papkalaridan qidiradi
+#include &quot;math_utils.h&quot;   // O&#x27;zimiz yaratgan fayl — joriy papkadan qidiradi</code></pre></div><div style="display:contents" dir="auto"><ul id="97bf3b30-997b-4fea-8660-68cb3c913650" class="bulleted-list"><li style="list-style-type:disc"><strong>Burchakli qavslar </strong><code><strong>&lt; &gt;</strong></code> — kompilyatorning standart kutubxona papkalaridan qidiradi. Standart va uchinchi tomon kutubxonalari uchun ishlatiladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="7927fb77-1f5c-458a-96ff-3175f4cb35be" class="bulleted-list"><li style="list-style-type:disc"><strong>Qo&#x27;shtirnoqlar </strong><code><strong>&quot; &quot;</strong></code> — avval joriy papkadan, keyin standart papkalardan qidiradi. O&#x27;zimiz yaratgan fayllar uchun ishlatiladi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="8d08e9b8-b98f-4f8d-aa89-66d41b3e21c4" class="">2.5. Kompilyatsiya jarayoni: <code>.h</code> va <code>.cpp</code> qanday bog&#x27;lanadi?</h2></div><div style="display:contents" dir="auto"><p id="f98dd70d-98b8-4156-aea3-a454a739007a" class="">C++ dasturi kompilyatsiya qilinayotganda quyidagi bosqichlar bajariladi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="fe1250dc-0464-4029-9570-4cc02898889e" class="numbered-list" start="1"><li><strong>Preprocessor (oldindan ishlov berish):</strong> <code>#include</code> direktivlari bajariladi — sarlavha fayllarining mazmuni manba fayliga ko&#x27;chiriladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="aee4fc4d-58ca-4614-be91-245a9d137dba" class="numbered-list" start="2"><li><strong>Kompilyatsiya:</strong> Har bir <code>.cpp</code> fayl alohida kompilyatsiya qilinib, <strong>obyekt fayliga</strong> (<code>.o</code> yoki <code>.obj</code>) aylantiriladi. <code>main.cpp</code> kompilyatsiya paytida faqat <code>math_utils.h</code> dagi deklaratsiyalarni ko&#x27;radi — funksiyalarning borligini biladi, lekin tanasini bilmaydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1aef3409-7105-4f05-b07d-dfb722b75a10" class="numbered-list" start="3"><li><strong>Linking (bog&#x27;lash):</strong> Linker barcha obyekt fayllarni birlashtiradi. U <code>main.cpp</code> da chaqirilgan <code>qoshish()</code> funksiyasining amalda qanday ishlashini <code>math_utils.o</code> faylidan topadi va ulaydi.</li></ol></div><div style="display:contents" dir="auto"><hr id="9cbb1b11-1832-4423-9e53-4c2bf4127c6a"/></div><div style="display:contents" dir="auto"><h1 id="b6237ba0-0f16-4e25-9ebd-e4fa0422f3d4" class="">3-bob. Header Guard — sarlavha himoyasi</h1></div><div style="display:contents" dir="auto"><h2 id="60e1b05d-f4d1-4179-8f86-14d9af5c30b9" class="">3.1. Muammo: takroriy ulash</h2></div><div style="display:contents" dir="auto"><p id="87f03aea-d399-479d-a63b-b419baa0244d" class="">Dasturlashda bitta sarlavha fayli boshqa bir necha fayllar ichida chaqirilishi mumkin. Agar biz hech qanday himoya ishlatmasak, kompilyator bir xil kodni qayta-qayta o&#x27;qiydi va “bu funksiya/sinf allaqachon aniqlangan” deb xato beradi.</p></div><div style="display:contents" dir="auto"><p id="2b89605d-51f6-4370-a053-3ba9ebd9247d" class="">Masalan, agar <code>A.h</code> fayli <code>B.h</code> ni ulasa, <code>main.cpp</code> esa ikkisini ham ulasa, <code>B.h</code> dagi kod ikki marta kiritiladi:</p></div><div style="display:contents" dir="auto"><pre id="78c4f2fb-35f5-4adb-b691-2113dc026fd4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// main.cpp
+#include &quot;A.h&quot;   // A.h ichida #include &quot;B.h&quot; bor
+#include &quot;B.h&quot;   // B.h yana bir marta kiritildi — XATO!</code></pre></div><div style="display:contents" dir="auto"><h2 id="9e39d4fc-8912-4d4e-adc2-e3f808bfb6b1" class="">3.2. Klassik usul: <code>#ifndef</code>, <code>#define</code>, <code>#endif</code></h2></div><div style="display:contents" dir="auto"><p id="af506757-1c8c-40cc-b433-09c0987deda9" class="">Bu usul <strong>Header Guard</strong> deb ataladi va uzoq yillar davomida standart himoya usuli bo&#x27;lib kelgan:</p></div><div style="display:contents" dir="auto"><pre id="73f7a34b-a5b5-4de1-9f25-bd2954240ca3" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// math_utils.h
+#ifndef MATH_UTILS_H    // Agar MATH_UTILS_H aniqlanMAGAN bo&#x27;lsa...
+#define MATH_UTILS_H    // ...uni aniqla va quyidagi kodni o&#x27;qi
+
+int qoshish(int a, int b);
+int ayirish(int a, int b);
+
+#endif                  // Shart tugadi</code></pre></div><div style="display:contents" dir="auto"><p id="b26629d1-1e8b-4f20-ae9e-89b2190f4208" class="">Bu mexanizm quyidagicha ishlaydi: fayl birinchi marta ulanganda <code>MATH_UTILS_H</code> nomi aniqlanmagan bo&#x27;ladi, shuning uchun <code>#ifndef</code> sharti bajariladi va kod o&#x27;qiladi. Ikkinchi marta ulanganda <code>MATH_UTILS_H</code> allaqachon aniqlangan, shuning uchun <code>#ifndef</code> sharti bajarilmaydi va kod o&#x27;tkazib yuboriladi.</p></div><div style="display:contents" dir="auto"><h2 id="cff0f22a-f781-4600-822b-cb67060fc01a" class="">3.3. Zamonaviy usul: <code>#pragma once</code></h2></div><div style="display:contents" dir="auto"><p id="658602ee-8e38-4eb5-95a8-f730ea4a3596" class=""><code>#pragma once</code> — bu Header Guard ning zamonaviy, sodda va eng ko&#x27;p qo&#x27;llaniladigan ko&#x27;rinishidir. U kompilyatorga “ushbu faylni butun loyiha davomida faqat bir marta o&#x27;qi” deb buyruq beradi:</p></div><div style="display:contents" dir="auto"><pre id="0d68108d-246c-4bd9-ab95-457f6e18615e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// math_utils.h
+#pragma once  // Shu birgina qator yetarli!
+
+int qoshish(int a, int b);
+int ayirish(int a, int b);</code></pre></div><div style="display:contents" dir="auto"><p id="dc393a4b-289a-405e-8610-993543fd55d8" class=""><code><strong>#pragma once</strong></code><strong> ning afzalliklari:</strong></p></div><div style="display:contents" dir="auto"><ul id="8a0ec069-7c07-46e1-aa46-5455e3677891" class="bulleted-list"><li style="list-style-type:disc">Yozish <strong>juda oddiy</strong> — faqat bitta qator.</li></ul></div><div style="display:contents" dir="auto"><ul id="a90fb830-2442-4d2f-ab4d-98153c2d4d35" class="bulleted-list"><li style="list-style-type:disc">Nom to&#x27;qnashuvlari xavfi yo&#x27;q (klassik usulda <code>#ifndef</code> nomlari tasodifan bir xil bo&#x27;lib qolishi mumkin).</li></ul></div><div style="display:contents" dir="auto"><ul id="385dc0a9-a0cf-462c-a7c6-04adee693838" class="bulleted-list"><li style="list-style-type:disc">Ko&#x27;pchilik zamonaviy kompilyatorlar tomonidan qo&#x27;llab-quvvatlanadi (GCC, Clang, MSVC).</li></ul></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="67567d69-76a9-45e2-99aa-102ccde144b1"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="301e248a-b3db-4233-8206-f9f6b5523100" class="">Tavsiya: Bugungi kunda <code>#pragma once</code> standart amaliyotga aylangan. Barcha yangi loyihalarda uni ishlatish tavsiya etiladi.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="827248d7-319f-43a0-9e47-9e0128bdb182" class="">3.4. Ikki usulni taqqoslash</h2></div><div style="display:contents" dir="ltr"><table id="3310a42c-71aa-4503-b6ce-8a2761302c02" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="7e533722-4703-4b2f-a309-ca830c757930"><td id="df:K" class=""><strong>Xususiyat</strong></td><td id="qNmW" class=""><code><strong>#ifndef / #define / #endif</strong></code></td><td id="DD;Q" class=""><code><strong>#pragma once</strong></code></td></tr></div><div style="display:contents" dir="ltr"><tr id="40ebaad6-5c9c-4887-b37a-bafa52c9f448"><td id="df:K" class="">Yozish</td><td id="qNmW" class="">3 ta qator kerak</td><td id="DD;Q" class="">Faqat 1 ta qator</td></tr></div><div style="display:contents" dir="ltr"><tr id="f041403f-61e1-40f1-9245-69b18da114a1"><td id="df:K" class="">Nom to&#x27;qnashuvlari</td><td id="qNmW" class="">Xavfi bor</td><td id="DD;Q" class="">Xavfi yo&#x27;q</td></tr></div><div style="display:contents" dir="ltr"><tr id="6edac112-1c94-4dd1-9f1e-ec7f3222a72a"><td id="df:K" class="">Standart</td><td id="qNmW" class="">✅ ISO C++ standarti</td><td id="DD;Q" class="">⚠️ Rasmiy standart emas, lekin barcha kompilyatorlar qo&#x27;llaydi</td></tr></div><div style="display:contents" dir="ltr"><tr id="43b9f4ea-51be-46ed-af7b-ed0ea9198dce"><td id="df:K" class="">Tavsiya</td><td id="qNmW" class="">Eski loyihalar uchun</td><td id="DD;Q" class="">Yangi loyihalar uchun</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="57960981-999b-455e-8b1e-3a20de6ce909"/></div><div style="display:contents" dir="auto"><h1 id="f00f4492-e099-4827-9702-0c87d57c8dee" class="">4-bob. Sinflarni modullarga ajratish</h1></div><div style="display:contents" dir="auto"><h2 id="9cc14f2e-132d-427b-a4ea-b8812fcf690c" class="">4.1. Sinf deklaratsiyasi — sarlavha faylida (.h)</h2></div><div style="display:contents" dir="auto"><p id="c5c69616-0e50-402b-a9fc-2bafd0a2a03e" class="">Sarlavha fayli sinfning <strong>tashqi ko&#x27;rinishi (interfeysi)</strong> hisoblanadi. Unda sinfning qanday ma&#x27;lumotlari (maydonlari) va qanday qobiliyatlari (metodlari) borligi ko&#x27;rsatiladi, lekin metodlar qanday ishlashi yozilmaydi.</p></div><div style="display:contents" dir="auto"><p id="740989b4-3d47-46e8-9aca-f03d7d68365b" class="">Tartib qoidasi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="8985ceb9-038c-46c0-9a35-d780cdf04b92" class="numbered-list" start="1"><li><strong>Header Guard:</strong> <code>#pragma once</code> — doim eng tepada.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="c7cc9b2b-c873-4c53-9752-4d2cf657b84f" class="numbered-list" start="2"><li><strong>Kutubxonalar:</strong> Faqat sinf maydonlari uchun zarur bo&#x27;lgan kutubxonalar.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="633decea-0f00-46d9-a556-586285346778" class="numbered-list" start="3"><li><strong>Sinf deklaratsiyasi:</strong> <code>class SinfNomi { ... };</code></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="c26c196e-bf14-4727-ae10-2370491b588b" class="numbered-list" start="4"><li><strong>Maydonlar:</strong> Odatda <code>private</code> qismda.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="040a48ad-731b-4937-8194-6e5f98092bc7" class="numbered-list" start="5"><li><strong>Metod prototiplari:</strong> Faqat ularning nomi, qaytarish turi va parametrlari. Tanasi yozilmaydi.</li></ol></div><div style="display:contents" dir="auto"><p id="d977ed3e-f25a-4b2c-ac69-1d126f058fdd" class=""><strong>Misol (</strong><code><strong>Talaba.h</strong></code><strong>):</strong></p></div><div style="display:contents" dir="auto"><pre id="3cd21246-60bf-44bf-ab42-c44f4f628b72" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#pragma once
+#include &lt;string&gt;
+
+class Talaba {
+private:
+    // 1. Maydonlar (Attributes)
+    std::string ism;
+    double gpa;
+
+public:
+    // 2. Konstruktor prototipi
+    Talaba(std::string ism_k, double gpa_k);
+
+    // 3. Metodlar prototiplari (Tanasi yo&#x27;q!)
+    void malumotniChiqar();
+    bool stipendiyaOladimi();
+    std::string ismniOl() const;
+    double gpaniOl() const;
+};</code></pre></div><div style="display:contents" dir="auto"><h2 id="def96148-bc63-47cf-993f-f64748134ebe" class="">4.2. Sinf realizatsiyasi — manba faylida (.cpp)</h2></div><div style="display:contents" dir="auto"><p id="932a1d6e-3084-4e41-870d-650a4bdd5876" class="">Bu yerda <code>.h</code> faylida deklaratsiya qilingan metodlarning ichki mantiqi yoziladi. Har bir metod oldidan <code>SinfNomi::</code> operatorini qo&#x27;shish shart — bu kompilyatorga “bu metod aynan shu sinfga tegishli” deb aytish uchun kerak.</p></div><div style="display:contents" dir="auto"><p id="5990e1a3-c675-469d-b08c-630997a9ac36" class=""><strong>Misol (</strong><code><strong>Talaba.cpp</strong></code><strong>):</strong></p></div><div style="display:contents" dir="auto"><pre id="2d21ad37-0c3c-4a2f-9719-59d3fdc61ca7" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &quot;Talaba.h&quot;   // O&#x27;zining sarlavha faylini ulash shart!
+#include &lt;iostream&gt;
+
+// Konstruktorni amalga oshirish
+Talaba::Talaba(std::string ism_k, double gpa_k) {
+    ism = ism_k;
+    gpa = gpa_k;
+}
+
+// Metodlarni amalga oshirish
+void Talaba::malumotniChiqar() {
+    std::cout &lt;&lt; &quot;Talaba: &quot; &lt;&lt; ism &lt;&lt; &quot;, GPA: &quot; &lt;&lt; gpa &lt;&lt; std::endl;
+}
+
+bool Talaba::stipendiyaOladimi() {
+    return gpa &gt;= 4.0;
+}
+
+std::string Talaba::ismniOl() const {
+    return ism;
+}
+
+double Talaba::gpaniOl() const {
+    return gpa;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="e877037a-cd65-4187-bbff-8a7bab6ca0b5" class=""><strong>Nima uchun </strong><code><strong>SinfNomi::</strong></code><strong> kerak?</strong> Chunki <code>.cpp</code> fayli ichida bir nechta sinflarning metodlari bo&#x27;lishi mumkin. Agar <code>::</code> operatorisiz yozilsa, kompilyator buni oddiy funksiya deb tushunadi, sinf metodi deb emas.</p></div><div style="display:contents" dir="auto"><h2 id="9ad66b7d-5b60-4d60-9e62-6c85b26ae85b" class="">4.3. Sinfdan foydalanish — <code>main.cpp</code></h2></div><div style="display:contents" dir="auto"><pre id="afa6a57f-dd90-439e-82f8-399b3586ed35" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &quot;Talaba.h&quot;  // Talaba sinfi interfeysini ulaymiz
+
+int main() {
+    Talaba t1(&quot;Ali Valiyev&quot;, 3.8);
+    Talaba t2(&quot;Sami Rahimov&quot;, 4.2);
+
+    t1.malumotniChiqar();  // Talaba: Ali Valiyev, GPA: 3.8
+    t2.malumotniChiqar();  // Talaba: Sami Rahimov, GPA: 4.2
+
+    if (t2.stipendiyaOladimi()) {
+        std::cout &lt;&lt; t2.ismniOl() &lt;&lt; &quot; stipendiya oladi!&quot; &lt;&lt; std::endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="cfc90759-a2ca-4d33-8957-5cf01aadcfaf" class="">4.4. Loyiha fayllari tuzilishi</h2></div><div style="display:contents" dir="auto"><p id="f9efb008-239f-4600-ab45-44a590436672" class="">Yaxshi tashkil etilgan loyiha quyidagicha ko&#x27;rinishga ega bo&#x27;ladi:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="a671ea31-d93e-47d8-9dc9-0943b2df1da2" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Loyiha/
+├── include/          # Sarlavha fayllari
+│   ├── Talaba.h
+│   ├── Kurs.h
+│   └── math_utils.h
+├── src/              # Manba fayllari
+│   ├── main.cpp
+│   ├── Talaba.cpp
+│   ├── Kurs.cpp
+│   └── math_utils.cpp
+└── README.md</code></pre></div><div style="display:contents" dir="auto"><p id="74b1cc20-7006-4539-8984-f51b773febff" class="">Katta loyihalarda sarlavha fayllarini <code>include/</code> papkasiga, manba fayllarini <code>src/</code> papkasiga ajratish keng tarqalgan amaliyotdir.</p></div><div style="display:contents" dir="auto"><hr id="7a99bcbd-b71d-454b-b11a-01eb267a9f35"/></div><div style="display:contents" dir="auto"><h1 id="2ccdd834-6df5-4dba-8c59-c1ac9c071830" class="">5-bob. Nomlar fazosi (Namespace)</h1></div><div style="display:contents" dir="auto"><h2 id="3d3e5b1a-9d01-4438-97c2-a4cf1369f009" class="">5.1. Muammo: nomlar to&#x27;qnashuvi</h2></div><div style="display:contents" dir="auto"><p id="ae33137c-22e8-40ad-8185-c8901bddd4cb" class="">Tasavvur qiling, bitta guruhda ikkita “Ali” ismli talaba bor. Agar o&#x27;qituvchi “Ali, doskaga chiq!” desa, ikkalasi ham hayron bo&#x27;ladi. Ularni ajratish uchun familiyadan foydalaniladi: “Valiyev Ali” yoki “G&#x27;aniyev Ali”.</p></div><div style="display:contents" dir="auto"><p id="fb51e0fa-05d8-46c2-a37e-390e7bdf3da1" class="">Dasturlashda ham loyiha kattalashganda turli kutubxonalar va modullarda bir xil nomli funksiyalar yoki sinflar uchrab qolishi mumkin. Masalan, ikkita alohida modulda <code>hisoblash()</code> funksiyasi bo&#x27;lishi mumkin. <strong>Namespace (Nomlar fazosi)</strong> — bu funksiyalar, sinflar va o&#x27;zgaruvchilarni nomlangan guruhlar bo&#x27;yicha ajratish mexanizmidir.</p></div><div style="display:contents" dir="auto"><h2 id="a1718798-b913-49c6-8c89-94096cac39d2" class="">5.2. Namespace yaratish sintaksisi</h2></div><div style="display:contents" dir="auto"><pre id="a3a10afd-44ee-42d5-8e32-8e3e7af4e5d8" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">namespace NomlarFazosi {
+    // Bu yerda e&#x27;lon qilingan hamma narsa shu namespace ga tegishli
+    int funksiya();
+    class MeningSinfim { };
+    int ozgaruvchi = 42;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="b75fc77b-9794-4fb9-83a8-06eeae5fdc6b" class="">Namespace ichidagi elementlarga murojaat qilish uchun <strong>Scope Resolution Operator (</strong><code><strong>::</strong></code><strong>)</strong> ishlatiladi:</p></div><div style="display:contents" dir="auto"><pre id="8e0f47fd-3fef-4c3b-9621-9eee2b250ab7" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">NomlarFazosi::funksiya();
+NomlarFazosi::ozgaruvchi;</code></pre></div><div style="display:contents" dir="auto"><p id="44a8f14a-c98e-4902-8f91-dc4a451a4bbc" class="">C++ da <code>std::cout</code> ni ishlatganimizda, aslida biz <code>std</code> (standard) nomlar fazosidagi <code>cout</code> ob&#x27;yektiga murojaat qilamiz.</p></div><div style="display:contents" dir="auto"><h2 id="5dc67623-419b-4abe-ac86-4592c4deb087" class="">5.3. Amaliy misol: bir xil nomli funksiyalar</h2></div><div style="display:contents" dir="auto"><p id="483e1ca1-1f5c-4247-9dec-eb4363789d82" class="">Ikkita modulimiz bo&#x27;ladi: biri kvadratning yuzini, ikkinchisi doiraning yuzini hisoblaydi. Ikkalasi ham <code>hisoblash()</code> deb nomlanadi.</p></div><div style="display:contents" dir="auto"><p id="423e3c1a-6623-406b-aa21-8869b0c3d927" class=""><strong>1-qadam: </strong><code><strong>geometriya.h</strong></code></p></div><div style="display:contents" dir="auto"><pre id="452ede0f-9162-4acd-9cfb-f1966e7ec504" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#pragma once
+
+namespace Kvadrat {
+    double hisoblash(double tomon);
+}
+
+namespace Doira {
+    double hisoblash(double radius);
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2f424bb2-dc60-4f9a-800f-fc240d321a58" class=""><strong>2-qadam: </strong><code><strong>geometriya.cpp</strong></code></p></div><div style="display:contents" dir="auto"><pre id="e7468629-9e64-4c01-a47a-3d35cca67983" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &quot;geometriya.h&quot;
+#include &lt;cmath&gt;  // M_PI va pow uchun
+
+namespace Kvadrat {
+    double hisoblash(double tomon) {
+        return tomon * tomon;
+    }
+}
+
+namespace Doira {
+    double hisoblash(double radius) {
+        return M_PI * radius * radius;
+    }
+}</code></pre></div><div style="display:contents" dir="auto"><p id="7d823eb3-f86c-43ea-a1e7-3e4770aa7396" class=""><strong>3-qadam: </strong><code><strong>main.cpp</strong></code></p></div><div style="display:contents" dir="auto"><pre id="3882467b-29e2-4fd6-9c01-1f849f5d204e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &quot;geometriya.h&quot;
+
+int main() {
+    double r = 5.0;
+    double a = 4.0;
+
+    // Namespace orqali aniq qaysi funksiya kerakligini ko&#x27;rsatamiz
+    std::cout &lt;&lt; &quot;Kvadrat yuzi: &quot; &lt;&lt; Kvadrat::hisoblash(a) &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Doira yuzi: &quot; &lt;&lt; Doira::hisoblash(r) &lt;&lt; std::endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="ba354a58-2758-4bc0-97e6-7f6e4c47d704" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="f927b60d-f7f6-4b23-812c-3142271cc8c3" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Kvadrat yuzi: 16
+Doira yuzi: 78.5398</code></pre></div><div style="display:contents" dir="auto"><p id="82ebe9aa-c143-467d-9a2f-6f70c690b02d" class=""><code>Kvadrat::hisoblash</code> va <code>Doira::hisoblash</code> — nomlar bir xil, lekin ular butunlay boshqa funksiyalar. Namespace ularni bir-biridan aniq ajratib turadi.</p></div><div style="display:contents" dir="auto"><h2 id="79b14d6b-a7f5-47c2-835a-0f47c28c31c0" class="">5.4. <code>using</code> direktivasi</h2></div><div style="display:contents" dir="auto"><p id="0d481d9a-407e-4ef0-bb83-354b50cea73c" class="">Har safar <code>std::cout</code>, <code>std::endl</code> deb yozish noqulay bo&#x27;lishi mumkin. <code>using</code> direktivasi yordamida namespace ni “ochish” mumkin:</p></div><div style="display:contents" dir="auto"><pre id="ba46bc4c-e624-4d53-88dc-eb64fb415fea" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// 1-usul: Butun namespace ni ochish (kichik dasturlar uchun)
+using namespace std;
+cout &lt;&lt; &quot;Salom&quot; &lt;&lt; endl;  // std:: kerak emas
+
+// 2-usul: Faqat kerakli elementni ochish (tavsiya etiladi)
+using std::cout;
+using std::endl;
+cout &lt;&lt; &quot;Salom&quot; &lt;&lt; endl;
+
+// 3-usul: Har safar to&#x27;liq yozish (eng xavfsiz)
+std::cout &lt;&lt; &quot;Salom&quot; &lt;&lt; std::endl;</code></pre></div><div style="display:contents" dir="ltr"><figure class="block-color-orange_background callout" style="white-space:pre-wrap;display:flex" id="89968c50-eac2-4637-b0ae-3e39185aeccd"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="5fac5deb-692e-45e1-b841-329891568b4c" class="">Muhim: <code>using namespace std;</code> ni sarlavha fayllarida (.h) ishlatish TAQIQLANADI! Chunki bu header ni ulagan barcha fayllarda nom to&#x27;qnashuvlarini keltirib chiqarishi mumkin. Sarlavha fayllarida har doim to&#x27;liq nom (<code>std::string</code>, <code>std::cout</code>) yozing. Manba fayllarida (.cpp) esa ehtiyotkorlik bilan ishlatish mumkin.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="d032b157-984c-416e-be7f-db308019baf9" class="">5.5. Ichma-ich namespace lar</h2></div><div style="display:contents" dir="auto"><p id="d89465d0-9603-450d-bcd8-b44f0fa59770" class="">Namespace lar bir-birining ichiga joylashtirilishi mumkin. Bu katta loyihalarda modullarni ierarxik tarzda tashkil qilishda foydali:</p></div><div style="display:contents" dir="auto"><pre id="5a354179-e039-4fe7-aca5-3b8e91468dd6" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">namespace Loyiha {
+    namespace Foydalanuvchi {
+        class Admin {
+            // ...
+        };
+
+        class Mehmon {
+            // ...
+        };
+    }
+
+    namespace MalumotlarBazasi {
+        void ulanish();
+        void yopish();
+    }
+}
+
+// Foydalanish
+Loyiha::Foydalanuvchi::Admin admin;
+Loyiha::MalumotlarBazasi::ulanish();</code></pre></div><div style="display:contents" dir="auto"><p id="0c8ef0cf-7b09-49da-9791-457c86afad28" class="">C++17 da ichma-ich namespace larni qisqa yozish mumkin:</p></div><div style="display:contents" dir="auto"><pre id="baaab06d-413e-4ecf-91c6-f38b88eed6b9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// C++17 sintaksisi
+namespace Loyiha::Foydalanuvchi {
+    class Admin { /* ... */ };
+}</code></pre></div><div style="display:contents" dir="auto"><p id="71d83ee4-8f69-4d46-94fd-078fc55b3c80" class="">Namespace — bu loyihani tartibga soluvchi “papka” tizimiga o&#x27;xshaydi. Fayl tizimida qanday qilib bir xil nomli rasmni turli papkalarda saqlash mumkin bo&#x27;lsa, kodda ham shunday.</p></div><div style="display:contents" dir="auto"><h2 id="3072d8d8-ee66-46ea-9bad-448020238669" class="">5.6. Nomsiz namespace — fayl darajasidagi izolyatsiya</h2></div><div style="display:contents" dir="auto"><p id="e604a8de-b04d-414c-a3cd-7de1011166bd" class="">Agar namespace ga nom berilmasa, undagi elementlar faqat <strong>shu fayl ichida</strong> ko&#x27;rinadi. Bu C dagi <code>static</code> kalit so&#x27;zining zamonaviy alternatividir:</p></div><div style="display:contents" dir="auto"><pre id="645ce751-00d5-435e-a441-4f455f76024b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// yordamchi.cpp
+namespace {
+    // Bu funksiya faqat shu fayl ichida ishlatilishi mumkin
+    int ichkiFunksiya() {
+        return 42;
+    }
+}
+
+void tashqiFunksiya() {
+    int natija = ichkiFunksiya();  // Ishlaydi
+}
+
+// boshqa_fayl.cpp
+// ichkiFunksiya();  // XATO! Bu yerda ko&#x27;rinmaydi</code></pre></div><div style="display:contents" dir="auto"><p id="1a0eb5ef-6bbd-40a3-98ce-dacb20328735" class="">Bu usul loyiha ichidagi yordamchi funksiyalarni boshqa modullardan yashirish uchun ishlatiladi.</p></div><div style="display:contents" dir="auto"><hr id="8e22d596-ae93-4915-afa8-9f5ca334d77b"/></div><div style="display:contents" dir="auto"><h1 id="84e45a42-2cda-4140-bf00-a5591ee3bc9a" class="">6-bob. Amaliy loyiha — talabalar boshqaruv tizimi</h1></div><div style="display:contents" dir="auto"><p id="cd94fea7-0e19-47b8-bc91-7bd4f8c17112" class="">Keling, barcha o&#x27;rgangan bilimlarimizni bitta loyihada qo&#x27;llaymiz. Loyihamiz uchta moduldan iborat bo&#x27;ladi: <code>Talaba</code>, <code>Kurs</code> va asosiy dastur. Barcha sinflar <code>Universitet</code> namespace ichida joylashadi.</p></div><div style="display:contents" dir="auto"><p id="f1e7a717-b751-479b-82d0-eeb2df140085" class=""><code><strong>Talaba.h</strong></code> — Talaba sinfi interfeysi:</p></div><div style="display:contents" dir="auto"><pre id="c7d0981a-9898-4bcc-a4af-90c25ab5ef6a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#pragma once
+#include &lt;string&gt;
+#include &lt;iostream&gt;
+
+namespace Universitet {
+
+class Talaba {
+private:
+    std::string ism;
+    int id;
+    double gpa;
+
+public:
+    Talaba(const std::string &amp;ism, int id, double gpa);
+
+    std::string ismniOl() const;
+    int idniOl() const;
+    double gpaniOl() const;
+    void gpaniYangila(double yangiGpa);
+    void malumotChiqar() const;
+    bool alochiMi() const;
+};
+
+}  // namespace Universitet</code></pre></div><div style="display:contents" dir="auto"><p id="1c6ad612-4f8d-412c-b416-55bf4508e195" class=""><code><strong>Talaba.cpp</strong></code> — Talaba sinfi realizatsiyasi:</p></div><div style="display:contents" dir="auto"><pre id="2cade03f-5b57-4ebe-b31f-dae18375c8c4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &quot;Talaba.h&quot;
+
+namespace Universitet {
+
+Talaba::Talaba(const std::string &amp;ism, int id, double gpa)
+    : ism(ism), id(id), gpa(gpa) {}
+
+std::string Talaba::ismniOl() const { return ism; }
+int Talaba::idniOl() const { return id; }
+double Talaba::gpaniOl() const { return gpa; }
+
+void Talaba::gpaniYangila(double yangiGpa) {
+    if (yangiGpa &gt;= 0.0 &amp;&amp; yangiGpa &lt;= 4.0) {
+        gpa = yangiGpa;
+    }
+}
+
+void Talaba::malumotChiqar() const {
+    std::cout &lt;&lt; &quot;ID: &quot; &lt;&lt; id &lt;&lt; &quot; | &quot; &lt;&lt; ism
+              &lt;&lt; &quot; | GPA: &quot; &lt;&lt; gpa
+              &lt;&lt; (alochiMi() ? &quot; (A&#x27;lochi)&quot; : &quot;&quot;) &lt;&lt; std::endl;
+}
+
+bool Talaba::alochiMi() const {
+    return gpa &gt;= 3.5;
+}
+
+}  // namespace Universitet</code></pre></div><div style="display:contents" dir="auto"><p id="47c0e01e-c5c6-41cd-bc71-2ee1fb10ec76" class=""><code><strong>Kurs.h</strong></code> — Kurs sinfi interfeysi:</p></div><div style="display:contents" dir="auto"><pre id="42089edd-533b-4ed1-b39a-4b8e1335ccf4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#pragma once
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &quot;Talaba.h&quot;
+
+namespace Universitet {
+
+class Kurs {
+private:
+    std::string nomi;
+    int kredit;
+    std::vector&lt;Talaba*&gt; talabalar;
+
+public:
+    Kurs(const std::string &amp;nomi, int kredit);
+
+    void talabaQoshish(Talaba *t);
+    void royxatChiqar() const;
+    int talabalarSoni() const;
+};
+
+}  // namespace Universitet</code></pre></div><div style="display:contents" dir="auto"><p id="02b76951-5a86-4de4-8c35-7ca456e156c0" class=""><code><strong>Kurs.cpp</strong></code> — Kurs sinfi realizatsiyasi:</p></div><div style="display:contents" dir="auto"><pre id="b1173971-2fbd-4674-bffe-8ec10dfdd5f0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &quot;Kurs.h&quot;
+
+namespace Universitet {
+
+Kurs::Kurs(const std::string &amp;nomi, int kredit)
+    : nomi(nomi), kredit(kredit) {}
+
+void Kurs::talabaQoshish(Talaba *t) {
+    talabalar.push_back(t);
+    std::cout &lt;&lt; t-&gt;ismniOl() &lt;&lt; &quot; &#x27;&quot; &lt;&lt; nomi &lt;&lt; &quot;&#x27; kursiga qo&#x27;shildi&quot; &lt;&lt; std::endl;
+}
+
+void Kurs::royxatChiqar() const {
+    std::cout &lt;&lt; &quot;\n=== &quot; &lt;&lt; nomi &lt;&lt; &quot; (&quot; &lt;&lt; kredit &lt;&lt; &quot; kredit) ===&quot; &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Talabalar soni: &quot; &lt;&lt; talabalar.size() &lt;&lt; std::endl;
+    for (const auto *t : talabalar) {
+        t-&gt;malumotChiqar();
+    }
+}
+
+int Kurs::talabalarSoni() const { return talabalar.size(); }
+
+}  // namespace Universitet</code></pre></div><div style="display:contents" dir="auto"><p id="4d6a2282-9035-4e7f-8b2f-bc914dac83c8" class=""><code><strong>main.cpp</strong></code> — asosiy dastur:</p></div><div style="display:contents" dir="auto"><pre id="7bb5ea55-740b-433a-b107-cd8e7e8c7ab0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &quot;Talaba.h&quot;
+#include &quot;Kurs.h&quot;
+
+using Universitet::Talaba;
+using Universitet::Kurs;
+
+int main() {
+    // Talabalar yaratish
+    Talaba t1(&quot;Ali Valiyev&quot;, 101, 3.8);
+    Talaba t2(&quot;Vali Karimov&quot;, 102, 3.5);
+    Talaba t3(&quot;Sami Rahimov&quot;, 103, 4.0);
+    Talaba t4(&quot;Nodira Aliyeva&quot;, 104, 3.9);
+
+    // Kurslar yaratish
+    Kurs dasturlash(&quot;C++ Dasturlash&quot;, 5);
+    Kurs matematika(&quot;Oliy Matematika&quot;, 4);
+
+    // Talabalarni kurslarga qo&#x27;shish
+    std::cout &lt;&lt; &quot;=== TALABALAR QO&#x27;SHISH ===&quot; &lt;&lt; std::endl;
+    dasturlash.talabaQoshish(&amp;t1);
+    dasturlash.talabaQoshish(&amp;t2);
+    dasturlash.talabaQoshish(&amp;t3);
+    matematika.talabaQoshish(&amp;t1);
+    matematika.talabaQoshish(&amp;t4);
+
+    // Kurs ro&#x27;yxatlarini chiqarish
+    dasturlash.royxatChiqar();
+    matematika.royxatChiqar();
+
+    // GPA yangilash
+    std::cout &lt;&lt; &quot;\n=== GPA YANGILASH ===&quot; &lt;&lt; std::endl;
+    t2.gpaniYangila(3.7);
+    std::cout &lt;&lt; t2.ismniOl() &lt;&lt; &quot; ning yangi GPA si: &quot; &lt;&lt; t2.gpaniOl() &lt;&lt; std::endl;
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="0aa248fe-0406-468a-b980-13ec45cd5c27" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="e4cead7e-a9a7-47fb-b36a-a2fc32f23b3b" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">=== TALABALAR QO&#x27;SHISH ===
+Ali Valiyev &#x27;C++ Dasturlash&#x27; kursiga qo&#x27;shildi
+Vali Karimov &#x27;C++ Dasturlash&#x27; kursiga qo&#x27;shildi
+Sami Rahimov &#x27;C++ Dasturlash&#x27; kursiga qo&#x27;shildi
+Ali Valiyev &#x27;Oliy Matematika&#x27; kursiga qo&#x27;shildi
+Nodira Aliyeva &#x27;Oliy Matematika&#x27; kursiga qo&#x27;shildi
+
+=== C++ Dasturlash (5 kredit) ===
+Talabalar soni: 3
+ID: 101 | Ali Valiyev | GPA: 3.8 (A&#x27;lochi)
+ID: 102 | Vali Karimov | GPA: 3.5 (A&#x27;lochi)
+ID: 103 | Sami Rahimov | GPA: 4 (A&#x27;lochi)
+
+=== Oliy Matematika (4 kredit) ===
+Talabalar soni: 2
+ID: 101 | Ali Valiyev | GPA: 3.8 (A&#x27;lochi)
+ID: 104 | Nodira Aliyeva | GPA: 3.9 (A&#x27;lochi)
+
+=== GPA YANGILASH ===
+Vali Karimov ning yangi GPA si: 3.7</code></pre></div><div style="display:contents" dir="auto"><hr id="e980870f-d794-4f79-9315-88fae023d6f9"/></div><div style="display:contents" dir="auto"><h1 id="7313282e-2c7b-4d8f-ab8f-9659cf2179a8" class="">7-bob. Xulosa va tavsiyalar</h1></div><div style="display:contents" dir="auto"><h2 id="8a6a20ce-1003-4175-bf25-45862f297ffc" class="">7.1. Asosiy tushunchalar xulosa jadvali</h2></div><div style="display:contents" dir="ltr"><table id="49711812-94bd-4aed-8d1d-41e626c9c849" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2338a336-9d37-4bab-9e22-42dd1536dba9"><td id="}Kdn" class=""><strong>Tushuncha</strong></td><td id="=QTk" class=""><strong>Tavsifi</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="75ce5547-eb31-4a3c-8f03-bd8d41e3e2a2"><td id="}Kdn" class=""><strong>Sarlavha fayli (.h)</strong></td><td id="=QTk" class="">Deklaratsiya — &quot;nima bor?&quot; (interfeys)</td></tr></div><div style="display:contents" dir="ltr"><tr id="aa71a6c0-5fd7-442d-a58c-bff8857ef50a"><td id="}Kdn" class=""><strong>Manba fayli (.cpp)</strong></td><td id="=QTk" class="">Realizatsiya — &quot;qanday ishlaydi?&quot; (ichki mantiq)</td></tr></div><div style="display:contents" dir="ltr"><tr id="d275c495-d640-4976-85ac-2748534ae5ed"><td id="}Kdn" class=""><code><strong>#pragma once</strong></code></td><td id="=QTk" class="">Sarlavha faylini takroriy ulanishdan himoya qilish</td></tr></div><div style="display:contents" dir="ltr"><tr id="a6fffff2-ab5d-44a5-a099-775bf9dcc58e"><td id="}Kdn" class=""><code><strong>#include &lt;...&gt;</strong></code></td><td id="=QTk" class="">Standart kutubxonalarni ulash</td></tr></div><div style="display:contents" dir="ltr"><tr id="3a409a17-5f40-4b2e-bfd6-4db35753dc3e"><td id="}Kdn" class=""><code><strong>#include &quot;...&quot;</strong></code></td><td id="=QTk" class="">O&#x27;z fayllarimizni ulash</td></tr></div><div style="display:contents" dir="ltr"><tr id="143dd7c5-5103-488a-8ec3-c5c7104ce546"><td id="}Kdn" class=""><code><strong>SinfNomi::</strong></code></td><td id="=QTk" class="">.cpp da metodning qaysi sinfga tegishliligini bildirish</td></tr></div><div style="display:contents" dir="ltr"><tr id="779c2aca-84a1-4c27-894c-b5c4e37e55b4"><td id="}Kdn" class=""><strong>Namespace</strong></td><td id="=QTk" class="">Nomlarni guruhlash, to&#x27;qnashuvlarni oldini olish</td></tr></div><div style="display:contents" dir="ltr"><tr id="106a837c-b772-4d40-9deb-7c312d25307c"><td id="}Kdn" class=""><code><strong>::</strong></code></td><td id="=QTk" class="">Scope Resolution Operator — sohani aniqlash</td></tr></div><div style="display:contents" dir="ltr"><tr id="d72e09b9-b637-41b5-a46c-a0dbe1fa73cb"><td id="}Kdn" class=""><code><strong>using</strong></code></td><td id="=QTk" class="">Namespace ni ochish / qisqartirish</td></tr></div><div style="display:contents" dir="ltr"><tr id="8ef83e44-2187-479c-a161-8b4926271cc3"><td id="}Kdn" class=""><strong>Linker</strong></td><td id="=QTk" class="">Obyekt fayllarni birlashtirish, deklaratsiya va realizatsiyani bog&#x27;lash</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="f557ccaa-14fb-49e8-9bae-8d0d76511188" class="">7.2. Eng ko&#x27;p yo&#x27;l qo&#x27;yiladigan xatolar</h2></div><div style="display:contents" dir="auto"><ol type="1" id="84f25877-9385-42ee-9181-12a74b9effc8" class="numbered-list" start="1"><li><strong>Sinf deklaratsiyasidan keyin nuqtali vergulni unutish</strong> — <code>.h</code> faylida <code>class Talaba { ... }</code> dan keyin <code>};</code> qo&#x27;yishni ko&#x27;pincha unutishadi. Bu tushunarsiz kompilyatsiya xatolariga olib keladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2ced687e-5c84-48f9-8d44-270dc6d00121" class="numbered-list" start="2"><li><code><strong>::</strong></code><strong> operatorini tashlab ketish</strong> — <code>.cpp</code> faylida <code>void malumotniChiqar()</code> deb yozsangiz, bu oddiy funksiya bo&#x27;lib qoladi, sinf metodi emas. To&#x27;g&#x27;risi: <code>void Talaba::malumotniChiqar()</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8133191c-667f-47b9-980e-e91676624581" class="numbered-list" start="3"><li><strong>Maydonlarni </strong><code><strong>.cpp</strong></code><strong> da qayta e&#x27;lon qilish</strong> — ba&#x27;zi boshlovchilar metod ichida <code>std::string ism;</code> deb qayta yozishadi. Maydonlar allaqachon <code>.h</code> da e&#x27;lon qilingan — <code>.cpp</code> da ulardan shunchaki foydalanish kerak.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="6c6867e6-8cac-4040-8ecd-e933dcf06211" class="numbered-list" start="4"><li><code><strong>#pragma once</strong></code><strong> ni unutish</strong> — sarlavha fayli himoyasiz qolsa, takroriy ulash xatolariga olib keladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="93007df8-624c-4305-92d8-300eac356468" class="numbered-list" start="5"><li><code><strong>.h</strong></code><strong> faylda </strong><code><strong>using namespace std;</strong></code><strong> yozish</strong> — bu header ni ulagan barcha fayllarda nom to&#x27;qnashuvlarini keltirib chiqaradi. Sarlavha fayllarida doim <code>std::string</code>, <code>std::cout</code> deb to&#x27;liq yozing.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1676fa43-e903-4920-9afc-5f9b44cd21d4" class="numbered-list" start="6"><li><strong>O&#x27;zining header faylini </strong><code><strong>.cpp</strong></code><strong> da ulamaslik</strong> — <code>Talaba.cpp</code> da <code>#include &quot;Talaba.h&quot;</code> yozmaslik xatolarga olib keladi.</li></ol></div><div style="display:contents" dir="auto"><h2 id="487412b4-fa8b-44e7-825d-62e4d9cbaeb8" class="">7.3. Mustaqil mashqlar</h2></div><div style="display:contents" dir="auto"><p id="495ffc9d-17db-4d44-939e-94b20594243f" class=""><strong>1-mashq (oson):</strong> <code>string_utils.h</code> va <code>string_utils.cpp</code> moduli yarating. Unda <code>kattaHarfga()</code>, <code>kichikHarfga()</code>, <code>teskariQilish()</code> funksiyalari bo&#x27;lsin. <code>main.cpp</code> dan ularni chaqirib sinab ko&#x27;ring.</p></div><div style="display:contents" dir="auto"><p id="caf36960-e97c-4382-b23f-2546adaa3f40" class=""><strong>2-mashq (o&#x27;rta):</strong> <code>Kitob</code> sinfini modullarga ajrating (<code>Kitob.h</code>, <code>Kitob.cpp</code>). Maydonlar: nomi, muallif, yili, narxi. Metodlar: malumotChiqar, narxniYangila, eskiMi (50 yildan eski bo&#x27;lsa true). Barchasini <code>Kutubxona</code> namespace ichiga joylashtiring.</p></div><div style="display:contents" dir="auto"><p id="24fd6e5c-8881-47f2-9bb7-598d96bb0570" class=""><strong>3-mashq (murakkab):</strong> 6-bobdagi loyihaga <code>Oqituvchi</code> sinfini qo&#x27;shing (<code>Oqituvchi.h</code>, <code>Oqituvchi.cpp</code>). Har bir kursga o&#x27;qituvchi biriktirilsin. Barchasini <code>Universitet</code> namespace ichida tashkil qiling.</p></div><div style="display:contents" dir="auto"><p id="b9be95eb-b4af-405e-b58b-896f2cfe1623" class=""><strong>4-mashq (qo&#x27;shimcha):</strong> Loyiha tuzilmasini professional ko&#x27;rinishga keltiring: sarlavha fayllarini <code>include/</code> papkasiga, manba fayllarini <code>src/</code> papkasiga ajrating. <code>CMakeLists.txt</code> fayli yordamida loyihani quring.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

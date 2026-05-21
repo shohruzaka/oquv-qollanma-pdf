@@ -1,0 +1,1291 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Xatoliklar bilan ishlash. try, catch, throw. Standart va Custom xatolik turlari.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="33abf1d8-d31f-8168-ba3a-db11a7712cd8" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/shield_green.svg"/></div><h1 class="page-title" dir="auto">Xatoliklar bilan ishlash. try, catch, throw. Standart va Custom xatolik turlari.</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="4b8a4786-4014-4307-80ca-4041fd3c6199" class="">C++ dasturlash tilida <strong>xatoliklar bilan ishlash (exception handling)</strong> — bu dastur ijrosi davomida kutilmagan holatlar yuzaga kelganida dasturning to&#x27;xtab qolishi yoki noto&#x27;g&#x27;ri natija berishining oldini olish uchun mo&#x27;ljallangan mexanizmdir. Bu mexanizm <code>try</code>, <code>catch</code> va <code>throw</code> kalit so&#x27;zlari orqali amalga oshiriladi. Xatoliklarni to&#x27;g&#x27;ri boshqarish zamonaviy dasturlashning ajralmas qismi bo&#x27;lib, ishonchli va barqaror dasturlar yaratishning asosiy shartidir.</p></div><div style="display:contents" dir="auto"><hr id="3c2ca463-4611-4543-88a5-63310ed4a076"/></div><div style="display:contents" dir="auto"><h1 id="12317620-af1c-434c-a164-06a7d8f254f3" class="">1-bob. Xatoliklar bilan ishlashga kirish</h1></div><div style="display:contents" dir="auto"><h2 id="6e41b047-c872-4bcc-a531-c12da38b281d" class="">1.1. Muammo: dasturda xatoliklar nima uchun yuzaga keladi?</h2></div><div style="display:contents" dir="auto"><p id="7a92863c-cefb-4d62-aa0b-4bc532e8c3d8" class="">Dastur yozish jarayonida dasturchi barcha vaziyatlarni oldindan ko&#x27;ra olmasligi tabiiy holdir. Dastur foydalanuvchi bilan, fayl tizimi bilan, tarmoq bilan va boshqa tashqi resurslar bilan ishlaydi — bu resurslarning har biri kutilmagan holatlarga olib kelishi mumkin.</p></div><div style="display:contents" dir="auto"><p id="bdc43953-e0e0-49b3-acbf-2a3370e4b98c" class="">Xatoliklarning eng ko&#x27;p uchraydigan turlari:</p></div><div style="display:contents" dir="auto"><ul id="125ba531-07c3-4433-85f3-2ec599907051" class="bulleted-list"><li style="list-style-type:disc"><strong>Foydalanuvchi xatoligi:</strong> Noto&#x27;g&#x27;ri ma&#x27;lumot kiritish (masalan, son o&#x27;rniga harf kiritish, manfiy yosh qiymati berish).</li></ul></div><div style="display:contents" dir="auto"><ul id="b3dd5611-a206-4a53-8fd1-5da6978ec38f" class="bulleted-list"><li style="list-style-type:disc"><strong>Mantiqiy xatolik:</strong> Nolga bo&#x27;lish, massiv chegarasidan chiqish, manfiy sondan ildiz olish.</li></ul></div><div style="display:contents" dir="auto"><ul id="37db81e2-d505-4222-8cf2-d7eb325527e8" class="bulleted-list"><li style="list-style-type:disc"><strong>Resurs xatoligi:</strong> Fayl topilmasligi, xotira yetishmasligi, tarmoq uzilishi.</li></ul></div><div style="display:contents" dir="auto"><ul id="db5c438a-7559-445e-b033-583384a88c0c" class="bulleted-list"><li style="list-style-type:disc"><strong>Tizim xatoligi:</strong> Operatsion tizim tomonidan qaytariladigan xatolar.</li></ul></div><div style="display:contents" dir="auto"><h2 id="4b074cb4-164c-42ac-ba1b-ddea91992c5a" class="">1.2. An&#x27;anaviy yondashuv va uning kamchiliklari</h2></div><div style="display:contents" dir="auto"><p id="ce153521-ee9a-4d7b-a51f-333dcdef7331" class="">C++ da xatoliklarni boshqarishning exception mexanizmidan oldingi an&#x27;anaviy usuli — <strong>qaytarish kodlari (return codes)</strong> orqali ishlash edi. Har bir funksiya muvaffaqiyatli bo&#x27;lsa <code>0</code>, xato bo&#x27;lsa boshqa qiymat qaytarardi:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="8ff61d6e-3e65-4e04-8cd0-cf64b29d36cf" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+int bolish(int a, int b, double &amp;natija) {
+    if (b == 0) {
+        return -1;  // Xato kodi: nolga bo&#x27;lish
+    }
+    natija = (double)a / b;
+    return 0;  // Muvaffaqiyat
+}
+
+int main() {
+    double natija;
+    int kod = bolish(10, 0, natija);
+
+    if (kod == -1) {
+        cout &lt;&lt; &quot;Xato: nolga bo&#x27;lib bo&#x27;lmaydi!&quot; &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; &quot;Natija: &quot; &lt;&lt; natija &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="207f4930-729e-4d8d-968c-41b83cc3e6f3" class="">Bu yondashuv ishlaydi, lekin bir qator jiddiy kamchiliklarga ega:</p></div><div style="display:contents" dir="auto"><ul id="b944be42-6710-4a87-b763-5678f1306ed2" class="bulleted-list"><li style="list-style-type:disc"><strong>Kodni o&#x27;qish qiyinlashadi:</strong> Har bir funksiya chaqiruvidan keyin xato kodni tekshirish zarur — bu asosiy mantiqni &quot;ifloslashtiradi&quot;.</li></ul></div><div style="display:contents" dir="auto"><ul id="4d11f859-eb71-4c11-874d-afbd56b8d7db" class="bulleted-list"><li style="list-style-type:disc"><strong>Xatoni e&#x27;tiborsiz qoldirish oson:</strong> Dasturchi <code>if</code> tekshiruvini yozishni unutishi mumkin va xato hech qanday ogohlantirushsiz e&#x27;tibordan chetda qoladi.</li></ul></div><div style="display:contents" dir="auto"><ul id="46f6dc86-9b6c-416a-a9d6-a4dea79dc762" class="bulleted-list"><li style="list-style-type:disc"><strong>Konstruktorlarda ishlamaydi:</strong> Konstruktor hech narsa qaytarmaydi, shuning uchun qaytarish kodi usuli konstruktorlarda qo&#x27;llab bo&#x27;lmaydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="58e23d52-e19c-4cd4-991d-71a9bc0aa9de" class="bulleted-list"><li style="list-style-type:disc"><strong>Chuqur chaqiruv zanjirlarida noqulay:</strong> Agar funksiya A funksiya B ni, B esa C ni chaqirsa va xato C da yuzaga kelsa, xato kodi A gacha bosqichma-bosqich uzatilishi kerak.</li></ul></div><div style="display:contents" dir="auto"><h2 id="b72835c7-7722-4666-b722-9573b3a33c71" class="">1.3. Exception mexanizmi — zamonaviy yechim</h2></div><div style="display:contents" dir="auto"><p id="21c111c0-64d9-49eb-9713-7e562db667fb" class="">C++ ning exception (istisno) mexanizmi yuqoridagi barcha muammolarni hal qiladi. U uchta kalit so&#x27;zga asoslanadi:</p></div><div style="display:contents" dir="auto"><ul id="ca0be6d0-bc1a-45d7-bfd6-c08e6d921728" class="bulleted-list"><li style="list-style-type:disc"><code><strong>throw</strong></code> — xatolik sodir bo&#x27;lganda istisno &quot;otish&quot; (tashlash).</li></ul></div><div style="display:contents" dir="auto"><ul id="9a4c8960-4109-40f5-a694-13590c76d900" class="bulleted-list"><li style="list-style-type:disc"><code><strong>try</strong></code> — xatolik yuzaga kelishi mumkin bo&#x27;lgan kodni &quot;kuzatish&quot;.</li></ul></div><div style="display:contents" dir="auto"><ul id="751f5a2e-7805-441e-a89d-f7f6748aff76" class="bulleted-list"><li style="list-style-type:disc"><code><strong>catch</strong></code> — otilgan istisnoni &quot;ushlash&quot; va qayta ishlash.</li></ul></div><div style="display:contents" dir="auto"><p id="03d3bc88-6895-4ad5-a604-16cfefdda5b4" class="">Bu mexanizmning eng muhim xususiyati shundaki, u <strong>asosiy dastur mantiqini xatolarni qayta ishlash mantiqidan ajratib qo&#x27;yadi</strong>. Dasturchi asosiy kodda faqat &quot;nima qilish kerak&quot; haqida fikrlaydi, xatolarni esa alohida blokda boshqaradi.</p></div><div style="display:contents" dir="auto"><h2 id="d8a68f19-aa85-45b0-bb28-c94943bf7f23" class="">1.4. Exception mexanizmining ishlash tamoyili</h2></div><div style="display:contents" dir="auto"><p id="fd7a2919-e8f5-4566-95c0-aefae9c4bddb" class="">Exception mexanizmi quyidagi ketma-ketlikda ishlaydi:</p></div><div style="display:contents" dir="auto"><ol type="1" id="baf16687-e23c-4e7a-bd68-495576dad074" class="numbered-list" start="1"><li>Dastur <code>try</code> bloki ichidagi kodni bajarishni boshlaydi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="5ac01944-21bf-473b-b280-a4b2c72ae54f" class="numbered-list" start="2"><li>Agar xato yuzaga kelmasa — <code>catch</code> bloki o&#x27;tkazib yuboriladi va dastur odatdagidek davom etadi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="5f064370-9ad9-4901-90f7-1c2384ce01d4" class="numbered-list" start="3"><li>Agar xato yuzaga kelsa — <code>throw</code> operatori istisno obyektini &quot;otadi&quot;.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="dcd05e89-504d-4b96-8f53-9941f3ce7043" class="numbered-list" start="4"><li>Dastur ijrosi darhol to&#x27;xtatiladi va mos <code>catch</code> bloki qidiriladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f2cb813b-40ec-43a1-9929-fc6941277885" class="numbered-list" start="5"><li>Mos <code>catch</code> topilsa — undagi kod bajariladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="6ef0e527-1006-4526-93f7-9c5648085b5a" class="numbered-list" start="6"><li>Mos <code>catch</code> topilmasa — dastur <code>std::terminate()</code> funksiyasi orqali to&#x27;xtatiladi.</li></ol></div><div style="display:contents" dir="auto"><p id="2ff5c08b-a685-4186-b9f6-2cc52c5fc675" class="">Bu jarayonni hayotiy misolga o&#x27;xshatish mumkin: siz restoranda ovqat buyurtma qilasiz (<code>try</code>). Agar oshpaz ovqatni kuydirsa, u buni ofitsiantga bildiradi (<code>throw</code>). Ofitsiant esa sizga kechirim so&#x27;rab, boshqa taom taklif qiladi (<code>catch</code>). Agar hech kim muammoni hal qila olmasa — restoran yopiladi (<code>terminate</code>).</p></div><div style="display:contents" dir="auto"><hr id="871ee627-f0d5-44aa-a62d-6f14bfb5475a"/></div><div style="display:contents" dir="auto"><h1 id="415cd705-d347-4438-bfbf-711cfa6740fd" class="">2-bob. <code>try</code>, <code>catch</code>, <code>throw</code> operatorlari</h1></div><div style="display:contents" dir="auto"><h2 id="c738c986-cfea-46f1-887e-bff74fc5e7f1" class="">2.1. Asosiy sintaksis</h2></div><div style="display:contents" dir="auto"><p id="bdd37446-13a1-4af2-9305-3367eae9f392" class="">Exception mexanizmining umumiy sintaksisi quyidagicha:</p></div><div style="display:contents" dir="auto"><pre id="07bb22cb-1ad0-4e4c-8257-caa52e762ad6" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">try {
+    // Xato yuzaga kelishi mumkin bo&#x27;lgan kod
+    // Agar xatolik bo&#x27;lsa — throw bilan istisno otiladi
+    throw qiymat;  // istisno otish
+}
+catch (tur1 o&#x27;zgaruvchi1) {
+    // tur1 tipidagi istisnoni qayta ishlash
+}
+catch (tur2 o&#x27;zgaruvchi2) {
+    // tur2 tipidagi istisnoni qayta ishlash
+}
+catch (...) {
+    // Har qanday turdagi istisnoni ushlash (universal catch)
+}</code></pre></div><div style="display:contents" dir="auto"><p id="c77c0bc1-f9ed-4f5d-82b1-e1b2e2f4e584" class="">Bu yerda:</p></div><div style="display:contents" dir="auto"><ul id="eeb28240-c56e-421b-a4ba-0c68aebc72b8" class="bulleted-list"><li style="list-style-type:disc"><code>try</code> bloki — xato yuzaga kelishi mumkin bo&#x27;lgan kodni o&#x27;rab turadi.</li></ul></div><div style="display:contents" dir="auto"><ul id="cc8cec6a-30a8-4b44-8313-77c136c14902" class="bulleted-list"><li style="list-style-type:disc"><code>throw</code> — istisnoni &quot;otadi&quot; (istisno har qanday turdagi qiymat bo&#x27;lishi mumkin).</li></ul></div><div style="display:contents" dir="auto"><ul id="b00268fe-2b84-49e5-8137-cb28b86c91cf" class="bulleted-list"><li style="list-style-type:disc"><code>catch</code> bloki — otilgan istisnoni turga qarab ushlaydi va qayta ishlaydi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="b7f14df2-7cbf-43a7-8009-1de512f1749b" class="">2.2. <code>throw</code> operatori — istisnoni otish</h2></div><div style="display:contents" dir="auto"><p id="132e073b-b15c-4446-8280-bdfcd66504f1" class=""><code>throw</code> operatori istalgan turdagi qiymatni istisno sifatida otishi mumkin: <code>int</code>, <code>double</code>, <code>string</code>, <code>const char*</code>, yoki maxsus sinf obyektini.</p></div><div style="display:contents" dir="auto"><pre id="1fad8ff3-29bb-4798-a7e2-f8a6b072f31c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">throw 404;                     // int tipidagi istisno
+throw 3.14;                    // double tipidagi istisno
+throw &quot;Fayl topilmadi&quot;;        // const char* tipidagi istisno
+throw string(&quot;Xato yuz berdi&quot;); // string tipidagi istisno</code></pre></div><div style="display:contents" dir="auto"><p id="7531d0a9-4136-4b3d-9584-ab80d8e7db19" class=""><code>throw</code> bajarilib, istisno otilgandan keyin dastur ijrosi darhol to&#x27;xtatiladi — <code>throw</code> dan keyingi qatorlar bajarilmaydi. Boshqaruv eng yaqin mos <code>catch</code> blokiga o&#x27;tadi.</p></div><div style="display:contents" dir="auto"><pre id="fcaceaba-6e01-40ed-9b2e-82bbb176c588" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">void funksiya() {
+    cout &lt;&lt; &quot;1-qadam&quot; &lt;&lt; endl;
+    throw &quot;Xatolik!&quot;;          // Istisno otildi
+    cout &lt;&lt; &quot;2-qadam&quot; &lt;&lt; endl;  // Bu HECH QACHON bajarilmaydi!
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="fb41da2f-7be7-4719-b986-1cec1ffb220d" class="">2.3. <code>try</code> bloki — kuzatish hududi</h2></div><div style="display:contents" dir="auto"><p id="0f78b50d-99e6-45f1-a4ee-5bed03ac7805" class=""><code>try</code> bloki ichiga xato yuzaga kelishi ehtimoli bo&#x27;lgan kodni yozamiz. Bu blok kompilyatorga shunday deydi: &quot;Shu kod ichida istisno otilishi mumkin, tayyor tur.&quot;</p></div><div style="display:contents" dir="auto"><pre id="b234515b-229f-4604-90be-376f40ec5dfb" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">try {
+    int son;
+    cout &lt;&lt; &quot;Son kiriting: &quot;;
+    cin &gt;&gt; son;
+
+    if (son &lt; 0) {
+        throw string(&quot;Manfiy son kiritildi!&quot;);
+    }
+    if (son == 0) {
+        throw 0;  // int tipidagi istisno
+    }
+
+    cout &lt;&lt; &quot;Siz kiritgan son: &quot; &lt;&lt; son &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="7c5d190c-d585-4c76-ad9e-d9036fbe8c55" class=""><strong>Muhim qoidalar:</strong></p></div><div style="display:contents" dir="auto"><ul id="d8fafe64-f098-4216-b712-76ff07e34e19" class="bulleted-list"><li style="list-style-type:disc"><code>try</code> bloki yolg&#x27;iz bo&#x27;la olmaydi — undan keyin kamida bitta <code>catch</code> bloki bo&#x27;lishi shart.</li></ul></div><div style="display:contents" dir="auto"><ul id="94bac308-2c0b-4139-8b5a-61f2bf013d0a" class="bulleted-list"><li style="list-style-type:disc"><code>try</code> bloklari ichma-ich joylashtirilishi mumkin (nested try).</li></ul></div><div style="display:contents" dir="auto"><ul id="9d56b062-565e-40e6-8492-043f783801a7" class="bulleted-list"><li style="list-style-type:disc"><code>try</code> bloki ichida chaqirilgan har qanday funksiya ham istisno otishi mumkin — u <code>try</code> bloki tomonidan kuzatiladi.</li></ul></div><div style="display:contents" dir="auto"><h2 id="27e5885e-0fc7-495d-9d00-0daa5269b00b" class="">2.4. <code>catch</code> bloki — istisnoni ushlash</h2></div><div style="display:contents" dir="auto"><p id="e9bdb998-fa79-45f1-922d-685cf01764f6" class=""><code>catch</code> bloki <code>try</code> blokidan otilgan istisnoni ushlaydi. Har bir <code>catch</code> bloki faqat <strong>bitta muayyan turdagi</strong> istisnoni ushlash uchun mo&#x27;ljallangan:</p></div><div style="display:contents" dir="auto"><pre id="b1697ae6-5a31-43aa-a938-900c2a6ee2f3" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">try {
+    // ...
+}
+catch (int xatoKodi) {
+    cout &lt;&lt; &quot;Butun sonli xato: &quot; &lt;&lt; xatoKodi &lt;&lt; endl;
+}
+catch (const string &amp;xabar) {
+    cout &lt;&lt; &quot;Satrli xato: &quot; &lt;&lt; xabar &lt;&lt; endl;
+}
+catch (double qiymat) {
+    cout &lt;&lt; &quot;Kasr sonli xato: &quot; &lt;&lt; qiymat &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="b094146f-e6fd-4d5a-85d8-42e8f3c134f8" class="">Kompilyator otilgan istisnoning turini tekshiradi va <strong>birinchi mos keluvchi</strong> <code>catch</code> blokini ishga tushiradi. Qolgan <code>catch</code> bloklar o&#x27;tkazib yuboriladi.</p></div><div style="display:contents" dir="auto"><h2 id="dc37e5b4-a4b4-4ebd-811c-318c148fd3b1" class="">2.5. Universal <code>catch(...)</code> — barcha istisnolarni ushlash</h2></div><div style="display:contents" dir="auto"><p id="532df089-9497-4eb6-b657-5f27334712c2" class="">Ba&#x27;zan istisnoning aniq turini bilmasligingiz yoki barcha turdagi istisnolarni bitta joyda ushlashni xohlashingiz mumkin. Bunday holda <strong>uch nuqta (ellipsis)</strong> <code>...</code> ishlatiladi:</p></div><div style="display:contents" dir="auto"><pre id="4f5a90e8-562c-4e3f-b464-ff3b89991b8e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">try {
+    // Har qanday xato bo&#x27;lishi mumkin
+}
+catch (...) {
+    cout &lt;&lt; &quot;Noma&#x27;lum xatolik yuz berdi!&quot; &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="33e5fc6f-a5ce-4d65-981a-152934ef1c34" class=""><code>catch(...)</code> har qanday turdagi istisnoni ushlaydi. U odatda <code>catch</code> bloklari ketma-ketligining <strong>eng oxirida</strong> qo&#x27;yiladi — agar oldingi <code>catch</code> bloklar istisnoni ushlay olmasa, bu blok &quot;xavfsizlik to&#x27;ri&quot; vazifasini bajaradi.</p></div><div style="display:contents" dir="ltr"><figure class="block-color-orange_background callout" style="white-space:pre-wrap;display:flex" id="9d71b7cf-2ea7-4db8-aaf3-4a0d737db2a0"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="ea302ec8-a7e9-4651-b41c-20fb40e15506" class="">Muhim: <code>catch(...)</code> blokida istisnoning qiymati yoki xabariga kirish imkoni yo&#x27;q — faqat &quot;biror xatolik bo&#x27;ldi&quot; degan umumiy ma&#x27;lumot olish mumkin.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="f60c5ad6-9074-492a-8a0c-91645e58302b" class="">2.6. Birinchi to&#x27;liq amaliy misol</h2></div><div style="display:contents" dir="auto"><p id="ed760b12-04aa-4c48-b15d-182bf5a9a0ad" class="">Keling, barcha elementlarni birlashtirib, to&#x27;liq dastur yozamiz:</p></div><div style="display:contents" dir="auto"><pre id="9053301c-4dda-4f08-89f3-3a8221baf5e5" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+double xavfsizBolish(int a, int b) {
+    if (b == 0) {
+        throw string(&quot;Xato: Nolga bo&#x27;lib bo&#x27;lmaydi!&quot;);
+    }
+    return (double)a / b;
+}
+
+int main() {
+    int x, y;
+
+    try {
+        cout &lt;&lt; &quot;Birinchi sonni kiriting: &quot;;
+        cin &gt;&gt; x;
+        cout &lt;&lt; &quot;Ikkinchi sonni kiriting: &quot;;
+        cin &gt;&gt; y;
+
+        double natija = xavfsizBolish(x, y);
+        cout &lt;&lt; &quot;Natija: &quot; &lt;&lt; natija &lt;&lt; endl;
+
+        // Manfiy natijani ham tekshiramiz
+        if (natija &lt; 0) {
+            throw -1;  // int tipidagi istisno
+        }
+
+        cout &lt;&lt; &quot;Hisoblash muvaffaqiyatli!&quot; &lt;&lt; endl;
+    }
+    catch (const string &amp;xabar) {
+        cout &lt;&lt; &quot;[STRING XATO] &quot; &lt;&lt; xabar &lt;&lt; endl;
+    }
+    catch (int kod) {
+        cout &lt;&lt; &quot;[INT XATO] Xato kodi: &quot; &lt;&lt; kod &lt;&lt; endl;
+    }
+    catch (...) {
+        cout &lt;&lt; &quot;[NOMA&#x27;LUM XATO] Kutilmagan xatolik!&quot; &lt;&lt; endl;
+    }
+
+    cout &lt;&lt; &quot;Dastur davom etmoqda...&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="bda56834-0e24-4887-8548-2bd9bcdb663b" class=""><strong>Test 1:</strong> <code>x = 10</code>, <code>y = 0</code> → <code>[STRING XATO] Xato: Nolga bo&#x27;lib bo&#x27;lmaydi!</code></p></div><div style="display:contents" dir="auto"><p id="acfb06eb-3eac-4b42-80e2-f3131fefd067" class=""><strong>Test 2:</strong> <code>x = 10</code>, <code>y = -2</code> → <code>Natija: -5</code> → <code>[INT XATO] Xato kodi: -1</code></p></div><div style="display:contents" dir="auto"><p id="1628359f-6a7b-42ce-a76d-a878a42120dd" class=""><strong>Test 3:</strong> <code>x = 10</code>, <code>y = 3</code> → <code>Natija: 3.33333</code> → <code>Hisoblash muvaffaqiyatli!</code></p></div><div style="display:contents" dir="auto"><p id="ebf37979-71f6-4f89-82a2-b9c566a91ccf" class="">E&#x27;tibor bering: istisno yuzaga kelgan holatda ham dastur to&#x27;xtab qolmaydi — <code>catch</code> blokidan keyin &quot;Dastur davom etmoqda...&quot; xabari chiqadi. Bu exception mexanizmining eng muhim afzalligidir.</p></div><div style="display:contents" dir="auto"><hr id="0e0480ab-2e50-4d7f-b538-264409ac6063"/></div><div style="display:contents" dir="auto"><h1 id="0acec915-a973-4ca5-98db-b403ec2e1cce" class="">Exception mexanizmining chuqurroq jihatlari</h1></div><div style="display:contents" dir="auto"><h2 id="2e6b4ab1-69d9-4171-8e80-c558c7363faa" class="">3.1. Istisnoning tarqalishi (Exception Propagation)</h2></div><div style="display:contents" dir="auto"><p id="7a5e3376-e778-4383-85fa-ec6463028243" class="">Agar funksiya ichida otilgan istisno shu funksiyada ushlanmasa, u <strong>chaqiruvchi funksiyaga</strong> qaytariladi. Bu jarayon mos <code>catch</code> bloki topilguncha yoki <code>main()</code> funksiyasigacha davom etadi.</p></div><div style="display:contents" dir="auto"><pre id="5988b7ce-2169-4ed4-858b-bf2aff3b4297" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+void uchinchiFunksiya() {
+    cout &lt;&lt; &quot;3-funksiya ishlayapti...&quot; &lt;&lt; endl;
+    throw string(&quot;Uchinchi funksiyada xatolik!&quot;);  // Istisno otildi
+    cout &lt;&lt; &quot;Bu qator bajarilmaydi&quot; &lt;&lt; endl;
+}
+
+void ikkinchiFunksiya() {
+    cout &lt;&lt; &quot;2-funksiya ishlayapti...&quot; &lt;&lt; endl;
+    uchinchiFunksiya();  // Istisnoni ushlamaydi — yuqoriga uzatiladi
+    cout &lt;&lt; &quot;Bu qator ham bajarilmaydi&quot; &lt;&lt; endl;
+}
+
+void birinchiFunksiya() {
+    cout &lt;&lt; &quot;1-funksiya ishlayapti...&quot; &lt;&lt; endl;
+    ikkinchiFunksiya();  // Istisnoni ushlamaydi — yana yuqoriga
+    cout &lt;&lt; &quot;Bu qator ham bajarilmaydi&quot; &lt;&lt; endl;
+}
+
+int main() {
+    try {
+        birinchiFunksiya();  // Shu yerda ushlanadi
+    }
+    catch (const string &amp;xato) {
+        cout &lt;&lt; &quot;[USHLANDI] &quot; &lt;&lt; xato &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="9ed356aa-8aa2-439f-9b73-7a3460c04729" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="fc05c3d5-2393-4c87-aa9e-a6f590be6620" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">1-funksiya ishlayapti...
+2-funksiya ishlayapti...
+3-funksiya ishlayapti...
+[USHLANDI] Uchinchi funksiyada xatolik!</code></pre></div><div style="display:contents" dir="auto"><p id="ec0791f7-3515-4701-a5f0-9a2076dfd284" class="">Istisno uchinchi funksiyadan <code>main()</code> dagi <code>catch</code> blokigacha &quot;ko&#x27;tarilib&quot; keldi — oradagi ikkinchi va birinchi funksiyalardagi qolgan kodlar bajarilmadi.</p></div><div style="display:contents" dir="auto"><h2 id="1d018cae-85aa-42c4-85a5-423cb969779e" class="">3.2. Istisnoni qayta otish (Re-throwing)</h2></div><div style="display:contents" dir="auto"><p id="8886b426-2cf5-4e85-96ea-e8ff148da2ce" class="">Ba&#x27;zida <code>catch</code> blokida istisnoni qisman qayta ishlab, keyin uni <strong>yuqoridagi chaqiruvchiga qayta otish</strong> kerak bo&#x27;ladi. Buning uchun <code>throw;</code> (parametrsiz) operatori ishlatiladi:</p></div><div style="display:contents" dir="auto"><pre id="aaa53b68-43b7-4a5a-a9ad-84e887234ae7" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+void funksiya() {
+    try {
+        throw &quot;Xatolik yuz berdi&quot;;
+    }
+    catch (const char* xato) {
+        cout &lt;&lt; &quot;[funksiya ichida] Xato qayd etildi: &quot; &lt;&lt; xato &lt;&lt; endl;
+        // Log yozildi, endi istisnoni yuqoriga qayta otamiz
+        throw;  // Xuddi shu istisnoni qayta otish
+    }
+}
+
+int main() {
+    try {
+        funksiya();
+    }
+    catch (const char* xato) {
+        cout &lt;&lt; &quot;[main da] Xato ushlandi: &quot; &lt;&lt; xato &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="23217cda-8c3a-448e-8be9-3bf109e25149" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="b26fffe9-be66-4abb-94e9-5972d2f81cd4" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">[funksiya ichida] Xato qayd etildi: Xatolik yuz berdi
+[main da] Xato ushlandi: Xatolik yuz berdi</code></pre></div><div style="display:contents" dir="auto"><p id="0de829a1-7d72-492d-b3b9-8dc805479268" class="">Bu yondashuv ayniqsa <strong>logging</strong> (xatolarni qayd qilish) da juda foydali: har bir daraja xatoni qayd etadi va yuqoriga uzatadi.</p></div><div style="display:contents" dir="auto"><h2 id="dd1d65a1-0168-4db7-86f7-a57018662e92" class="">3.3. Ichma-ich <code>try-catch</code> bloklari (Nested try-catch)</h2></div><div style="display:contents" dir="auto"><p id="9c2e6e8b-d191-495f-86f3-b121c7528331" class=""><code>try-catch</code> bloklarini bir-birining ichiga joylashtirish mumkin. Bu murakkab dasturlarda turli darajadagi xatolarni turli joylarda boshqarish imkonini beradi:</p></div><div style="display:contents" dir="auto"><pre id="e6a9d4b0-3517-49cd-8d9e-45c5a57a9c1a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    try {
+        cout &lt;&lt; &quot;Tashqi try bloki&quot; &lt;&lt; endl;
+
+        try {
+            cout &lt;&lt; &quot;Ichki try bloki&quot; &lt;&lt; endl;
+            throw 42;  // int istisno
+        }
+        catch (int x) {
+            cout &lt;&lt; &quot;Ichki catch: &quot; &lt;&lt; x &lt;&lt; &quot; ushlandi&quot; &lt;&lt; endl;
+            throw &quot;Yangi xatolik&quot;;  // Yangi istisno otish
+        }
+
+        cout &lt;&lt; &quot;Bu bajarilmaydi&quot; &lt;&lt; endl;
+    }
+    catch (const char* xato) {
+        cout &lt;&lt; &quot;Tashqi catch: &quot; &lt;&lt; xato &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2a6f35d8-e1a9-486d-a1cb-2e2719078927" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="1eb4e097-1a2b-4f97-a156-7e0b1eaee11f" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Tashqi try bloki
+Ichki try bloki
+Ichki catch: 42 ushlandi
+Tashqi catch: Yangi xatolik</code></pre></div><div style="display:contents" dir="auto"><h2 id="ea41862e-65ae-413a-9213-dbb8a127a03e" class="">3.4. Stack Unwinding (Stek bo&#x27;shatilishi)</h2></div><div style="display:contents" dir="auto"><p id="480ff723-7f91-472c-8bb3-dc13850f7982" class="">Istisno otilganda, dastur <code>throw</code> nuqtasidan <code>catch</code> blokigacha bo&#x27;lgan barcha lokal o&#x27;zgaruvchilarning <strong>destruktorlarini avtomatik chaqiradi</strong>. Bu jarayon <strong>Stack Unwinding</strong> (Stek bo&#x27;shatilishi) deb ataladi.</p></div><div style="display:contents" dir="auto"><pre id="eb58ca84-96e8-4813-83ad-115264fdf403" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+class Resurs {
+    string nomi;
+public:
+    Resurs(string n) : nomi(n) {
+        cout &lt;&lt; &quot;Resurs yaratildi: &quot; &lt;&lt; nomi &lt;&lt; endl;
+    }
+    ~Resurs() {
+        cout &lt;&lt; &quot;Resurs yo&#x27;q qilindi: &quot; &lt;&lt; nomi &lt;&lt; endl;
+    }
+};
+
+void xatoliFunksiya() {
+    Resurs r1(&quot;Birinchi&quot;);
+    Resurs r2(&quot;Ikkinchi&quot;);
+    throw &quot;Xatolik!&quot;;          // Shu yerda istisno otiladi
+    Resurs r3(&quot;Uchinchi&quot;);     // Bu yaratilmaydi
+}
+
+int main() {
+    try {
+        xatoliFunksiya();
+    }
+    catch (const char* xato) {
+        cout &lt;&lt; &quot;Xato ushlandi: &quot; &lt;&lt; xato &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="993e4cd6-e07c-488f-bf5a-3dda2d9030ec" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="05e335a6-18a8-4750-93a3-9d05f616d4af" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Resurs yaratildi: Birinchi
+Resurs yaratildi: Ikkinchi
+Resurs yo&#x27;q qilindi: Ikkinchi
+Resurs yo&#x27;q qilindi: Birinchi
+Xato ushlandi: Xatolik!</code></pre></div><div style="display:contents" dir="auto"><p id="2518dfc6-7447-486d-b474-0ac3c9d6d4ba" class="">E&#x27;tibor bering: istisno otilganida <code>r2</code> va <code>r1</code> destruktorlari teskari tartibda (LIFO) chaqirildi. Bu C++ ning muhim kafolatidir — Stack Unwinding resurslarning to&#x27;g&#x27;ri bo&#x27;shatilishini ta&#x27;minlaydi.</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="025cb79e-c397-49b3-b5ff-4f22e1c0de57"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="3eaad7ff-a002-4d08-a8a7-f8411d08070a" class="">Muhim: Stack Unwinding faqat destruktorlari bor obyektlar uchun ishlaydi. <code>new</code> bilan ajratilgan xotira avtomatik bo&#x27;shatilmaydi — shuning uchun smart pointerlardan foydalanish tavsiya etiladi.</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="56f5721d-4ff9-4d68-8b34-71f5de4a8661"/></div><div style="display:contents" dir="auto"><h1 id="6571951f-486e-4445-9117-5f7bc63c1049" class="">Standart xatolik turlari (<code>&lt;stdexcept&gt;</code>)</h1></div><div style="display:contents" dir="auto"><h2 id="fbb8b618-9937-488a-ae00-47f68d4609d4" class="">4.1. C++ standart xatolik ierarxiyasi</h2></div><div style="display:contents" dir="auto"><p id="e7286b15-a961-4fed-90ab-39ed1ce8935c" class="">C++ standart kutubxonasi tayyor xatolik sinflarining butun bir ierarxiyasini taqdim etadi. Ularning hammasi <code>&lt;stdexcept&gt;</code> va <code>&lt;exception&gt;</code> header fayllarida joylashgan. Ierarxiyaning ildizi — <code>std::exception</code> sinfidir:</p></div><div style="display:contents" dir="auto"><pre id="9f559dac-00e9-4842-9142-074d29a94250" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">std::exception
+├── std::logic_error
+│   ├── std::invalid_argument
+│   ├── std::domain_error
+│   ├── std::length_error
+│   └── std::out_of_range
+├── std::runtime_error
+│   ├── std::range_error
+│   ├── std::overflow_error
+│   └── std::underflow_error
+└── std::bad_alloc  (xotira yetishmasligi)</code></pre></div><div style="display:contents" dir="auto"><p id="c26e45c4-cfa2-4b43-b0ae-b45c96bb4dae" class="">Bu ierarxiya ikki asosiy guruhga bo&#x27;linadi:</p></div><div style="display:contents" dir="auto"><ul id="149a0021-38a0-414b-8484-cec9687123b6" class="bulleted-list"><li style="list-style-type:disc"><code><strong>logic_error</strong></code> — dasturchi xatolari, ya&#x27;ni kod mantiqidagi kamchiliklar tufayli yuzaga keladigan xatolar. Nazariy jihatdan ularni oldini olish mumkin.</li></ul></div><div style="display:contents" dir="auto"><ul id="f70cf16c-379b-4b2f-98cb-a4e9aa5061a9" class="bulleted-list"><li style="list-style-type:disc"><code><strong>runtime_error</strong></code> — dastur ishlash jarayonida yuzaga keladigan, oldindan bashorat qilib bo&#x27;lmaydigan xatolar.</li></ul></div><div style="display:contents" dir="auto"><h2 id="90dada1f-fe2f-4379-bd9c-fbab425bcab3" class="">4.2. <code>std::exception</code> — ildiz sinf</h2></div><div style="display:contents" dir="auto"><p id="943bd0aa-32e0-4a9b-bd2e-e17ae7be1a82" class="">Barcha standart istisno sinflarining otasi <code>std::exception</code> sinfidir. Uning eng muhim metodi <code>what()</code> bo&#x27;lib, u xatolik haqidagi matnli xabarni qaytaradi:</p></div><div style="display:contents" dir="auto"><pre id="3a45b82e-fab3-4943-9114-27ae28e77196" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;exception&gt;
+using namespace std;
+
+int main() {
+    try {
+        throw exception();  // Eng oddiy istisno
+    }
+    catch (const exception &amp;e) {
+        cout &lt;&lt; &quot;Xato: &quot; &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="6ed92763-e43e-4145-8cae-af63bc618e9b" class=""><code>what()</code> metodi <code>virtual</code> bo&#x27;lgani uchun, hosila sinflar uni qayta aniqlab, o&#x27;ziga xos xabar berishi mumkin. Bu polimorfizmning amaliy qo&#x27;llanilishidir.</p></div><div style="display:contents" dir="auto"><h2 id="8a6b6833-8d80-4062-b7f0-5ac79ff2370c" class="">4.3. <code>std::logic_error</code> guruhi</h2></div><div style="display:contents" dir="auto"><p id="a36c2aa0-7816-4604-b27a-80b0071174b8" class="">Bu guruh dastur mantiqidagi xatolarni ifodalaydi:</p></div><div style="display:contents" dir="auto"><pre id="47bb1c31-fdf3-404e-9283-71f00050697d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+// 1. invalid_argument — noto&#x27;g&#x27;ri argument berilganda
+void yoshniTekshir(int yosh) {
+    if (yosh &lt; 0 || yosh &gt; 150) {
+        throw invalid_argument(&quot;Yosh 0 dan 150 gacha bo&#x27;lishi kerak!&quot;);
+    }
+    cout &lt;&lt; &quot;Yosh qabul qilindi: &quot; &lt;&lt; yosh &lt;&lt; endl;
+}
+
+// 2. out_of_range — indeks chegaradan chiqqanda
+void elementniOl(const vector&lt;int&gt; &amp;v, int index) {
+    if (index &lt; 0 || index &gt;= (int)v.size()) {
+        throw out_of_range(&quot;Indeks chegaradan chiqdi: &quot; + to_string(index));
+    }
+    cout &lt;&lt; &quot;Element: &quot; &lt;&lt; v[index] &lt;&lt; endl;
+}
+
+// 3. domain_error — matematik domain xatosi
+double ildizHisoblash(double son) {
+    if (son &lt; 0) {
+        throw domain_error(&quot;Manfiy sondan ildiz olish mumkin emas!&quot;);
+    }
+    return sqrt(son);
+}
+
+int main() {
+    // Test 1: invalid_argument
+    try {
+        yoshniTekshir(-5);
+    }
+    catch (const invalid_argument &amp;e) {
+        cout &lt;&lt; &quot;[invalid_argument] &quot; &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    // Test 2: out_of_range
+    try {
+        vector&lt;int&gt; sonlar = {10, 20, 30};
+        elementniOl(sonlar, 10);
+    }
+    catch (const out_of_range &amp;e) {
+        cout &lt;&lt; &quot;[out_of_range] &quot; &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    // Test 3: domain_error
+    try {
+        cout &lt;&lt; ildizHisoblash(-25) &lt;&lt; endl;
+    }
+    catch (const domain_error &amp;e) {
+        cout &lt;&lt; &quot;[domain_error] &quot; &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="e0376b65-ef75-4b3b-99e1-f73b94a18003" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="f934299c-41d7-4d3b-9a42-0ac73822ba35" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">[invalid_argument] Yosh 0 dan 150 gacha bo&#x27;lishi kerak!
+[out_of_range] Indeks chegaradan chiqdi: 10
+[domain_error] Manfiy sondan ildiz olish mumkin emas!</code></pre></div><div style="display:contents" dir="auto"><h2 id="cfcefe84-11b2-4e09-8e97-d7c7821f64be" class="">4.4. <code>std::runtime_error</code> guruhi</h2></div><div style="display:contents" dir="auto"><p id="2cd48e73-d53a-495e-be8e-b802eed08d76" class="">Bu guruh dastur ishlash vaqtidagi kutilmagan holatlarni ifodalaydi:</p></div><div style="display:contents" dir="auto"><pre id="e58242be-eef1-4a62-9b21-b79bcf14278e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;climits&gt;
+using namespace std;
+
+// overflow_error — qiymat sig&#x27;imdan oshganda
+int xavfsizKopaytirish(int a, int b) {
+    if (a != 0 &amp;&amp; b != 0) {
+        if (a &gt; INT_MAX / b) {
+            throw overflow_error(
+                &quot;Overflow: &quot; + to_string(a) + &quot; * &quot; + to_string(b) +
+                &quot; natijasi int sig&#x27;imidan oshadi!&quot;
+            );
+        }
+    }
+    return a * b;
+}
+
+// runtime_error — umumiy runtime xatosi
+string faylOqish(const string &amp;faylNomi) {
+    // Simulyatsiya: fayl topilmasa
+    if (faylNomi == &quot;mavjud_emas.txt&quot;) {
+        throw runtime_error(&quot;Fayl topilmadi: &quot; + faylNomi);
+    }
+    return &quot;Fayl mazmuni...&quot;;
+}
+
+int main() {
+    // Test 1: overflow_error
+    try {
+        int natija = xavfsizKopaytirish(100000, 100000);
+        cout &lt;&lt; &quot;Natija: &quot; &lt;&lt; natija &lt;&lt; endl;
+    }
+    catch (const overflow_error &amp;e) {
+        cout &lt;&lt; &quot;[overflow_error] &quot; &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    // Test 2: runtime_error
+    try {
+        string mazmun = faylOqish(&quot;mavjud_emas.txt&quot;);
+        cout &lt;&lt; mazmun &lt;&lt; endl;
+    }
+    catch (const runtime_error &amp;e) {
+        cout &lt;&lt; &quot;[runtime_error] &quot; &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><h2 id="b0517547-5a88-4fa6-92d2-551c52ec4d54" class="">4.5. Polimorf ushlash — <code>catch(const exception &amp;e)</code></h2></div><div style="display:contents" dir="auto"><p id="068ccba0-f77d-466f-974e-3f27a0adf5aa" class="">Barcha standart istisnolar <code>std::exception</code> dan meros olgani uchun, ularning hammasini <strong>bitta </strong><code><strong>catch</strong></code><strong> bloki</strong> bilan ushlash mumkin:</p></div><div style="display:contents" dir="auto"><pre id="cba4f167-775c-41a7-b3de-7b995cb22d6c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">try {
+    // Har qanday standart istisno otilishi mumkin
+}
+catch (const exception &amp;e) {
+    cout &lt;&lt; &quot;Xato: &quot; &lt;&lt; e.what() &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="0c011fef-7784-46dd-85ca-f21ca61ca441" class="">Lekin aniqroq xatolarni oldin, umumiyroqlarini keyin ushlash tavsiya etiladi:</p></div><div style="display:contents" dir="auto"><pre id="93a26c4a-0768-4d87-9af0-f71165b17226" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">try {
+    // ...
+}
+catch (const out_of_range &amp;e) {
+    // Eng aniq — birinchi
+    cout &lt;&lt; &quot;Indeks xatosi: &quot; &lt;&lt; e.what() &lt;&lt; endl;
+}
+catch (const logic_error &amp;e) {
+    // O&#x27;rtacha umumiy
+    cout &lt;&lt; &quot;Mantiq xatosi: &quot; &lt;&lt; e.what() &lt;&lt; endl;
+}
+catch (const exception &amp;e) {
+    // Eng umumiy — oxirgi
+    cout &lt;&lt; &quot;Umumiy xato: &quot; &lt;&lt; e.what() &lt;&lt; endl;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="839ebe86-286f-4d4d-994b-ca8565a5e98d" class=""><strong>Muhim qoida:</strong> <code>catch</code> bloklari yuqoridan pastga qarab tekshiriladi. Agar umumiy <code>catch(const exception &amp;e)</code> birinchi qo&#x27;yilsa, u barcha istisnolarni ushlab oladi va pastdagi aniqroq <code>catch</code> bloklari <strong>hech qachon ishlamaydi</strong>. Shuning uchun har doim aniqdan umumiyga qarab joylashtiriladi.</p></div><div style="display:contents" dir="auto"><hr id="8f682a75-af03-42b7-b5a9-08664ceb832a"/></div><div style="display:contents" dir="auto"><h1 id="2485af58-e30b-4e61-9c80-c71d3b3399e5" class="">Custom (maxsus) xatolik sinflari</h1></div><div style="display:contents" dir="auto"><h2 id="42612c58-8924-434a-a94f-6d1c213ff1bc" class="">5.1. Nima uchun maxsus xatolik sinfi kerak?</h2></div><div style="display:contents" dir="auto"><p id="33838fd1-7c69-4a2e-89a0-5a89045ff178" class="">Standart istisnolar ko&#x27;p holatlar uchun yetarli. Lekin murakkab dasturlarda sizga o&#x27;z loyihangizga xos xatolik turlari kerak bo&#x27;ladi. Masalan:</p></div><div style="display:contents" dir="auto"><ul id="27a42940-df4d-44b5-8640-f28b5b698934" class="bulleted-list"><li style="list-style-type:disc">Bank tizimida: <code>BalansYetarliEmas</code>, <code>HisobTopilmadi</code>, <code>LimitOshdi</code></li></ul></div><div style="display:contents" dir="auto"><ul id="1431dac0-65f1-404f-83c2-eced632de961" class="bulleted-list"><li style="list-style-type:disc">Onlayn do&#x27;konda: <code>MahsulotYoq</code>, <code>TolovXatosi</code>, <code>YetkazibBerishXatosi</code></li></ul></div><div style="display:contents" dir="auto"><ul id="9187b13b-0b5d-449a-b8f1-fbba45080305" class="bulleted-list"><li style="list-style-type:disc">Talabalar tizimida: <code>TalabaBaholari</code>, <code>KursTopilmadi</code></li></ul></div><div style="display:contents" dir="auto"><p id="97ae9a82-bc70-47cf-8fc3-c0952848f8ef" class="">Maxsus xatolik sinflari orqali siz:</p></div><div style="display:contents" dir="auto"><ul id="f6d98693-6887-4601-8ac5-67c1a64d110d" class="bulleted-list"><li style="list-style-type:disc">Xatoga qo&#x27;shimcha ma&#x27;lumotlar (xato kodi, vaqt, manba) biriktira olasiz.</li></ul></div><div style="display:contents" dir="auto"><ul id="850a5357-5654-4f5d-b57b-fc07d9435bfd" class="bulleted-list"><li style="list-style-type:disc">Xato turlarini aniq farqlash va har biriga alohida munosabat bildirish imkoniga ega bo&#x27;lasiz.</li></ul></div><div style="display:contents" dir="auto"><ul id="5245e0e6-6510-4a3e-bf82-6edf54bc31d8" class="bulleted-list"><li style="list-style-type:disc">Kodni o&#x27;quvchanligi va sifatini oshirasiz.</li></ul></div><div style="display:contents" dir="auto"><h2 id="8d4fa5ef-751d-40e0-a956-46368c26789f" class="">5.2. <code>std::exception</code> dan meros olib maxsus sinf yaratish</h2></div><div style="display:contents" dir="auto"><p id="2d17ab92-3cd3-44c5-8f4a-4e984c239cc5" class="">Maxsus xatolik sinfi yaratishning eng to&#x27;g&#x27;ri usuli — <code>std::exception</code> yoki uning hosila sinflaridan meros olishdir. Bunda <code>what()</code> virtual metodini qayta aniqlash kerak:</p></div><div style="display:contents" dir="auto"><pre id="a0160bd1-c54f-4836-8a45-4d6b22ffb5fc" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;exception&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class FaylXatosi : public exception {
+    string xabar;
+public:
+    FaylXatosi(const string &amp;faylNomi)
+        : xabar(&quot;Fayl ochishda xatolik: &quot; + faylNomi) {}
+
+    // what() metodini qayta aniqlash
+    const char* what() const noexcept override {
+        return xabar.c_str();
+    }
+};
+
+int main() {
+    try {
+        throw FaylXatosi(&quot;ma&#x27;lumotlar.csv&quot;);
+    }
+    catch (const FaylXatosi &amp;e) {
+        cout &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="03851bf4-1a64-494b-a196-f7c0a7f046ec" class=""><strong>Natija:</strong> <code>Fayl ochishda xatolik: ma&#x27;lumotlar.csv</code></p></div><div style="display:contents" dir="auto"><p id="893e4101-ecbf-43b0-b56f-29eab51681f7" class=""><code>what()</code> metodi deklaratsiyasidagi <code>noexcept</code> kalit so&#x27;zi kompilyatorga bu metod ichida hech qanday istisno otilmasligini kafolatlaydi. <code>override</code> esa biz ota sinfdagi virtual metodni qayta yozayotganimizni aniq bildiradi.</p></div><div style="display:contents" dir="auto"><h2 id="06b26bf5-244d-4ebc-ac81-49d352365943" class="">5.3. Qo&#x27;shimcha ma&#x27;lumotli xatolik sinfi</h2></div><div style="display:contents" dir="auto"><p id="1b18c0ad-0f4e-4596-9819-f71d08ad911e" class="">Maxsus xatolik sinflari oddiy xabardan tashqari qo&#x27;shimcha ma&#x27;lumotlar saqlashi mumkin:</p></div><div style="display:contents" dir="auto"><pre id="a1a13e70-1968-4b0c-be17-a3d123dcfa23" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;exception&gt;
+#include &lt;string&gt;
+#include &lt;ctime&gt;
+using namespace std;
+
+class DasturXatosi : public exception {
+    string xabar;
+    int xatoKodi;
+    string manba;      // Qaysi funksiyada yuz berdi
+    string vaqt;       // Qachon yuz berdi
+
+public:
+    DasturXatosi(const string &amp;msg, int kod, const string &amp;src)
+        : xabar(msg), xatoKodi(kod), manba(src) {
+        // Joriy vaqtni saqlash
+        time_t hozir = time(nullptr);
+        vaqt = string(ctime(&amp;hozir));
+        vaqt.pop_back();  // oxiridagi &#x27;\n&#x27; ni olib tashlash
+    }
+
+    const char* what() const noexcept override {
+        return xabar.c_str();
+    }
+
+    int kodniOl() const { return xatoKodi; }
+    string manbaniOl() const { return manba; }
+    string vaqtniOl() const { return vaqt; }
+
+    void toliqMalumot() const {
+        cout &lt;&lt; &quot;====== XATOLIK HISOBOTI ======&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Xabar:    &quot; &lt;&lt; xabar &lt;&lt; endl;
+        cout &lt;&lt; &quot;Kod:      &quot; &lt;&lt; xatoKodi &lt;&lt; endl;
+        cout &lt;&lt; &quot;Manba:    &quot; &lt;&lt; manba &lt;&lt; endl;
+        cout &lt;&lt; &quot;Vaqt:     &quot; &lt;&lt; vaqt &lt;&lt; endl;
+        cout &lt;&lt; &quot;==============================&quot; &lt;&lt; endl;
+    }
+};
+
+void faylniOchish(const string &amp;nom) {
+    // Simulyatsiya
+    throw DasturXatosi(
+        &quot;Fayl topilmadi: &quot; + nom,
+        404,
+        &quot;faylniOchish()&quot;
+    );
+}
+
+int main() {
+    try {
+        faylniOchish(&quot;hisobot.pdf&quot;);
+    }
+    catch (const DasturXatosi &amp;e) {
+        e.toliqMalumot();
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="d08ddabc-28d8-4520-bb18-73f4bc19802d" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="9d3ca79d-1e5b-4c9b-9dfd-d3b2fa3913e2" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">====== XATOLIK HISOBOTI ======
+Xabar:    Fayl topilmadi: hisobot.pdf
+Kod:      404
+Manba:    faylniOchish()
+Vaqt:     Mon Apr 06 12:30:15 2026
+==============================</code></pre></div><div style="display:contents" dir="auto"><hr id="3c922a2f-f6e2-4b07-888a-be7559e9e99c"/></div><div style="display:contents" dir="auto"><h1 id="ed767758-abf6-4edc-a9ca-ab4024430c71" class="">Eng yaxshi amaliyotlar va muhim qoidalar</h1></div><div style="display:contents" dir="auto"><h2 id="8bfdeab5-6606-4057-9c8d-3c74097148d6" class="">6.1. <code>noexcept</code> spetsifikatori (C++11)</h2></div><div style="display:contents" dir="auto"><p id="9d3bf609-77e0-41d0-aaec-65047ec1249c" class=""><code>noexcept</code> kalit so&#x27;zi funksiyaning hech qanday istisno otmasligini kafolatlaydi. Agar <code>noexcept</code> funksiya ichidan istisno otilsa, dastur darhol <code>std::terminate()</code> bilan to&#x27;xtatiladi — hech qanday <code>catch</code> istisnoni ushlamaydi.</p></div><div style="display:contents" dir="auto"><pre id="ef093ddd-8777-4ab3-9f55-105b92d2fcd9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// Bu funksiya hech qachon istisno otmaydi
+void xavfsizFunksiya() noexcept {
+    // Faqat xavfsiz amallar
+    int x = 5 + 3;
+}
+
+// Shartli noexcept — shart bajarilsa istisno otmaydi
+template &lt;typename T&gt;
+void almashtiruv(T &amp;a, T &amp;b) noexcept(noexcept(T(a))) {
+    T temp = a;
+    a = b;
+    b = temp;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="88194c01-2884-4af9-80ab-8292eb14a5d3" class=""><strong>Qachon ishlatish kerak:</strong></p></div><div style="display:contents" dir="auto"><ul id="d99e0f94-0f23-4087-be72-2b6fce5b5a9d" class="bulleted-list"><li style="list-style-type:disc">Destruktorlar — har doim <code>noexcept</code> bo&#x27;lishi kerak (default holatda shunday).</li></ul></div><div style="display:contents" dir="auto"><ul id="e9055461-a5ec-42b1-8eae-e1ecf78d9822" class="bulleted-list"><li style="list-style-type:disc">Move konstruktor va move assignment operator.</li></ul></div><div style="display:contents" dir="auto"><ul id="992d2d6a-9cb1-4fd3-8655-f878d279ac52" class="bulleted-list"><li style="list-style-type:disc"><code>swap</code> funksiyalari.</li></ul></div><div style="display:contents" dir="auto"><ul id="7168b1fd-2091-404b-a94c-0d4bd11d8db1" class="bulleted-list"><li style="list-style-type:disc">Oddiy getter va setter metodlar.</li></ul></div><div style="display:contents" dir="auto"><h2 id="3e8e4ba9-2580-4b3b-ae6f-f7efc3957cde" class="">6.2. Istisnolarni reference bilan ushlash</h2></div><div style="display:contents" dir="auto"><p id="58a3b500-15ee-4ca7-baee-6d54d64d9431" class="">Istisnolarni har doim <strong>const reference</strong> (<code>const &amp;</code>) bilan ushlash tavsiya etiladi:</p></div><div style="display:contents" dir="auto"><pre id="3f0d71ac-0778-4ed1-b585-7152818a1871" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// ✅ TO&#x27;G&#x27;RI — const reference bilan
+catch (const exception &amp;e) {
+    cout &lt;&lt; e.what() &lt;&lt; endl;
+}
+
+// ❌ NOTO&#x27;G&#x27;RI — qiymat bo&#x27;yicha (nusxa ko&#x27;chirish)
+catch (exception e) {
+    cout &lt;&lt; e.what() &lt;&lt; endl;  // Slicing muammosi!
+}</code></pre></div><div style="display:contents" dir="auto"><p id="a609f50c-b00b-4e2f-b580-5a4896a3a261" class="">Agar istisnoni qiymat bo&#x27;yicha (reference siz) ushlasangiz, <strong>object slicing</strong> muammosi yuzaga keladi: hosila sinf obyekti asosiy sinf obyektiga aylanib, maxsus ma&#x27;lumotlar yo&#x27;qoladi.</p></div><div style="display:contents" dir="auto"><h2 id="cb3b02c0-a2d4-400f-9eb9-308bff1361a6" class="">6.3. Destruktorda istisno otish — taqiqlangan</h2></div><div style="display:contents" dir="auto"><p id="2fd948c4-61c7-4239-a059-3e15721314a5" class="">Destruktor ichida istisno otish juda xavfli va deyarli barcha hollarda taqiqlangan:</p></div><div style="display:contents" dir="auto"><pre id="f6ac0066-2965-4260-ace6-03badf2e9dfe" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class XavfliSinf {
+public:
+    ~XavfliSinf() {
+        // ❌ HECH QACHON bunday qilmang!
+        // throw &quot;Destruktorda xatolik&quot;;
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><p id="69ec3731-a85d-4226-a6e5-68124acfd0b1" class=""><strong>Sababi:</strong> Stack Unwinding jarayonida destruktorlar chaqiriladi. Agar shu paytda destruktor ichidan yana istisno otilsa, C++ ikki istisnoni bir vaqtda boshqara olmaydi va <code>std::terminate()</code> chaqiriladi — dastur favqulodda to&#x27;xtatiladi.</p></div><div style="display:contents" dir="auto"><h2 id="bcab1af8-856d-48b9-96ce-677fae74c5c6" class="">6.4. Xatoliklarni ushlash tartibi</h2></div><div style="display:contents" dir="auto"><p id="93b18081-0cfb-46f5-b932-046853bd0c09" class=""><code>catch</code> bloklari har doim <strong>aniqdan umumiyga</strong> tartibda joylashtirilishi kerak:</p></div><div style="display:contents" dir="auto"><pre id="64a989b3-c46f-4e30-a620-a823b666d96f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// ✅ TO&#x27;G&#x27;RI tartib:
+try { /* ... */ }
+catch (const out_of_range &amp;e) { /* eng aniq */ }
+catch (const logic_error &amp;e) { /* o&#x27;rtacha */ }
+catch (const exception &amp;e) { /* umumiy */ }
+catch (...) { /* har qanday */ }
+
+// ❌ NOTO&#x27;G&#x27;RI tartib:
+try { /* ... */ }
+catch (const exception &amp;e) { /* Bu hammani ushlaydi! */ }
+catch (const out_of_range &amp;e) { /* Bu hech qachon ishlamaydi */ }</code></pre></div><div style="display:contents" dir="auto"><h2 id="ac108308-51ab-4229-b3d5-21fe971813a5" class="">6.5. Exception va RAII printsipi</h2></div><div style="display:contents" dir="auto"><p id="f1968697-1c0e-4322-9746-c155897d0039" class=""><strong>RAII (Resource Acquisition Is Initialization)</strong> — C++ da resurslarni boshqarishning oltin qoidasi. Uning mohiyati: resurs (xotira, fayl, tarmoq ulanish) obyekt yaratilganda olinadi va obyekt yo&#x27;q qilinganda (destruktorda) avtomatik bo&#x27;shatiladi.</p></div><div style="display:contents" dir="auto"><p id="e370bb94-bbbf-4132-b86c-2290defc2979" class="">Exception mexanizmi bilan RAII ideal juftlik tashkil qiladi, chunki Stack Unwinding destruktorlarni avtomatik chaqiradi:</p></div><div style="display:contents" dir="auto"><pre id="b1de5512-02c3-41bf-bf25-5c23b49d90c4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;stdexcept&gt;
+using namespace std;
+
+class FaylBoshqaruvchi {
+    ofstream fayl;
+    string faylNomi;
+public:
+    FaylBoshqaruvchi(const string &amp;nom) : faylNomi(nom) {
+        fayl.open(nom);
+        if (!fayl.is_open()) {
+            throw runtime_error(&quot;Faylni ochib bo&#x27;lmadi: &quot; + nom);
+        }
+        cout &lt;&lt; &quot;Fayl ochildi: &quot; &lt;&lt; nom &lt;&lt; endl;
+    }
+
+    void yozish(const string &amp;matn) {
+        if (!fayl.is_open()) {
+            throw runtime_error(&quot;Fayl ochiq emas!&quot;);
+        }
+        fayl &lt;&lt; matn;
+    }
+
+    ~FaylBoshqaruvchi() {
+        if (fayl.is_open()) {
+            fayl.close();
+            cout &lt;&lt; &quot;Fayl yopildi: &quot; &lt;&lt; faylNomi &lt;&lt; endl;
+        }
+    }
+};
+
+int main() {
+    try {
+        FaylBoshqaruvchi fb(&quot;test.txt&quot;);
+        fb.yozish(&quot;Salom dunyo!&quot;);
+        throw runtime_error(&quot;Kutilmagan xatolik!&quot;);
+        // fb destruktori avtomatik chaqiriladi — fayl yopiladi
+    }
+    catch (const exception &amp;e) {
+        cout &lt;&lt; &quot;Xato: &quot; &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="5659e50b-41c0-4bef-8220-5957a5a2a732" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><pre id="e80024b3-e6d6-4622-9d1a-971247d94158" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Fayl ochildi: test.txt
+Fayl yopildi: test.txt
+Xato: Kutilmagan xatolik!</code></pre></div><div style="display:contents" dir="auto"><p id="e6945730-da8c-404f-b46e-8b68491d7d5d" class="">Istisno otilgan bo&#x27;lsa ham fayl avtomatik yopildi — RAII printsipi bunga kafolat beradi.</p></div><div style="display:contents" dir="auto"><hr id="0dca8707-0cb3-44d3-9ce7-32d39739e829"/></div><div style="display:contents" dir="auto"><h1 id="1af7edc3-d432-4e8c-9fe8-d85883ea7c4d" class="">7-bob. Xulosa va tavsiyalar</h1></div><div style="display:contents" dir="auto"><h2 id="aa5fef6f-74be-4c9d-b867-0fe6618a32cc" class="">7.1. Qachon exception ishlatish kerak, qachon kerak emas?</h2></div><div style="display:contents" dir="auto"><p id="4e16d5f5-2c50-4d69-9be1-f06631faf4ad" class=""><strong>Ishlating:</strong></p></div><div style="display:contents" dir="auto"><ul id="5946a340-5c70-42f1-9d11-378a29170e75" class="bulleted-list"><li style="list-style-type:disc">Funksiya o&#x27;z vazifasini bajara olmagan holatlarda (fayl ochilmadi, tarmoq uzildi).</li></ul></div><div style="display:contents" dir="auto"><ul id="b778a369-effb-4607-9b38-a6343cf44d59" class="bulleted-list"><li style="list-style-type:disc">Konstruktorda xatolik yuz berganda (qaytarish kodi ishlatib bo&#x27;lmaydi).</li></ul></div><div style="display:contents" dir="auto"><ul id="ce303531-caf0-4d28-bcf8-3534d50c8cad" class="bulleted-list"><li style="list-style-type:disc">Chuqur chaqiruv zanjirlarida xatoni yuqoriga uzatish kerak bo&#x27;lganda.</li></ul></div><div style="display:contents" dir="auto"><p id="27ac9581-51d6-4a70-a11c-3915c1c27ec0" class=""><strong>Ishlatmang:</strong></p></div><div style="display:contents" dir="auto"><ul id="e9a3cae8-76af-4e4b-8ae3-455bf1ef90d3" class="bulleted-list"><li style="list-style-type:disc">Oddiy boshqaruv oqimi uchun (masalan, tsikldan chiqish uchun exception otmang).</li></ul></div><div style="display:contents" dir="auto"><ul id="83c85d39-8c6e-4849-94ae-20d1099ab2bf" class="bulleted-list"><li style="list-style-type:disc">Kutilgan va normal holatlar uchun (masalan, foydalanuvchi &quot;Bekor qilish&quot; tugmasini bosishi xatolik emas).</li></ul></div><div style="display:contents" dir="auto"><ul id="a10565ff-b48f-475b-ad21-a5f0888db73e" class="bulleted-list"><li style="list-style-type:disc">Juda tez-tez chaqiriladigan kodda (exception mexanizmi oddiy <code>if</code> dan sekinroq).</li></ul></div><div style="display:contents" dir="auto"><h2 id="736d9874-1e0b-4a69-a938-36a8a05c946d" class="">7.2. Qiyosiy jadval</h2></div><div style="display:contents" dir="ltr"><table id="c57956bc-210b-4826-a0e5-15116e99ac09" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="b61edd76-4fb8-4740-a65f-be08ea9b40c1"><td id="g&lt;{;" class=""><strong>Xususiyat</strong></td><td id="AwYI" class=""><strong>Qaytarish kodlari</strong></td><td id="pYxm" class=""><strong>Exception mexanizmi</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="b7e30a35-001e-4bae-bf3e-5e7ab1e3afbb"><td id="g&lt;{;" class=""><strong>Kodni o&#x27;qilishi</strong></td><td id="AwYI" class="">Pastroq (har joyda if tekshiruv)</td><td id="pYxm" class="">Yuqori (asosiy mantiq toza)</td></tr></div><div style="display:contents" dir="ltr"><tr id="9ad72299-6812-4cbb-bfc2-7f2f6d21e356"><td id="g&lt;{;" class=""><strong>Konstruktorda ishlashi</strong></td><td id="AwYI" class="">Mumkin emas</td><td id="pYxm" class="">To&#x27;liq ishlaydi</td></tr></div><div style="display:contents" dir="ltr"><tr id="729be10e-4c98-4b3e-8f40-18d7de0a9781"><td id="g&lt;{;" class=""><strong>Xatoni e&#x27;tiborsiz qoldirish</strong></td><td id="AwYI" class="">Oson (if yozishni unutish)</td><td id="pYxm" class="">Qiyin (ushlanmasa dastur to&#x27;xtaydi)</td></tr></div><div style="display:contents" dir="ltr"><tr id="d9dd63b0-b5c6-4b04-9fba-e64954cbf591"><td id="g&lt;{;" class=""><strong>Tezlik (normal holatda)</strong></td><td id="AwYI" class="">Tez</td><td id="pYxm" class="">Tez (xato bo&#x27;lmaganda qo&#x27;shimcha sarf yo&#x27;q)</td></tr></div><div style="display:contents" dir="ltr"><tr id="6acae248-c9d1-4205-a2a2-7bef90631bfb"><td id="g&lt;{;" class=""><strong>Tezlik (xato holatda)</strong></td><td id="AwYI" class="">Tez</td><td id="pYxm" class="">Sekinroq (stack unwinding)</td></tr></div><div style="display:contents" dir="ltr"><tr id="f125123f-8386-4e7c-a982-09bcbb12f68b"><td id="g&lt;{;" class=""><strong>Chuqur zanjirda</strong></td><td id="AwYI" class="">Noqulay (bosqichma-bosqich)</td><td id="pYxm" class="">Qulay (avtomatik tarqalish)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="339e27af-14b4-471e-a000-d540c5c384ab" class="">7.3. Eng ko&#x27;p yo&#x27;l qo&#x27;yiladigan xatolar</h2></div><div style="display:contents" dir="auto"><ol type="1" id="4f3b1d5a-741e-453e-992c-6798ead60528" class="numbered-list" start="1"><li><strong>Istisnoni qiymat bo&#x27;yicha ushlash</strong> — <code>catch(exception e)</code> o&#x27;rniga <code>catch(const exception &amp;e)</code> ishlating. Aks holda object slicing muammosi yuzaga keladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4e8d5a57-6b08-466b-810c-ec57cd84652f" class="numbered-list" start="2"><li><strong>Destruktorda istisno otish</strong> — bu dasturning favqulodda to&#x27;xtatilishiga olib keladi. Destruktorlar doim <code>noexcept</code> bo&#x27;lishi kerak.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="fd65da93-304d-4d0b-b5aa-513a0e31af40" class="numbered-list" start="3"><li><code><strong>catch</strong></code><strong> bloklarini noto&#x27;g&#x27;ri tartibda joylashtirish</strong> — umumiy <code>catch(const exception &amp;e)</code> ni birinchi qo&#x27;ysangiz, aniqroq <code>catch</code> bloklar ishlamay qoladi.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="0b7b1b20-3199-4ad6-aca9-600844b9e795" class="numbered-list" start="4"><li><strong>Exception mexanizmini haddan tashqari ko&#x27;p ishlatish</strong> — oddiy boshqaruv oqimi uchun <code>if-else</code> yetarli, exception faqat haqiqiy xatoliklar uchun.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="5b7be0a2-9022-40f5-b671-aa8503ad2126" class="numbered-list" start="5"><li><strong>Ushlangan istisnoni e&#x27;tiborsiz qoldirish</strong> — bo&#x27;sh <code>catch</code> bloki yozish eng yomon amaliyotdir.</li></ol></div><div style="display:contents" dir="auto"><h2 id="f96788dc-4923-4392-890f-51759266da36" class="">7.4. Mustaqil mashqlar</h2></div><div style="display:contents" dir="auto"><p id="0daed7b7-b4b8-4823-a39e-ca8b71222270" class=""><strong>1-mashq (oson):</strong> Foydalanuvchidan ikkita son qabul qilib, birinchisini ikkinchisiga bo&#x27;ladigan dastur yozing. Nolga bo&#x27;lishda <code>invalid_argument</code>, manfiy son kiritilsa <code>domain_error</code> otilsin.</p></div><div style="display:contents" dir="auto"><p id="c304861a-4ab7-4960-8ace-e22c0f7efdaf" class=""><strong>2-mashq (o&#x27;rta):</strong> <code>Massiv</code> sinfi yarating. <code>operator[]</code> metodida indeks chegaradan chiqsa <code>out_of_range</code> istisnosi otilsin. Salbiy indeks berilsa <code>invalid_argument</code> otilsin.</p></div><div style="display:contents" dir="auto"><p id="82ce9a87-a661-40bd-bea1-201eb80c2805" class=""><strong>3-mashq (murakkab):</strong> Onlayn do&#x27;kon tizimi uchun xatolik ierarxiyasi yarating: <code>DokonXatosi</code> (ildiz), <code>MahsulotXatosi</code> (mahsulot topilmadi, mahsulot tugadi), <code>TolovXatosi</code> (karta rad etildi, balans yetarli emas), <code>YetkazishXatosi</code> (manzil noto&#x27;g&#x27;ri). Har bir sinf <code>what()</code> va qo&#x27;shimcha ma&#x27;lumot metodlariga ega bo&#x27;lsin.</p></div><div style="display:contents" dir="auto"><p id="55fff7ef-1ec9-4123-9162-73e7df05c752" class=""><strong>4-mashq (qo&#x27;shimcha):</strong> 7-bobdagi Bank tizimini kengaytiring: hisoblar ro&#x27;yxati (<code>vector&lt;BankHisobi&gt;</code>), hisoblar o&#x27;rtasida pul o&#x27;tkazish (<code>otkazish()</code> funksiyasi), va <code>HisobTopilmadi</code> istisnosi bilan ishlash.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
